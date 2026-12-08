@@ -1,0 +1,90 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const root = path.resolve(process.argv[2] || '.');
+const esc = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const style = `.service-gallery{padding:36px 0 64px}.service-gallery h2{font-size:clamp(24px,3vw,34px);margin:0 0 24px}.service-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.service-gallery figure{margin:0;min-width:0}.service-gallery .gallery-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:#202326;border:1px solid #cbd1d6;cursor:zoom-in}.gallery-photo img{display:block;width:100%;height:100%;object-fit:contain}.gallery-photo .gallery-panel{display:block;width:100%;height:100%;background-size:200% 200%;background-repeat:no-repeat}.service-gallery figcaption{padding:12px 0;font-size:16px;line-height:1.6}.service-gallery a:focus-visible{outline:3px solid #2c9b85;outline-offset:4px}@media(max-width:640px){.service-gallery{padding:24px 0 40px}.service-gallery-grid{grid-template-columns:1fr;gap:20px}}`;
+const photo = (src, zh, en, ja, panel) => ({src,labels:[zh,en,ja],panel});
+const configs = {
+ 'manufacturing/cnc-turning/': [
+  photo('/images/cnc-turning-selected.jpg','螺紋階梯軸套','Threaded stepped sleeve','ねじ付き段付きスリーブ'),
+  photo('/images/automatic-lathe-parts.jpg','小型車削零件','Small turned components','小型旋削部品'),
+  photo('/images/mfg-turning.jpg','車床加工','Turning process','旋削加工'),
+  photo('/images/turn-mill-parts.jpg','車銑複合零件','Turn-mill components','複合旋盤加工部品')],
+ 'manufacturing/cnc-milling/': [
+  photo('/images/cnc-three-axis-selected.jpg','銑削機構零件','Milled mechanical component','切削機構部品'),
+  photo('/images/cnc-milling.jpg','銑床加工','Milling process','フライス加工'),
+  photo('/images/automation-parts.jpg','機構底板與支架','Mechanical baseplates and brackets','機構ベースとブラケット'),
+  photo('/images/mfg-milling.jpg','銑削零件','Milled components','フライス加工部品')],
+ 'applications/semiconductor/': [
+  photo('/images/semiconductor-parts.jpg','設備腔體零件','Equipment chamber component','装置用チャンバー部品'),
+  photo('/images/wafer-handling.jpg','承載與搬送零件','Handling component','搬送部品'),
+  photo('/images/automation-parts.jpg','設備底板與支架','Equipment baseplates and brackets','装置用ベースとブラケット'),
+  photo('/images/mfg-small-parts.jpg','精密機構零件','Precision mechanical components','精密機構部品')],
+ 'manufacturing/sheet-metal/': [
+  photo('/images/sheet-metal.jpg','鈑金支架與折彎件','Sheet metal brackets and bends','板金ブラケットと曲げ部品'),
+  photo('/images/mfg-sheet-bend.jpg','鈑金折彎','Sheet metal bending','板金曲げ加工'),
+  photo('/images/mfg-enclosure.jpg','鈑金箱體','Sheet metal enclosure','板金筐体'),
+  photo('/images/mfg-welded-frame.jpg','焊接框架','Welded frame','溶接フレーム')],
+ 'manufacturing/fixtures/': [
+  photo('/images/automation-parts.jpg','治具底板與定位支架','Fixture baseplate and locating brackets','治具ベースと位置決めブラケット'),
+  photo('/images/cnc-milling.jpg','加工夾持配置','Machining workholding','加工用ワーク保持'),
+  photo('/assets/semiconductor-vacuum.webp','精密支撐盤','Precision support plate','精密支持プレート'),
+  photo('/assets/parts-b.webp','夾持治具與配件','Clamping fixture and components','クランプ治具と関連部品',0)],
+ 'manufacturing/welding/': [
+  photo('/images/precision-bellows.jpg','金屬波紋管','Metal bellows','金属ベローズ'),
+  photo('/assets/parts-b.webp','波紋管端部焊接','Bellows end welds','ベローズ端部溶接',1),
+  photo('/images/mfg-pipe-weld.jpg','法蘭管件焊接','Flanged pipe weldments','フランジ配管溶接品'),
+  photo('/images/mfg-laser-weld.jpg','管件焊接配置','Pipe welding setup','配管溶接の構成')],
+ 'applications/bellows/': [
+  photo('/images/precision-bellows.jpg','多種尺寸波紋管','Bellows in different sizes','各種サイズのベローズ'),
+  photo('/assets/parts-b.webp','波紋管與焊接端部','Bellows and welded ends','ベローズと溶接端部',1),
+  photo('/assets/parts-b.webp','法蘭式波紋管','Flanged bellows','フランジ付きベローズ',2),
+  photo('/images/mfg-pipe-weld.jpg','搭配法蘭管件','Companion flanged pipe components','関連フランジ配管部品')]
+};
+const langs = [{prefix:'',i:0,fixture:'客製化治具',heading:'相關照片',zoom:'點擊放大照片'}, {prefix:'en/',i:1,fixture:'Custom fixtures',heading:'Related photos',zoom:'Open full-size photo'}, {prefix:'jp/',i:2,fixture:'専用治具',heading:'関連写真',zoom:'写真を拡大'}];
+function filesAt(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='preview'?[]:e.isDirectory()?filesAt(path.join(dir,e.name)):[path.join(dir,e.name)]);}
+for(const lang of langs){
+ const src=path.join(root,lang.prefix,'manufacturing/cnc-milling/index.html');
+ const dst=path.join(root,lang.prefix,'manufacturing/fixtures/index.html');
+ if(!fs.existsSync(dst)){
+  let html=fs.readFileSync(src,'utf8');
+  const old=html.match(/<h1>(.*?)<\/h1>/s)[1];
+  html=html.replaceAll('manufacturing/cnc-milling/','manufacturing/fixtures/').replaceAll(old,lang.fixture);
+  html=html.replace(/<div class="tile-photo parts-a panel-1" role="img" aria-label="[^"]*"><\/div>/,`<img class="tile-photo" src="/assets/custom-fixture.webp" width="1672" height="941" alt="${lang.fixture}" style="height:auto;object-fit:contain;display:block">`);
+  fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,html);
+ }
+}
+let pages=0,galleries=0;
+for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
+ let html=fs.readFileSync(file,'utf8');if(html.includes('http-equiv="refresh"'))continue;
+ const route=path.relative(root,file).replaceAll('\\','/').replace(/index.html$/,'');
+ const lang=langs.find(l=>l.prefix&&route.startsWith(l.prefix))||langs[0];
+ html=html.replace(/(<nav\b[^>]*id="navigation"[^>]*>)([\s\S]*?)(<\/nav>)/,(full,start,links,end)=>{
+  const target='/'+lang.prefix+'about/';
+  const match=[...links.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].find(m=>m[0].includes(`href="${target}"`));
+  assert(match,route);return start+match[0]+links.replace(match[0],'')+end;
+ });
+ html=html.replaceAll(`href="/${lang.prefix}manufacturing/#fixtures"`,`href="/${lang.prefix}manufacturing/fixtures/"`);
+ const key=route.slice(lang.prefix.length);
+ if(configs[key]){
+  html=html.replace(/<section class="section service-gallery"[\s\S]*?<\/section>/g,'').replace(/<style data-service-gallery>[\s\S]*?<\/style>/g,'');
+  const figures=configs[key].map(p=>{
+   assert(fs.existsSync(path.join(root,p.src)),p.src);
+   const label=p.labels[lang.i];
+   const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="1448" height="1086" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
+   return `<figure><a class="gallery-photo" href="${p.src}${p.panel===undefined?'':'#panel='+p.panel}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label+' — '+lang.zoom)}">${visual}</a><figcaption>${esc(label)}</figcaption></figure>`;
+  }).join('');
+  const gallery=`<section class="section service-gallery" aria-labelledby="related-photos"><div class="wrap"><h2 id="related-photos">${lang.heading}</h2><div class="service-gallery-grid">${figures}</div></div></section>`;
+  const contact=html.indexOf('<section class="inquiry-cta"');
+  const inquiry=contact>=0?contact:html.indexOf('<section class="section contact"');
+  assert(inquiry>=0,route);html=html.slice(0,inquiry)+gallery+html.slice(inquiry);
+  html=html.replace('</head>',`<style data-service-gallery>${style}</style></head>`);galleries++;
+ }
+ fs.writeFileSync(file,html);pages++;
+}
+let sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+for(const l of langs){const url='https://hipradv.com/'+l.prefix+'manufacturing/fixtures/';if(!sitemap.includes(url))sitemap=sitemap.replace('</urlset>',`<url><loc>${url}</loc></url></urlset>`);}
+fs.writeFileSync(path.join(root,'sitemap.xml'),sitemap);
+console.log(JSON.stringify({root,pages,galleries,photosPerGallery:4,newFixturePages:3}));
