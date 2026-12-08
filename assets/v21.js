@@ -9,11 +9,33 @@ if(toggle&&nav){
   window.matchMedia('(min-width:1101px)').addEventListener('change',close);
 }
 document.querySelectorAll('.inquiry-form').forEach(form=>{
+  const language=document.documentElement.lang.toLowerCase();
+  const types=language.startsWith('ja')
+    ? ['ご相談の種類（任意）','選択してください','CNC加工','半導体製造装置部品','板金・治具','ベローズ溶接','ベローズ購入','サブアッセンブリ','その他']
+    : language.startsWith('en')
+      ? ['Requirement type (optional)','Please select','CNC machining','Semiconductor equipment parts','Sheet metal and fixtures','Bellows welding','Bellows supply','Mechanical subassembly','Other']
+      : ['需求類型（選填）','請選擇','CNC 加工','半導體設備零件','鈑金與治具','波紋管焊接','波紋管採購','半成品組裝','其他'];
+  const requirement=form.querySelector('[name="requirements"]');
+  if(requirement&&!form.querySelector('[name="type"]')){
+    const label=document.createElement('label');
+    label.className='full';
+    label.append(document.createTextNode(types[0]));
+    const select=document.createElement('select');
+    select.name='type';
+    types.slice(1).forEach((text,index)=>{
+      const option=document.createElement('option');
+      option.value=index===0?'':text;
+      option.textContent=text;
+      select.append(option);
+    });
+    label.append(select);
+    requirement.closest('label').before(label);
+  }
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if(!form.reportValidity())return;
     const data=new FormData(form);
-    const fields=[['Contact',data.get('contact')],['Company',data.get('company')],['Email',data.get('email')],['Phone',data.get('phone')],['Requirements',data.get('requirements')]];
+    const fields=[['Contact',data.get('contact')],['Company',data.get('company')],['Email',data.get('email')],['Phone',data.get('phone')],['Requirement type',data.get('type')],['Requirements',data.get('requirements')]];
     const body=fields.map(([name,value])=>`${name}: ${String(value||'').trim()}`).join('\r\n\r\n');
     window.location.href=`mailto:benson3238@gmail.com?subject=${encodeURIComponent(form.dataset.subject||'Website inquiry')}&body=${encodeURIComponent(body)}`;
   });
