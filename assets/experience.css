@@ -1,0 +1,30 @@
+.about-hero{border-bottom:1px solid #35414c}
+.about-hero .hero-content{padding-top:50px;padding-bottom:60px}
+.about-hero h1{max-width:820px;font-size:clamp(38px,4.15vw,66px)}
+.about-hero .hero-copy{max-width:570px;font-size:16px;line-height:1.95;margin-bottom:16px}
+.about-hero .actions{margin-top:15px}
+.about-page .about-hero .button{background:#fff;border-color:#fff;color:#162333}
+.about-page .about-hero .button:hover{background:#d8ede8;border-color:#d8ede8}
+.about-page .about-hero .button.ghost{background:transparent;border-color:#84939d;color:#fff}
+.about-page .about-hero .button.ghost:hover{background:#ffffff14;border-color:#c8d8e3}
+.assembly-page .page-top{padding:28px 0}
+.assembly-page .page-top h1{font-size:34px;margin-top:12px}
+.assembly-intro{background:#f3f5f6;padding:64px 0 72px}
+.assembly-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:62px;align-items:start}
+.assembly-visual{background:#26292d;border:1px solid #d4dbe0}
+.assembly-visual img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.assembly-copy{min-width:0}
+.assembly-copy .eyebrow{font-size:11px;margin-bottom:16px;letter-spacing:1.6px}
+.assembly-copy h2{font-size:clamp(26px,2.1vw,34px);line-height:1.45;letter-spacing:-.5px;margin:0 0 22px}
+.assembly-copy h2>span{display:block}
+.assembly-copy .assembly-benefit{font-size:clamp(20px,1.65vw,26px);font-weight:500;color:#217f75;margin-top:9px;line-height:1.55;letter-spacing:0}
+.assembly-lead{font-size:15px;line-height:1.9;color:#52606e;margin:0 0 26px}
+.assembly-advantages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;margin-bottom:28px}
+.assembly-advantage{border-top:1px solid #c8d4d4;padding-top:12px}
+.assembly-advantage h3{font-size:15px;line-height:1.6;margin:0 0 7px;font-weight:700;color:#162333}
+.assembly-advantage p{font-size:13px;line-height:1.85;margin:0;color:#5c6975}
+.assembly-cta{background:#217f75;border-color:#217f75;max-width:100%;text-align:center}
+.assembly-cta:hover{background:#17655d;border-color:#17655d}
+@media(max-width:1100px){.assembly-layout{gap:34px}.assembly-copy h2{font-size:28px}.assembly-copy .assembly-benefit{font-size:21px}.assembly-advantages{gap:20px}.assembly-advantage p{font-size:13px}}
+@media(max-width:780px){.assembly-layout{grid-template-columns:1fr;gap:30px}.assembly-visual{max-width:700px;width:100%;margin:auto}.assembly-intro{padding:40px 0 50px}}
+@media(max-width:680px){.about-hero{min-height:760px}.about-hero .hero-content{padding-top:75px;padding-bottom:70px;min-height:760px}.about-hero h1{font-size:39px;max-width:100%;line-height:1.35}.about-hero .hero-copy{font-size:14px;line-height:1.95}.about-hero .actions{margin-top:12px}.about-hero .hero-shade{background:linear-gradient(90deg,#0c141ff0,#0c141faa),linear-gradient(0deg,#0c141f70,transparent)}.assembly-page .page-top{padding:20px 0}.assembly-page .page-top h1{font-size:28px}.assembly-copy h2{font-size:28px}.assembly-copy .assembly-benefit{font-size:21px}.assembly-lead{font-size:14px}.assembly-advantages{grid-template-columns:1fr;gap:18px}.assembly-advantage h3{font-size:15px}.assembly-advantage p{font-size:14px}.assembly-cta{width:100%}}
