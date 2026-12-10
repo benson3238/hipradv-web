@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Add the approved complete company story to the three About pages and preview.
+
+Uses only the Python standard library. Run after regenerating the site HTML.
+The Markdown sources intentionally support headings, paragraphs, bold and italics.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+from pathlib import Path
+
+STORY_START = "<!-- company-story:start -->"
+STORY_END = "<!-- company-story:end -->"
+ENTRY_START = "<!-- company-story:entry -->"
+ENTRY_END = "<!-- /company-story:entry -->"
+CSS_START = "/* company-story:start */"
+CSS_END = "/* company-story:end */"
+STYLESHEET = "/assets/company-story.css?v=20261210a"
+IMAGE = "/assets/company-story-hydrogen.webp"
+
+LOCALES = {
+    "zh-Hant": {
+        "path": "about/index.html", "route": "/about/", "prefix": "",
+        "eyebrow": "公司故事", "entry": "閱讀公司故事 ↓",
+        "image_alt": "多軸氫能無人機與氫能發電設備",
+        "image_action": "點擊查看大圖 ↗",
+        "image_label": "在新分頁查看多軸氫能無人機與氫能發電設備圖片",
+        "caption": "多軸氫能無人機與氫能發電設備",
+        "next": "了解上元的製造服務與品質管理，或前往崇瀚了解能源應用。",
+        "manufacturing": "查看加工服務 ↗", "quality": "查看品質管理 ↗",
+        "energy": "前往崇瀚能源網站 ↗",
+    },
+    "en": {
+        "path": "en/about/index.html", "route": "/en/about/", "prefix": "/en",
+        "eyebrow": "Our story", "entry": "Read our story ↓",
+        "image_alt": "Multi-rotor hydrogen UAV and hydrogen power equipment",
+        "image_action": "View full image ↗",
+        "image_label": "Open the hydrogen UAV and power equipment image in a new tab",
+        "caption": "Multi-rotor hydrogen UAV and hydrogen power equipment",
+        "next": "Explore HiPrime’s manufacturing services and quality management, or visit the CHONEX energy website.",
+        "manufacturing": "Manufacturing services ↗", "quality": "Quality management ↗",
+        "energy": "CHONEX energy website ↗",
+    },
+    "ja": {
+        "path": "jp/about/index.html", "route": "/jp/about/", "prefix": "/jp",
+        "eyebrow": "私たちの歩み", "entry": "創業の物語を読む ↓",
+        "image_alt": "マルチローター型水素ドローンと水素発電設備",
+        "image_action": "画像を拡大する ↗",
+        "image_label": "水素ドローンと水素発電設備の画像を新しいタブで開く",
+        "caption": "マルチローター型水素ドローンと水素発電設備",
+        "next": "上元の製造サービスと品質管理、または崇瀚のエネルギー分野の取り組みをご覧ください。",
+        "manufacturing": "加工サービスを見る ↗", "quality": "品質管理を見る ↗",
+        "energy": "崇瀚のエネルギーサイトへ ↗",
+    },
+}
+
+
+def inline(text: str) -> str:
+    text = html.escape(text, quote=True)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
+
+
+def parse_story(path: Path) -> tuple[str, str, list[str], list[tuple[str, list[str]]]]:
+    blocks = re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip())
+    if len(blocks) < 4 or not blocks[0].startswith("# "):
+        raise ValueError(f"Missing story title: {path}")
+    title = blocks[0][2:].strip()
+    byline = blocks[1].strip().strip("*")
+    intro: list[str] = []
+    chapters: list[tuple[str, list[str]]] = []
+    for block in blocks[2:]:
+        if block.startswith("## "):
+            chapters.append((block[3:].strip(), []))
+        elif block.startswith("#"):
+            raise ValueError(f"Unexpected heading in {path}: {block}")
+        elif chapters:
+            chapters[-1][1].append(block.replace("\n", " "))
+        else:
+            intro.append(block.replace("\n", " "))
+    if len(intro) != 2 or len(chapters) != 6:
+        raise ValueError(f"Expected two introduction paragraphs and six chapters: {path}")
+    if [len(paras) for _, paras in chapters] != [3, 3, 4, 4, 3, 5]:
+        raise ValueError(f"Incomplete story paragraphs: {path}")
+    return title, byline, intro, chapters
+
+
+def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
+    title, byline, intro, chapters = parse_story(root / "content/company-story" / f"{locale}.md")
+    separator = "：" if "：" in title else ": "
+    if separator in title:
+        main, subtitle = title.split(separator, 1)
+        title_html = f'{inline(main)}<span class="story-subtitle">{inline(subtitle)}</span>'
+    else:
+        title_html = inline(title)
+    paragraphs = "".join(f"<p>{inline(paragraph)}</p>" for paragraph in intro)
+    parts = [
+        STORY_START,
+        '<section class="section company-story" id="company-story" aria-labelledby="company-story-title">',
+        '<div class="wrap story-shell">',
+        '<header class="story-heading"><div class="story-topline">',
+        f'<p class="eyebrow">{html.escape(labels["eyebrow"])}</p>',
+        f'<p class="story-byline">{inline(byline)}</p></div>',
+        f'<h2 id="company-story-title">{title_html}</h2></header>',
+        f'<div class="story-intro">{paragraphs}</div>',
+        '<figure class="story-figure">',
+        f'<a class="story-image-link" href="{IMAGE}" target="_blank" rel="noopener noreferrer" aria-label="{html.escape(labels["image_label"], quote=True)}">',
+        f'<img src="{IMAGE}" width="2048" height="1536" alt="{html.escape(labels["image_alt"], quote=True)}" loading="lazy" decoding="async">',
+        f'<span class="story-image-open" aria-hidden="true">{html.escape(labels["image_action"])}</span></a>',
+        f'<figcaption>{html.escape(labels["caption"])}</figcaption></figure>',
+        '<div class="story-chapters">',
+    ]
+    for index, (heading, copy) in enumerate(chapters, 1):
+        heading_id = f"company-story-chapter-{index}"
+        parts.extend([
+            f'<section class="story-chapter" aria-labelledby="{heading_id}">',
+            '<div class="story-chapter-heading">',
+            f'<span class="story-chapter-number" aria-hidden="true">{index:02d}</span>',
+            f'<h3 id="{heading_id}">{inline(heading)}</h3></div>',
+            '<div class="story-chapter-copy">',
+        ])
+        for paragraph in copy:
+            highlight = ' class="story-highlight"' if index == 3 and paragraph.startswith("**") and "2026" in paragraph else ""
+            parts.append(f'<p{highlight}>{inline(paragraph)}</p>')
+        parts.append("</div></section>")
+    prefix = labels["prefix"]
+    parts.extend([
+        '</div><div class="story-links">',
+        f'<p>{html.escape(labels["next"])}</p><div class="actions">',
+        f'<a class="button" href="{prefix}/manufacturing/">{html.escape(labels["manufacturing"])}</a>',
+        f'<a class="button story-secondary" href="{prefix}/quality/">{html.escape(labels["quality"])}</a>',
+        f'<a class="button story-secondary" href="https://cnxpwr.com/" target="_blank" rel="noopener noreferrer">{html.escape(labels["energy"])}</a>',
+        '</div></div></div></section>',
+        STORY_END,
+    ])
+    return "".join(parts)
+
+
+def apply_body(body: str, story: str, labels: dict[str, str]) -> str:
+    body = re.sub(re.escape(STORY_START) + r".*?" + re.escape(STORY_END), "", body, flags=re.S)
+    body = re.sub(re.escape(ENTRY_START) + r".*?" + re.escape(ENTRY_END), "", body, flags=re.S)
+    coverage = re.search(r'<section\b[^>]*\bid="coverage"[^>]*>', body)
+    if not coverage:
+        raise ValueError(f'No coverage section: {labels["route"]}')
+    body = body[:coverage.start()] + story + body[coverage.start():]
+    entry = f'{ENTRY_START}<a class="button ghost story-entry" href="#company-story">{html.escape(labels["entry"])}</a>{ENTRY_END}'
+    action_pattern = r'(<section\b[^>]*class="hero about-hero".*?<div class="actions">)(.*?)(</div>)'
+    body, count = re.subn(action_pattern, lambda match: match[1] + match[2] + entry + match[3], body, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError(f'No About hero actions: {labels["route"]}')
+    return body
+
+
+def replace_json_assignment(document: str, name: str, update) -> str:
+    marker = f"const {name}="
+    start = document.index(marker) + len(marker)
+    value, consumed = json.JSONDecoder().raw_decode(document[start:])
+    update(value)
+    encoded = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return document[:start] + encoded + document[start + consumed:]
+
+
+def write_if_changed(path: Path, value: str) -> bool:
+    previous = path.read_bytes().decode("utf-8")
+    if previous == value:
+        return False
+    path.write_bytes(value.encode("utf-8"))
+    return True
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
+    args = parser.parse_args()
+    root = args.root.resolve()
+    changed: list[str] = []
+    stories = {}
+    for locale, labels in LOCALES.items():
+        story = render_story(root, locale, labels)
+        stories[locale] = story
+        path = root / labels["path"]
+        document = path.read_bytes().decode("utf-8")
+        document = re.sub(r'<link\b[^>]*href="/assets/company-story\.css[^"<>]*"[^>]*>', "", document)
+        document = document.replace("</head>", f'<link rel="stylesheet" href="{STYLESHEET}"></head>', 1)
+        document = apply_body(document, story, labels)
+        if write_if_changed(path, document):
+            changed.append(labels["path"])
+    preview_path = root / "preview/index.html"
+    if preview_path.exists():
+        preview = preview_path.read_bytes().decode("utf-8")
+        def update_pages(pages):
+            for locale, labels in LOCALES.items():
+                route = labels["route"]
+                pages[route]["body"] = apply_body(pages[route]["body"], stories[locale], labels)
+        preview = replace_json_assignment(preview, "PAGES", update_pages)
+        preview = re.sub(re.escape(CSS_START) + r".*?" + re.escape(CSS_END), "", preview, flags=re.S)
+        css = (root / "assets/company-story.css").read_text(encoding="utf-8").strip()
+        preview = preview.replace("</style>", f"{CSS_START}\n{css}\n{CSS_END}</style>", 1)
+        if write_if_changed(preview_path, preview):
+            changed.append("preview/index.html")
+    print(json.dumps({"updated": changed, "complete_stories": len(stories)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
