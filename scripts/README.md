@@ -6,6 +6,7 @@ After regenerating HTML, run from the website root:
 
 ```sh
 node scripts/update-service-galleries.mjs .
+python3 scripts/apply_company_story.py .
 ```
 
 The update is idempotent. It preserves the first navigation item, the fixture detail pages and four related photos on each machining and bellows detail page. Gallery pages retain their original main image. The existing assembly text, quality information and original ISO PDF stay in their source files.
@@ -13,3 +14,11 @@ The update is idempotent. It preserves the first navigation item, the fixture de
 The current deployed preview uses the same hosted image assets as the main website. Apply equivalent content updates to the preview page map whenever source HTML changes.
 
 Composite-image gallery panels open in the generated `assets/photo-views/` HTML pages. These static views display only the selected quadrant of the existing image at its original 3:2 aspect ratio, without modifying the image or requiring JavaScript. Do not restore `parts-b.webp#panel=…` links: a browser does not crop a raster image from its URL fragment. The generator also updates these links in the preview page map. Photo views are marked `noindex` and excluded from the content-page generator and sitemap.
+
+## Complete company story
+
+Approved complete stories live in `content/company-story/zh-Hant.md`, `en.md` and `ja.md`. Keep the founder's introduction and all six chapters in each language. The story sits below the About hero and before the existing service-area section; the hero includes a `#company-story` entry link.
+
+`apply_company_story.py` uses only Python's standard library. It is idempotent and patches the three About pages and their preview entries. It preserves the preview's existing certification header and short inquiry layout, all other preview entries, and existing mailto handling. Its CSS is scoped to the story and embedded in the preview with explicit markers.
+
+The user-provided image is preserved without editing as `assets/company-story-hydrogen.webp` (2048 × 1536). Story images link directly to the original in a new tab. Do not label this image as a verified test, customer delivery or factory photograph, and do not copy any display values from the image into product specifications. Current copy uses multi-rotor hydrogen UAV and 5 kW-class generator wording, without first/smallest claims.
