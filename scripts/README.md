@@ -1,6 +1,6 @@
 # Navigation and service photos
 
-Updated 2026-12-09. Keep About first in every locale: About, Machining, Bellows, Subassembly, Quality, Contact.
+Updated 2026-12-10. Keep About first in every locale: About, Machining, Bellows, Subassembly, Quality, Contact.
 
 After regenerating HTML, run from the website root:
 
@@ -14,6 +14,12 @@ The update is idempotent. It preserves the first navigation item, the fixture de
 The current deployed preview uses the same hosted image assets as the main website. Apply equivalent content updates to the preview page map whenever source HTML changes.
 
 Composite-image gallery panels open in the generated `assets/photo-views/` HTML pages. These static views display only the selected quadrant of the existing image at its original 3:2 aspect ratio, without modifying the image or requiring JavaScript. Do not restore `parts-b.webp#panel=…` links: a browser does not crop a raster image from its URL fragment. The generator also updates these links in the preview page map. Photo views are marked `noindex` and excluded from the content-page generator and sitemap.
+
+## Service detail main images
+
+Each of the seven service detail routes in all three languages has one static main image (`figure.tile.service-detail-photo`) in place of the old card linking back to itself. The page's `h1` supplies the service name; do not add the duplicate caption, arrow or self-link again. Keep the image's existing alternative text, dimensions and crop. The retained `tile` class preserves the existing single-image and mobile layout; scoped styles remove the link-like hover effect.
+
+The generator applies this change to both the published HTML and the corresponding 21 preview entries. Genuine links to other services, homepage/category navigation cards, all four related photos and their enlargement links are preserved. The other preview entries and its existing header, contact layout and company story remain unchanged.
 
 ## Complete company story
 
