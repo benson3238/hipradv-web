@@ -39,10 +39,9 @@ body{min-height:100vh;display:grid;place-items:center}
 const style = `.service-gallery{padding:36px 0 64px}.service-gallery h2{font-size:clamp(24px,3vw,34px);margin:0 0 24px}.service-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.service-gallery figure{margin:0;min-width:0}.service-gallery .gallery-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:#202326;border:1px solid #cbd1d6;cursor:zoom-in}.gallery-photo img{display:block;width:100%;height:100%;object-fit:contain}.gallery-photo .gallery-panel{display:block;width:100%;height:100%;background-size:200% 200%;background-repeat:no-repeat}.service-gallery figcaption{padding:12px 0;font-size:16px;line-height:1.6}.service-gallery a:focus-visible{outline:3px solid #2c9b85;outline-offset:4px}@media(max-width:640px){.service-gallery{padding:24px 0 40px}.service-gallery-grid{grid-template-columns:1fr;gap:20px}}`;
 const detailStyle = `.service-detail-photo .tile-photo{transition:none}.service-detail-photo:hover .tile-photo{filter:none}`;
 
-// A service detail page already names the service in its h1. Keep its main
-// image, but do not render a second entry card linking back to the same page.
-// Other service cards remain real links, including the welding/bellows links.
-function simplifySelfCard(html, route) {
+// A service detail page shows its own main image and four related photos.
+// Service-selection cards belong on the homepage and manufacturing index.
+function simplifyServiceDetail(html, route) {
  let replaced = 0;
  const result = html.replace(/<a class="tile" href="([^"]+)">([\s\S]*?)<\/a>/g, (card, href, contents) => {
   if (href !== route) return card;
@@ -53,7 +52,16 @@ function simplifySelfCard(html, route) {
  });
  assert(replaced <= 1, `Multiple self-linked service cards: ${route}`);
  assert((result.match(/<figure class="tile service-detail-photo">/g) || []).length === 1, `Missing main service image: ${route}`);
- return result;
+ const gridStart = result.indexOf('<div class="photo-grid">');
+ const contentsStart = gridStart + '<div class="photo-grid">'.length;
+ const gridEnd = result.indexOf('</div></div></section>', contentsStart);
+ assert(gridStart >= 0 && gridEnd > contentsStart, `Missing service photo grid: ${route}`);
+ const grid = result.slice(contentsStart, gridEnd);
+ const images = grid.match(/<figure class="tile service-detail-photo">[\s\S]*?<\/figure>/g) || [];
+ assert(images.length === 1, `Expected one service main image: ${route}`);
+ const remainder = grid.replace(images[0], '').replace(/<a\b(?=[^>]*\bclass="tile")[^>]*>[\s\S]*?<\/a>/g, '').trim();
+ assert(remainder === '', `Unexpected content in service photo grid: ${route}`);
+ return result.slice(0, contentsStart) + images[0] + result.slice(gridEnd);
 }
 const photo = (src, zh, en, ja, panel) => ({src,labels:[zh,en,ja],panel});
 const configs = {
@@ -119,7 +127,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  html=html.replaceAll(`href="/${lang.prefix}manufacturing/#fixtures"`,`href="/${lang.prefix}manufacturing/fixtures/"`);
  const key=route.slice(lang.prefix.length);
  if(configs[key]){
-  html=simplifySelfCard(html,'/'+route);
+  html=simplifyServiceDetail(html,'/'+route);
   html=html.replace(/<section class="section service-gallery"[\s\S]*?<\/section>/g,'').replace(/<style data-service-gallery>[\s\S]*?<\/style>/g,'');
   const figures=configs[key].map(p=>{
    assert(fs.existsSync(path.join(root,p.src)),p.src);
@@ -152,7 +160,7 @@ if (fs.existsSync(previewFile)) {
   for (const key of Object.keys(configs)) {
    const route = '/'+lang.prefix+key;
    assert(pages[route], `Missing preview service page: ${route}`);
-   pages[route].body = simplifySelfCard(pages[route].body, route);
+   pages[route].body = simplifyServiceDetail(pages[route].body, route);
   }
  }
  preview = preview.replace(pageMap[0], () => pageMap[1]+JSON.stringify(pages)+pageMap[3]);
