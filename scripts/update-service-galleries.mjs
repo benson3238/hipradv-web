@@ -4,6 +4,38 @@ import assert from 'node:assert/strict';
 
 const root = path.resolve(process.argv[2] || '.');
 const esc = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+// Open composite-image panels in a static, single-photo view. A fragment on a
+// raster image cannot crop it, so keep the crop in the display layer instead.
+const panelTitles = [
+ '夾持治具與配件 | Clamping fixture and components | クランプ治具と関連部品',
+ '波紋管與焊接端部 | Bellows and welded ends | ベローズと溶接端部',
+ '法蘭式波紋管 | Flanged bellows | フランジ付きベローズ'
+];
+const panelView = panel => `/assets/photo-views/parts-b-${panel}.html`;
+const panelDir = path.join(root, 'assets/photo-views');
+assert(fs.existsSync(path.join(root, 'assets/parts-b.webp')));
+fs.mkdirSync(panelDir, {recursive:true});
+for (const [panel, title] of panelTitles.entries()) {
+ const position = `${panel % 2 ? 'right' : 'left'} ${panel < 2 ? 'top' : 'bottom'}`;
+ const html = `<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${esc(title)} | HiPrime</title>
+<style>
+html,body{margin:0;background:#101214}
+body{min-height:100vh;display:grid;place-items:center}
+.photo{width:min(100vw,150vh);aspect-ratio:3/2;background-image:url('../parts-b.webp');background-size:200% 200%;background-position:${position};background-repeat:no-repeat}
+@supports(height:100dvh){body{min-height:100dvh}.photo{width:min(100vw,150dvh)}}
+</style>
+</head>
+<body><main class="photo" role="img" aria-label="${esc(title)}"></main></body>
+</html>
+`;
+ fs.writeFileSync(path.join(root, panelView(panel)), html);
+}
 const style = `.service-gallery{padding:36px 0 64px}.service-gallery h2{font-size:clamp(24px,3vw,34px);margin:0 0 24px}.service-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.service-gallery figure{margin:0;min-width:0}.service-gallery .gallery-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:#202326;border:1px solid #cbd1d6;cursor:zoom-in}.gallery-photo img{display:block;width:100%;height:100%;object-fit:contain}.gallery-photo .gallery-panel{display:block;width:100%;height:100%;background-size:200% 200%;background-repeat:no-repeat}.service-gallery figcaption{padding:12px 0;font-size:16px;line-height:1.6}.service-gallery a:focus-visible{outline:3px solid #2c9b85;outline-offset:4px}@media(max-width:640px){.service-gallery{padding:24px 0 40px}.service-gallery-grid{grid-template-columns:1fr;gap:20px}}`;
 const photo = (src, zh, en, ja, panel) => ({src,labels:[zh,en,ja],panel});
 const configs = {
@@ -44,7 +76,7 @@ const configs = {
   photo('/images/mfg-pipe-weld.jpg','搭配法蘭管件','Companion flanged pipe components','関連フランジ配管部品')]
 };
 const langs = [{prefix:'',i:0,fixture:'客製化治具',heading:'相關照片',zoom:'點擊放大照片'}, {prefix:'en/',i:1,fixture:'Custom fixtures',heading:'Related photos',zoom:'Open full-size photo'}, {prefix:'jp/',i:2,fixture:'専用治具',heading:'関連写真',zoom:'写真を拡大'}];
-function filesAt(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='preview'?[]:e.isDirectory()?filesAt(path.join(dir,e.name)):[path.join(dir,e.name)]);}
+function filesAt(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='preview'||e.name==='photo-views'?[]:e.isDirectory()?filesAt(path.join(dir,e.name)):[path.join(dir,e.name)]);}
 for(const lang of langs){
  const src=path.join(root,lang.prefix,'manufacturing/cnc-milling/index.html');
  const dst=path.join(root,lang.prefix,'manufacturing/fixtures/index.html');
@@ -74,7 +106,8 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
    assert(fs.existsSync(path.join(root,p.src)),p.src);
    const label=p.labels[lang.i];
    const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="1448" height="1086" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
-   return `<figure><a class="gallery-photo" href="${p.src}${p.panel===undefined?'':'#panel='+p.panel}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label+' — '+lang.zoom)}">${visual}</a><figcaption>${esc(label)}</figcaption></figure>`;
+   const href = p.panel === undefined ? p.src : panelView(p.panel);
+   return `<figure><a class="gallery-photo" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label+' — '+lang.zoom)}">${visual}</a><figcaption>${esc(label)}</figcaption></figure>`;
   }).join('');
   const gallery=`<section class="section service-gallery" aria-labelledby="related-photos"><div class="wrap"><h2 id="related-photos">${lang.heading}</h2><div class="service-gallery-grid">${figures}</div></div></section>`;
   const contact=html.indexOf('<section class="inquiry-cta"');
@@ -87,4 +120,12 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
 let sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 for(const l of langs){const url='https://hipradv.com/'+l.prefix+'manufacturing/fixtures/';if(!sitemap.includes(url))sitemap=sitemap.replace('</urlset>',`<url><loc>${url}</loc></url></urlset>`);}
 fs.writeFileSync(path.join(root,'sitemap.xml'),sitemap);
-console.log(JSON.stringify({root,pages,galleries,photosPerGallery:4,newFixturePages:3}));
+const previewFile = path.join(root, 'preview/index.html');
+if (fs.existsSync(previewFile)) {
+ let preview = fs.readFileSync(previewFile, 'utf8');
+ for (const panel of panelTitles.keys()) {
+  preview = preview.replaceAll(`/assets/parts-b.webp#panel=${panel}`, panelView(panel));
+ }
+ fs.writeFileSync(previewFile, preview);
+}
+console.log(JSON.stringify({root,pages,galleries,photosPerGallery:4,newFixturePages:3,panelPhotoViews:panelTitles.length}));
