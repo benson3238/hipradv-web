@@ -19,7 +19,7 @@ Composite-image gallery panels open in the generated `assets/photo-views/` HTML 
 
 Each of the seven service detail routes in all three languages has one static main image (`figure.tile.service-detail-photo`) in place of the old card linking back to itself. The page's `h1` supplies the service name; do not add the duplicate caption, arrow or self-link again. Keep the image's existing alternative text, dimensions and crop. The retained `tile` class preserves the existing single-image and mobile layout; scoped styles remove the link-like hover effect.
 
-The generator applies this change to both the published HTML and the corresponding 21 preview entries. Genuine links to other services, homepage/category navigation cards, all four related photos and their enlargement links are preserved. The other preview entries and its existing header, contact layout and company story remain unchanged.
+The generator applies this layout to both the published HTML and the corresponding 21 preview entries. Each detail page's main photo grid contains only its own static image. Do not restore the extra turning, milling, fixture or assembly selection cards on the semiconductor page, or the extra service selection card on either bellows page. Those entries remain available from the homepage, manufacturing index and shared navigation. All four related photos and their enlargement links are preserved. The other preview entries and its existing header, contact layout and company story remain unchanged.
 
 ## Complete company story
 
