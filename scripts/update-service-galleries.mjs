@@ -94,10 +94,11 @@ const configs = {
   photo("/images/semiconductor-20261211-05.webp","圓形吸附盤量測","Circular chuck inspection","円形吸着プレートの測定"),
   photo("/images/semiconductor-20261211-06.webp","設備底板與支架","Equipment baseplates and brackets","装置用ベースプレートとブラケット")],
  'manufacturing/sheet-metal/': [
-  photo('/images/sheet-metal.jpg','鈑金支架與折彎件','Sheet metal brackets and bends','板金ブラケットと曲げ部品'),
-  photo('/images/mfg-sheet-bend.jpg','鈑金折彎','Sheet metal bending','板金曲げ加工'),
-  photo('/images/mfg-enclosure.jpg','鈑金箱體','Sheet metal enclosure','板金筐体'),
-  photo('/images/mfg-welded-frame.jpg','焊接框架','Welded frame','溶接フレーム')],
+  photo("/images/sheet-metal-20261211-01.webp","設備鈑金箱體與外殼","Sheet metal equipment enclosures","装置用板金筐体・カバー",undefined,2048,1536),
+  photo("/images/sheet-metal-20261211-02.webp","散熱開孔焊接箱體","Welded enclosure with ventilation slots","放熱スリット付き溶接筐体",undefined,2048,1536),
+  photo("/images/sheet-metal-20261211-03.webp","鈑金焊接機箱框體","Welded sheet metal chassis","板金溶接シャーシ",undefined,2048,1536),
+  photo("/images/sheet-metal-20261211-04.webp","折彎與焊接組件","Bent and welded sheet metal components","曲げ加工・溶接部品",undefined,2048,1536),
+  photo("/images/sheet-metal-20261211-05.webp","設備焊接機架","Welded equipment frame","装置用溶接フレーム",undefined,2048,1536)],
  'manufacturing/fixtures/': [
   photo("/images/fixtures-20261211-01.webp","客製化定位與夾持治具","Custom locating and clamping fixtures","専用位置決め・クランプ治具",undefined,2048,1536),
   photo("/images/fixtures-20261211-02.webp","多工位夾持治具","Multi-station clamping fixture","多ステーションクランプ治具",undefined,2048,1536),
