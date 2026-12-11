@@ -15,6 +15,8 @@ The separate server liquid-cooling pages at `/applications/server-liquid-cooling
 
 Use `/images/cnc-turning-cover-20261211.webp` for the turning / CNC turn-mill selection tile on the homepage and machining index, in all locales and preview. Keep the full 2048 × 1536 photo visible and do not add it to the turning detail gallery.
 
+Use `/images/cnc-milling-cover-20261211.jpg` for the CNC milling selection tile on the homepage and machining index, in all locales and preview. Preserve the full 1152 × 864 original JPEG photo and leave the six detail-gallery photos unchanged.
+
 The machining index contains only turning / CNC turn-mill, CNC milling, semiconductor equipment parts, sheet metal welding, and custom fixtures. Keep bellows welding, bellows supply and subassembly tiles out of the machining index in all three languages and the preview. Their independent pages, images, and global navigation remain available.
 
 The current deployed preview uses the same hosted image assets as the main website. Apply equivalent content updates to the preview page map whenever source HTML changes.
