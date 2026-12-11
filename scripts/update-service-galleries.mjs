@@ -63,7 +63,7 @@ function simplifyServiceDetail(html, route) {
  assert(remainder === '', `Unexpected content in service photo grid: ${route}`);
  return result.slice(0, contentsStart) + images[0] + result.slice(gridEnd);
 }
-const photo = (src, zh, en, ja, panel) => ({src,labels:[zh,en,ja],panel});
+const photo = (src, zh, en, ja, panel, width, height) => ({src,labels:[zh,en,ja],panel,width,height});
 const configs = {
  'manufacturing/cnc-turning/': [
   photo("/images/cnc-turning-20261211-01.webp","滾花螺紋軸套","Knurled threaded sleeve","ローレット付きねじスリーブ"),
@@ -99,10 +99,11 @@ const configs = {
   photo('/images/mfg-enclosure.jpg','鈑金箱體','Sheet metal enclosure','板金筐体'),
   photo('/images/mfg-welded-frame.jpg','焊接框架','Welded frame','溶接フレーム')],
  'manufacturing/fixtures/': [
-  photo('/images/automation-parts.jpg','治具底板與定位支架','Fixture baseplate and locating brackets','治具ベースと位置決めブラケット'),
-  photo('/images/cnc-milling.jpg','加工夾持配置','Machining workholding','加工用ワーク保持'),
-  photo('/assets/semiconductor-vacuum.webp','精密支撐盤','Precision support plate','精密支持プレート'),
-  photo('/assets/parts-b.webp','夾持治具與配件','Clamping fixture and components','クランプ治具と関連部品',0)],
+  photo("/images/fixtures-20261211-01.webp","客製化定位與夾持治具","Custom locating and clamping fixtures","専用位置決め・クランプ治具",undefined,2048,1536),
+  photo("/images/fixtures-20261211-02.webp","多工位夾持治具","Multi-station clamping fixture","多ステーションクランプ治具",undefined,2048,1536),
+  photo("/images/fixtures-20261211-03.webp","滑軌式組裝治具","Linear-guide assembly fixture","リニアガイド付き組立治具",undefined,2048,1536),
+  photo("/images/fixtures-20261211-04.webp","環形定位夾具","Ring-shaped locating fixture","リング状位置決め治具",undefined,1672,941),
+  photo("/images/fixtures-20261211-05.webp","多孔真空吸附盤","Perforated vacuum chuck","多孔真空吸着プレート",undefined,1448,1086)],
  'manufacturing/welding/': [
   photo('/images/precision-bellows.jpg','金屬波紋管','Metal bellows','金属ベローズ'),
   photo('/assets/parts-b.webp','波紋管端部焊接','Bellows end welds','ベローズ端部溶接',1),
@@ -145,7 +146,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
   const figures=configs[key].map(p=>{
    assert(fs.existsSync(path.join(root,p.src)),p.src);
    const label=p.labels[lang.i];
-   const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="${/\/(?:cnc-(turning|milling)|semiconductor)-20261211-\d+\.webp$/.test(p.src)?2048:1448}" height="${/\/(?:cnc-(turning|milling)|semiconductor)-20261211-\d+\.webp$/.test(p.src)?1536:1086}" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
+   const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="${p.width??(/\/(?:cnc-(turning|milling)|semiconductor)-20261211-\d+\.webp$/.test(p.src)?2048:1448)}" height="${p.height??(/\/(?:cnc-(turning|milling)|semiconductor)-20261211-\d+\.webp$/.test(p.src)?1536:1086)}" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
    const href = p.panel === undefined ? p.src : panelView(p.panel);
    return `<figure><a class="gallery-photo" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label+' — '+lang.zoom)}">${visual}</a><figcaption>${esc(label)}</figcaption></figure>`;
   }).join('');
