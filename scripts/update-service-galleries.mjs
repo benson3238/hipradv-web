@@ -117,7 +117,14 @@ const configs = {
   photo('/images/precision-bellows.jpg','多種尺寸波紋管','Bellows in different sizes','各種サイズのベローズ'),
   photo('/assets/parts-b.webp','波紋管與焊接端部','Bellows and welded ends','ベローズと溶接端部',1),
   photo('/assets/parts-b.webp','法蘭式波紋管','Flanged bellows','フランジ付きベローズ',2),
-  photo('/images/mfg-pipe-weld.jpg','搭配法蘭管件','Companion flanged pipe components','関連フランジ配管部品')]
+  photo('/images/mfg-pipe-weld.jpg','搭配法蘭管件','Companion flanged pipe components','関連フランジ配管部品'),
+  photo("/images/bellows-welding-20261211-01.webp","長型法蘭波紋管","Long flanged bellows","長尺フランジ付きベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-02.webp","不同長度直管端波紋管","Plain-end bellows in various lengths","各種長さの直管端ベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-03.webp","KF 真空法蘭系列","KF vacuum flange series","KF真空フランジシリーズ",undefined,2048,1152),
+  photo("/images/bellows-welding-20261211-04.webp","不同管徑直管端波紋管","Plain-end bellows in various diameters","各種管径の直管端ベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-05.webp","雙端法蘭波紋管焊接","Bellows with welded flanges at both ends","両端フランジ溶接ベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-06.webp","直管端波紋管系列","Plain-end bellows series","直管端ベローズシリーズ",undefined,2048,1152),
+  photo("/images/bellows-welding-20261211-07.webp","多尺寸法蘭波紋管","Flanged bellows in various sizes","各種サイズのフランジ付きベローズ",undefined,2048,1536)]
 };
 const langs = [{prefix:'',i:0,fixture:'客製化治具',heading:'相關照片',zoom:'點擊放大照片'}, {prefix:'en/',i:1,fixture:'Custom fixtures',heading:'Related photos',zoom:'Open full-size photo'}, {prefix:'jp/',i:2,fixture:'専用治具',heading:'関連写真',zoom:'写真を拡大'}];
 function filesAt(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='preview'||e.name==='photo-views'?[]:e.isDirectory()?filesAt(path.join(dir,e.name)):[path.join(dir,e.name)]);}
