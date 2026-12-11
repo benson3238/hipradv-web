@@ -106,10 +106,13 @@ const configs = {
   photo("/images/fixtures-20261211-04.webp","環形定位夾具","Ring-shaped locating fixture","リング状位置決め治具",undefined,1672,941),
   photo("/images/fixtures-20261211-05.webp","多孔真空吸附盤","Perforated vacuum chuck","多孔真空吸着プレート",undefined,1448,1086)],
  'manufacturing/welding/': [
-  photo('/images/precision-bellows.jpg','金屬波紋管','Metal bellows','金属ベローズ'),
-  photo('/assets/parts-b.webp','波紋管端部焊接','Bellows end welds','ベローズ端部溶接',1),
-  photo('/images/mfg-pipe-weld.jpg','法蘭管件焊接','Flanged pipe weldments','フランジ配管溶接品'),
-  photo('/images/mfg-laser-weld.jpg','管件焊接配置','Pipe welding setup','配管溶接の構成')],
+  photo("/images/bellows-welding-20261211-01.webp","長型法蘭波紋管","Long flanged bellows","長尺フランジ付きベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-02.webp","不同長度直管端波紋管","Plain-end bellows in various lengths","各種長さの直管端ベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-03.webp","KF 真空法蘭系列","KF vacuum flange series","KF真空フランジシリーズ",undefined,2048,1152),
+  photo("/images/bellows-welding-20261211-04.webp","不同管徑直管端波紋管","Plain-end bellows in various diameters","各種管径の直管端ベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-05.webp","雙端法蘭波紋管焊接","Bellows with welded flanges at both ends","両端フランジ溶接ベローズ",undefined,2048,1536),
+  photo("/images/bellows-welding-20261211-06.webp","直管端波紋管系列","Plain-end bellows series","直管端ベローズシリーズ",undefined,2048,1152),
+  photo("/images/bellows-welding-20261211-07.webp","多尺寸法蘭波紋管","Flanged bellows in various sizes","各種サイズのフランジ付きベローズ",undefined,2048,1536)],
  'applications/bellows/': [
   photo('/images/precision-bellows.jpg','多種尺寸波紋管','Bellows in different sizes','各種サイズのベローズ'),
   photo('/assets/parts-b.webp','波紋管與焊接端部','Bellows and welded ends','ベローズと溶接端部',1),
