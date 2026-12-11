@@ -1,6 +1,6 @@
 # Navigation and service photos
 
-Updated 2026-12-11. Keep About first in every locale: About, Machining, Vacuum bellows welding & sales, Subassembly, Quality, Contact. The global bellows navigation label is 真空波紋管焊接與買賣 (zh-Hant), Vacuum bellows welding & sales (en), and 真空ベローズ溶接・販売 (ja); keep the original destination `/applications/bellows/` and its localized equivalents.
+Updated 2026-12-11. Keep About first in every locale: About, Machining, Vacuum bellows welding & sales, Server liquid-cooling bellows, Subassembly, Quality, Contact. The global bellows navigation label is 真空波紋管焊接與買賣 (zh-Hant), Vacuum bellows welding & sales (en), and 真空ベローズ溶接・販売 (ja); keep the original destination `/applications/bellows/` and its localized equivalents.
 
 After regenerating HTML, run from the website root:
 
@@ -10,6 +10,8 @@ python3 scripts/apply_company_story.py .
 ```
 
 The update is idempotent. It preserves the first navigation item, the fixture detail pages and the configured related photos (13 turning, 6 milling, 6 semiconductor, 5 fixtures, 5 sheet metal, 7 bellows welding, and 11 on the bellows supply detail page). Gallery pages retain their original main image. The existing assembly text, quality information and original ISO PDF stay in their source files.
+
+The separate server liquid-cooling pages at `/applications/server-liquid-cooling/` and its localized equivalents contain seven original WebP photos (six portrait product configurations and one landscape application illustration). Keep their dedicated gallery, localized titles, language-switcher links, and sitemap entries. Keep their navigation item immediately after vacuum bellows, without adding a duplicate tile to the machining index.
 
 The machining index contains only turning / CNC turn-mill, CNC milling, semiconductor equipment parts, sheet metal welding, and custom fixtures. Keep bellows welding, bellows supply and subassembly tiles out of the machining index in all three languages and the preview. Their independent pages, images, and global navigation remain available.
 

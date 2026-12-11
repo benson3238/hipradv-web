@@ -164,6 +164,26 @@ function renameBellowsNav(html,lang){
  if(count!==1)throw Error("Expected exactly one bellows navigation item, got "+count);
  return updated;
 }
+
+const coolingRoute='applications/server-liquid-cooling/';
+const coolingNavLabels=['伺服器水冷波紋管','Server liquid-cooling bellows','サーバー液冷用ベローズ'];
+// Keep the server cooling item adjacent to the vacuum bellows item.
+function ensureCoolingNav(html,lang,currentRoute){
+ const bellowsHref='/'+lang.prefix+'applications/bellows/';
+ const coolingHref='/'+lang.prefix+coolingRoute;
+ const active=currentRoute==='/'+lang.prefix+coolingRoute;
+ let changed=0;
+ const result=html.replace(/<nav\b[^>]*id="navigation"[^>]*>[\s\S]*?<\/nav>/g,nav=>{
+  nav=nav.replace(/<a\b[^>]*>[^<]*<\/a>/g,a=>a.match(/\bhref="([^"]+)"/)?.[1]===coolingHref&&!/\blang=/.test(a)?'':a);
+  return nav.replace(/<a\b[^>]*>[^<]*<\/a>/g,a=>{
+   if(a.match(/\bhref="([^"]+)"/)?.[1]!==bellowsHref||/\blang=/.test(a))return a;
+   changed++;
+   return (active?a.replace(' aria-current="page"',''):a)+'<a href="'+coolingHref+'"'+(active?' aria-current="page"':'')+'>'+coolingNavLabels[lang.i]+'</a>';
+  });
+ });
+ if(changed!==1)throw Error('Expected one vacuum bellows navigation item, got '+changed);
+ return result;
+}
 let pages=0,galleries=0;
 for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  let html=fs.readFileSync(file,'utf8');if(html.includes('http-equiv="refresh"'))continue;
@@ -176,6 +196,8 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  });
  html=html.replaceAll(`href="/${lang.prefix}manufacturing/#fixtures"`,`href="/${lang.prefix}manufacturing/fixtures/"`);
  html=renameBellowsNav(html,lang);
+ html=ensureCoolingNav(html,lang,'/'+route);
+ html=html.replace(/href="\/assets\/v21\.css(?:\?v=[^"]*)?"/,'href="/assets/v21.css?v=20261211c"');
  const key=route.slice(lang.prefix.length);
  if(key==='manufacturing/') html=scopeMachiningIndex(html,lang);
  if(configs[key]){
@@ -198,6 +220,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
 }
 let sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 for(const l of langs){const url='https://hipradv.com/'+l.prefix+'manufacturing/fixtures/';if(!sitemap.includes(url))sitemap=sitemap.replace('</urlset>',`<url><loc>${url}</loc></url></urlset>`);}
+for(const l of langs){const url='https://hipradv.com/'+l.prefix+coolingRoute;if(!sitemap.includes(url))sitemap=sitemap.replace('</urlset>',`<url><loc>${url}</loc></url></urlset>`);}
 fs.writeFileSync(path.join(root,'sitemap.xml'),sitemap);
 const previewFile = path.join(root, 'preview/index.html');
 if (fs.existsSync(previewFile)) {
@@ -211,6 +234,7 @@ if (fs.existsSync(previewFile)) {
  for (const [route,page] of Object.entries(pages)) {
   const locale=langs.find(l=>l.prefix&&route.startsWith('/'+l.prefix))||langs[0];
   page.body=renameBellowsNav(page.body,locale);
+  page.body=ensureCoolingNav(page.body,locale,route);
  }
  for (const lang of langs) {
   const machiningRoute='/'+lang.prefix+'manufacturing/';
