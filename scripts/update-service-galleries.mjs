@@ -139,6 +139,17 @@ for(const lang of langs){
   fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,html);
  }
 }
+
+ // Keep the machining index scoped to machining and fixtures; the separate
+ // bellows and subassembly service pages and global navigation remain intact.
+function scopeMachiningIndex(html, lang) {
+ const excluded = new Set(['manufacturing/welding/','applications/bellows/','assembly/'].map(route => '/'+lang.prefix+route));
+ html = html.replace(/<a\b[^>]*\bclass="tile"[^>]*>[\s\S]*?<\/a>/g, tile => excluded.has(tile.match(/\bhref="([^"]+)"/)?.[1]) ? '' : tile);
+ const localizedCopy = [[["零件加工、焊接、波紋管與組裝詢價。","零件加工、鈑金焊接及客製化治具詢價。"],["零件加工、波紋管焊接與供應、半成品組裝，皆可提供圖面、照片、預估數量與期望交期洽詢。","零件加工、鈑金焊接及客製化治具，皆可提供圖面、照片、預估數量與期望交期洽詢。"]],[["inquiries for machining, welding, bellows and subassembly from","inquiries for machining, sheet metal welding and custom fixtures from"],["for machining, bellows supply and welding, or subassembly inquiries.","for machining, sheet metal welding or custom fixture inquiries."]],[["部品加工、溶接、ベローズ、組立のご相談","部品加工、板金溶接、専用治具のご相談"],["部品加工、ベローズ溶接・供給、組立について、","部品加工、板金溶接、専用治具について、"]]];
+ for(const [oldText,newText] of localizedCopy[lang.i]) html=html.replace(oldText,newText);
+ return html;
+}
+
 let pages=0,galleries=0;
 for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  let html=fs.readFileSync(file,'utf8');if(html.includes('http-equiv="refresh"'))continue;
@@ -151,6 +162,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  });
  html=html.replaceAll(`href="/${lang.prefix}manufacturing/#fixtures"`,`href="/${lang.prefix}manufacturing/fixtures/"`);
  const key=route.slice(lang.prefix.length);
+ if(key==='manufacturing/') html=scopeMachiningIndex(html,lang);
  if(configs[key]){
   html=simplifyServiceDetail(html,'/'+route);
   html=html.replace(/<section class="section service-gallery"[\s\S]*?<\/section>/g,'').replace(/<style data-service-gallery>[\s\S]*?<\/style>/g,'');
@@ -182,6 +194,9 @@ if (fs.existsSync(previewFile)) {
  assert(pageMap, 'Missing preview page map');
  const pages = JSON.parse(pageMap[2]);
  for (const lang of langs) {
+  const machiningRoute='/'+lang.prefix+'manufacturing/';
+  assert(pages[machiningRoute], `Missing preview machining index: ${machiningRoute}`);
+  pages[machiningRoute].body=scopeMachiningIndex(pages[machiningRoute].body,lang);
   for (const key of Object.keys(configs)) {
    const route = '/'+lang.prefix+key;
    assert(pages[route], `Missing preview service page: ${route}`);
