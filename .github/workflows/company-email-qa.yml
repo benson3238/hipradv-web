@@ -1,0 +1,19 @@
+name: Company email cutover QA
+on:
+  push:
+    branches: ['qa/company-email-20261212']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check public pages and live form recipient without sending
+        run: node .github/qa/company-email.cjs
