@@ -37,7 +37,7 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
     const data=new FormData(form);
     const fields=[['Contact',data.get('contact')],['Company',data.get('company')],['Email',data.get('email')],['Phone',data.get('phone')],['Requirement type',data.get('type')],['Requirements',data.get('requirements')]];
     const body=fields.map(([name,value])=>`${name}: ${String(value||'').trim()}`).join('\r\n\r\n');
-    window.location.href=`mailto:benson3238@gmail.com?subject=${encodeURIComponent(form.dataset.subject||'Website inquiry')}&body=${encodeURIComponent(body)}`;
+    window.location.href=`mailto:benson@worldwidetw.com?subject=${encodeURIComponent(form.dataset.subject||'Website inquiry')}&body=${encodeURIComponent(body)}`;
   });
 });
 
