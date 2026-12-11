@@ -2,7 +2,6 @@ name: Production website QA
 on:
   push:
     branches: ['qa/production-20261212']
-    paths: ['.github/workflows/production-qa.yml', '.github/qa/**']
   workflow_dispatch:
 permissions:
   contents: read
