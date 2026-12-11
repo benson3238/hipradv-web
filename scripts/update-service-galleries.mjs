@@ -150,6 +150,20 @@ function scopeMachiningIndex(html, lang) {
  return html;
 }
 
+
+const bellowsNavLabels = ["真空波紋管焊接與買賣","Vacuum bellows welding &amp; sales","真空ベローズ溶接・販売"];
+const previousBellowsNavLabels = ["波紋管","Bellows","ベローズ"];
+function renameBellowsNav(html,lang){
+ const href="/"+lang.prefix+"applications/bellows/";
+ let count=0;
+ const updated=html.replace(/<nav\b[^>]*id="navigation"[^>]*>[\s\S]*?<\/nav>/g,nav=>nav.replace(/(<a\b[^>]*>)([^<]*)(<\/a>)/g,(whole,start,label,end)=>{
+  if(start.match(/\bhref="([^"]+)"/)?.[1]!==href||/\blang=/.test(start))return whole;
+  if(label!==previousBellowsNavLabels[lang.i]&&label!==bellowsNavLabels[lang.i])throw Error("Unexpected label "+label);
+  count++;return start+bellowsNavLabels[lang.i]+end;
+ }));
+ if(count!==1)throw Error("Expected exactly one bellows navigation item, got "+count);
+ return updated;
+}
 let pages=0,galleries=0;
 for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  let html=fs.readFileSync(file,'utf8');if(html.includes('http-equiv="refresh"'))continue;
@@ -161,6 +175,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
   assert(match,route);return start+match[0]+links.replace(match[0],'')+end;
  });
  html=html.replaceAll(`href="/${lang.prefix}manufacturing/#fixtures"`,`href="/${lang.prefix}manufacturing/fixtures/"`);
+ html=renameBellowsNav(html,lang);
  const key=route.slice(lang.prefix.length);
  if(key==='manufacturing/') html=scopeMachiningIndex(html,lang);
  if(configs[key]){
@@ -193,6 +208,10 @@ if (fs.existsSync(previewFile)) {
  const pageMap = preview.match(/(const PAGES=)([\s\S]*?)(;\s*const ASSETS=)/);
  assert(pageMap, 'Missing preview page map');
  const pages = JSON.parse(pageMap[2]);
+ for (const [route,page] of Object.entries(pages)) {
+  const locale=langs.find(l=>l.prefix&&route.startsWith('/'+l.prefix))||langs[0];
+  page.body=renameBellowsNav(page.body,locale);
+ }
  for (const lang of langs) {
   const machiningRoute='/'+lang.prefix+'manufacturing/';
   assert(pages[machiningRoute], `Missing preview machining index: ${machiningRoute}`);
