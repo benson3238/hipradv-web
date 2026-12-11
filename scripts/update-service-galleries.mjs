@@ -87,10 +87,12 @@ const configs = {
   photo("/images/cnc-milling-20261211-05.webp","銅色支架與塊件","Copper-colored brackets and blocks","銅色のブラケットとブロック"),
   photo("/images/cnc-milling-20261211-06.webp","框體與底板零件","Frames and baseplates","フレームとベースプレート")],
  'applications/semiconductor/': [
-  photo('/images/semiconductor-parts.jpg','設備腔體零件','Equipment chamber component','装置用チャンバー部品'),
-  photo('/images/wafer-handling.jpg','承載與搬送零件','Handling component','搬送部品'),
-  photo('/images/automation-parts.jpg','設備底板與支架','Equipment baseplates and brackets','装置用ベースとブラケット'),
-  photo('/images/mfg-small-parts.jpg','精密機構零件','Precision mechanical components','精密機構部品')],
+  photo("/images/semiconductor-20261211-01.webp","精密框體尺寸檢測","Precision frame dimensional inspection","精密フレームの寸法検査"),
+  photo("/images/semiconductor-20261211-02.webp","多孔流道塊件","Multi-port manifold blocks","多孔流路ブロック"),
+  photo("/images/semiconductor-20261211-03.webp","晶圓搬送機構零件","Wafer-handling mechanism component","ウェーハ搬送機構部品"),
+  photo("/images/semiconductor-20261211-04.webp","精密設備腔體","Precision equipment chamber","精密装置チャンバー"),
+  photo("/images/semiconductor-20261211-05.webp","圓形吸附盤量測","Circular chuck inspection","円形吸着プレートの測定"),
+  photo("/images/semiconductor-20261211-06.webp","設備底板與支架","Equipment baseplates and brackets","装置用ベースプレートとブラケット")],
  'manufacturing/sheet-metal/': [
   photo('/images/sheet-metal.jpg','鈑金支架與折彎件','Sheet metal brackets and bends','板金ブラケットと曲げ部品'),
   photo('/images/mfg-sheet-bend.jpg','鈑金折彎','Sheet metal bending','板金曲げ加工'),
@@ -143,7 +145,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
   const figures=configs[key].map(p=>{
    assert(fs.existsSync(path.join(root,p.src)),p.src);
    const label=p.labels[lang.i];
-   const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="${/\/cnc-(turning|milling)-20261211-\d+\.webp$/.test(p.src)?2048:1448}" height="${/\/cnc-(turning|milling)-20261211-\d+\.webp$/.test(p.src)?1536:1086}" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
+   const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="${/\/(?:cnc-(turning|milling)|semiconductor)-20261211-\d+\.webp$/.test(p.src)?2048:1448}" height="${/\/(?:cnc-(turning|milling)|semiconductor)-20261211-\d+\.webp$/.test(p.src)?1536:1086}" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
    const href = p.panel === undefined ? p.src : panelView(p.panel);
    return `<figure><a class="gallery-photo" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label+' — '+lang.zoom)}">${visual}</a><figcaption>${esc(label)}</figcaption></figure>`;
   }).join('');
