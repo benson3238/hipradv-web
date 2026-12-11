@@ -63,6 +63,26 @@ function simplifyServiceDetail(html, route) {
  assert(remainder === '', `Unexpected content in service photo grid: ${route}`);
  return result.slice(0, contentsStart) + images[0] + result.slice(gridEnd);
 }
+
+const galleryOnlyRoutes = new Set(["manufacturing/cnc-turning/","manufacturing/cnc-milling/","applications/semiconductor/","manufacturing/sheet-metal/","manufacturing/fixtures/","applications/bellows/"]);
+function removeRepeatedServicePhoto(html, route, key) {
+ if(!galleryOnlyRoutes.has(key)) return simplifyServiceDetail(html,route);
+ // Older generated HTML may still contain self-link cards or a static cover.
+ // The published detail page should show only its product gallery.
+ if(!html.includes('<div class="photo-grid">')) {
+  assert(/<section class="section service-gallery"/.test(html), 'Missing gallery: '+route);
+  return html;
+ }
+ const normalized=simplifyServiceDetail(html,route);
+ const block=/<section class="section"><div class="wrap"><div class="photo-grid"><figure class="tile service-detail-photo">[\s\S]*?<\/figure><\/div><\/div><\/section>/g;
+ assert((normalized.match(block)||[]).length===1,'Unexpected cover section: '+route);
+ return normalized.replace(block,'');
+}
+function filterRepeatedBellowsCovers(html,key) {
+ if(key!=='applications/bellows/')return html;
+ return html.replace(/<section class="section service-gallery"[\s\S]*?<\/section>/g,g=>g.replace(/<figure><a class="gallery-photo" href="\/assets\/photo-views\/parts-b-[12]\.html"[^>]*>[\s\S]*?<\/figure>/g,''));
+}
+
 const photo = (src, zh, en, ja, panel, width, height) => ({src,labels:[zh,en,ja],panel,width,height});
 const configs = {
  'manufacturing/cnc-turning/': [
@@ -115,8 +135,6 @@ const configs = {
   photo("/images/bellows-welding-20261211-07.webp","多尺寸法蘭波紋管","Flanged bellows in various sizes","各種サイズのフランジ付きベローズ",undefined,2048,1536)],
  'applications/bellows/': [
   photo('/images/precision-bellows.jpg','多種尺寸波紋管','Bellows in different sizes','各種サイズのベローズ'),
-  photo('/assets/parts-b.webp','波紋管與焊接端部','Bellows and welded ends','ベローズと溶接端部',1),
-  photo('/assets/parts-b.webp','法蘭式波紋管','Flanged bellows','フランジ付きベローズ',2),
   photo('/images/mfg-pipe-weld.jpg','搭配法蘭管件','Companion flanged pipe components','関連フランジ配管部品'),
   photo("/images/bellows-welding-20261211-01.webp","長型法蘭波紋管","Long flanged bellows","長尺フランジ付きベローズ",undefined,2048,1536),
   photo("/images/bellows-welding-20261211-02.webp","不同長度直管端波紋管","Plain-end bellows in various lengths","各種長さの直管端ベローズ",undefined,2048,1536),
@@ -201,7 +219,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  const key=route.slice(lang.prefix.length);
  if(key==='manufacturing/') html=scopeMachiningIndex(html,lang);
  if(configs[key]){
-  html=simplifyServiceDetail(html,'/'+route);
+  html=removeRepeatedServicePhoto(html,'/'+route,key);
   html=html.replace(/<section class="section service-gallery"[\s\S]*?<\/section>/g,'').replace(/<style data-service-gallery>[\s\S]*?<\/style>/g,'');
   const figures=configs[key].map(p=>{
    assert(fs.existsSync(path.join(root,p.src)),p.src);
@@ -243,7 +261,7 @@ if (fs.existsSync(previewFile)) {
   for (const key of Object.keys(configs)) {
    const route = '/'+lang.prefix+key;
    assert(pages[route], `Missing preview service page: ${route}`);
-   pages[route].body = simplifyServiceDetail(pages[route].body, route);
+   pages[route].body = filterRepeatedBellowsCovers(removeRepeatedServicePhoto(pages[route].body, route, key),key);
   }
  }
  preview = preview.replace(pageMap[0], () => pageMap[1]+JSON.stringify(pages)+pageMap[3]);
