@@ -107,7 +107,6 @@ const configs = {
   photo("/images/cnc-milling-20261211-05.webp","銅色支架與塊件","Copper-colored brackets and blocks","銅色のブラケットとブロック"),
   photo("/images/cnc-milling-20261211-06.webp","框體與底板零件","Frames and baseplates","フレームとベースプレート")],
  'applications/semiconductor/': [
-  photo("/images/semiconductor-20261211-01.webp","精密框體尺寸檢測","Precision frame dimensional inspection","精密フレームの寸法検査"),
   photo("/images/semiconductor-20261211-02.webp","多孔流道塊件","Multi-port manifold blocks","多孔流路ブロック"),
   photo("/images/semiconductor-20261211-03.webp","晶圓搬送機構零件","Wafer-handling mechanism component","ウェーハ搬送機構部品"),
   photo("/images/semiconductor-20261211-04.webp","精密設備腔體","Precision equipment chamber","精密装置チャンバー"),

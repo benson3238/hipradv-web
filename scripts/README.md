@@ -9,7 +9,7 @@ node scripts/update-service-galleries.mjs .
 python3 scripts/apply_company_story.py .
 ```
 
-The update is idempotent. It preserves the first navigation item, the fixture detail pages and the configured related photos (13 turning, 6 milling, 6 semiconductor, 5 fixtures, 5 sheet metal, 7 bellows welding, and 9 on the bellows supply detail page). The five machining detail pages and vacuum bellows page omit their repeated homepage cover and display the related gallery directly after the heading. The former standalone bellows welding page retains its existing layout. The existing assembly text, quality information and original ISO PDF stay in their source files.
+The update is idempotent. It preserves the first navigation item, the fixture detail pages and the configured related photos (13 turning, 6 milling, 5 semiconductor, 5 fixtures, 5 sheet metal, 7 bellows welding, and 9 on the bellows supply detail page). The five machining detail pages and vacuum bellows page omit their repeated homepage cover and display the related gallery directly after the heading. The former standalone bellows welding page retains its existing layout. The existing assembly text, quality information and original ISO PDF stay in their source files.
 
 The separate server liquid-cooling pages at `/applications/server-liquid-cooling/` and its localized equivalents contain seven original WebP photos (six portrait product configurations and one landscape application illustration). Keep their dedicated gallery, localized titles, language-switcher links, and sitemap entries. Keep their navigation item immediately after vacuum bellows, without adding a duplicate tile to the machining index.
 
