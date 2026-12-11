@@ -25,6 +25,16 @@ async function open(page, route) {
   assert.equal(response?.status(), 200);
   await page.locator('main').waitFor({ state: 'visible', timeout: 10000 });
   await page.evaluate(() => document.fonts.ready);
+  const images = await page.evaluate(async () => {
+    const all = [...document.images];
+    all.forEach(img => img.loading = 'eager');
+    return Promise.all(all.map(async img => {
+      try { await img.decode(); return {src:img.currentSrc||img.src, ok:img.naturalWidth>0}; }
+      catch { return {src:img.currentSrc||img.src, ok:false}; }
+    }));
+  });
+  assert.deepEqual(images.filter(img=>!img.ok), [], 'Image decode failures');
+  return images.length;
 }
 async function screenshot(page, name, fullPage = false) {
   await page.screenshot({ path: path.join(output, name + '.png'), fullPage, timeout: 20000 });
@@ -40,7 +50,13 @@ async function screenshot(page, name, fullPage = false) {
     page.setDefaultTimeout(8000);
     await check(tag+' homepage layout and navigation', async () => {
       await open(page, prefix+'/');
+      const floating = page.locator('a.floating');
+      await floating.waitFor({state:'visible'});
       await screenshot(page, tag+'-home');
+      await page.locator('#contact').scrollIntoViewIfNeeded();
+      await floating.waitFor({state:'hidden'});
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await floating.waitFor({state:'visible'});
       const sizes = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
       assert.ok(sizes.scroll <= sizes.width + 2, 'Horizontal overflow '+JSON.stringify(sizes));
       const nav = page.locator('#navigation');
@@ -64,7 +80,9 @@ async function screenshot(page, name, fullPage = false) {
     await check(tag+' contact page native validation and form', async () => {
       await open(page,prefix+'/contact/');
       const f = page.locator('form.inquiry-form').first();
-      await f.scrollIntoViewIfNeeded(); await screenshot(page,tag+'-contact');
+      await f.scrollIntoViewIfNeeded();
+      await page.locator('a.floating').waitFor({state:'hidden'});
+      await screenshot(page,tag+'-contact');
       assert.equal(await f.locator('select[name=type] option').count(),8);
       assert.equal(await f.evaluate(el => el.checkValidity()),false);
       await f.locator('[name=contact]').fill('QA TEST - DO NOT SEND');
@@ -95,6 +113,32 @@ async function screenshot(page, name, fullPage = false) {
       await popup.close();
       return { href };
     });
+    const remaining = ['/about/','/manufacturing/','/manufacturing/cnc-turning/','/manufacturing/sheet-metal/','/manufacturing/fixtures/','/manufacturing/welding/','/applications/semiconductor/','/applications/bellows/','/applications/server-liquid-cooling/','/assembly/','/quality/'];
+    for(const route of remaining){
+      const slug=route.split('/').filter(Boolean).join('-');
+      await check(tag+' '+route+' full-page layout and image decode', async()=>{
+        const imageCount=await open(page,prefix+route);
+        const sizes=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+        assert.ok(sizes.scroll<=sizes.width+2,'Horizontal overflow '+JSON.stringify(sizes));
+        const gallery=page.locator('.gallery-photo, .story-image-link');
+        const count=await gallery.count();
+        if(count>0){
+          const link=gallery.first(), href=await link.getAttribute('href');
+          await link.scrollIntoViewIfNeeded();
+          const [popup]=await Promise.all([page.waitForEvent('popup'),link.click()]);
+          try {
+            await popup.waitForLoadState('domcontentloaded');
+            assert.equal(new URL(popup.url()).pathname,new URL(href,root).pathname);
+            assert.ok(await popup.locator('img').first().evaluate(async el=>{await el.decode();return el.naturalWidth>0;}));
+          } finally {await popup.close();}
+        }
+        if(device==='mobile'&&['/about/','/quality/','/applications/server-liquid-cooling/'].includes(route)){
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+          await screenshot(page,tag+'-'+slug);
+        }
+        return {images:imageCount,galleryLinks:count,firstPopupChecked:count>0,...sizes};
+      });
+    }
     await context.close();
    }
   }
