@@ -13,6 +13,8 @@ The update is idempotent. It preserves the first navigation item, the fixture de
 
 The separate server liquid-cooling pages at `/applications/server-liquid-cooling/` and its localized equivalents contain seven original WebP photos (six portrait product configurations and one landscape application illustration). Keep their dedicated gallery, localized titles, language-switcher links, and sitemap entries. Keep their navigation item immediately after vacuum bellows, without adding a duplicate tile to the machining index.
 
+Use `/images/cnc-turning-cover-20261211.webp` for the turning / CNC turn-mill selection tile on the homepage and machining index, in all locales and preview. Keep the full 2048 × 1536 photo visible and do not add it to the turning detail gallery.
+
 The machining index contains only turning / CNC turn-mill, CNC milling, semiconductor equipment parts, sheet metal welding, and custom fixtures. Keep bellows welding, bellows supply and subassembly tiles out of the machining index in all three languages and the preview. Their independent pages, images, and global navigation remain available.
 
 The current deployed preview uses the same hosted image assets as the main website. Apply equivalent content updates to the preview page map whenever source HTML changes.

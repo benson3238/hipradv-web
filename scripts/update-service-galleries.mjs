@@ -202,6 +202,24 @@ function ensureCoolingNav(html,lang,currentRoute){
  if(changed!==1)throw Error('Expected one vacuum bellows navigation item, got '+changed);
  return result;
 }
+function updateTurningCover(html,lang){
+ const href="/"+lang.prefix+"manufacturing/cnc-turning/";
+ const src="/images/cnc-turning-cover-20261211.webp";
+ let matched=0;
+ const result=html.replace(/<a\b[^>]*\bclass="tile"[^>]*>[\s\S]*?<\/a>/g,card=>{
+  if(card.match(/\bhref="([^"]+)"/)?.[1]!==href)return card;
+  matched++;
+  const label=card.match(/<h3>([^<]+)<\/h3>/)?.[1];
+  if(!label)throw Error("Missing turning caption");
+  const pic=card.match(/<div class="tile-photo parts-a panel-0"[^>]*><\/div>|<img class="tile-photo"[^>]*>/);
+  if(!pic)throw Error("Missing turning photo");
+  const img=`<img class="tile-photo" src="${src}" width="2048" height="1536" alt="${label}" loading="lazy" decoding="async" style="height:auto;object-fit:contain;display:block">`;
+  return card.replace(pic[0],()=>img);
+ });
+ if(matched!==1)throw Error("Expected one turning card, got "+matched);
+ return result;
+}
+
 let pages=0,galleries=0;
 for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  let html=fs.readFileSync(file,'utf8');if(html.includes('http-equiv="refresh"'))continue;
@@ -218,6 +236,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
  html=html.replace(/href="\/assets\/v21\.css(?:\?v=[^"]*)?"/,'href="/assets/v21.css?v=20261211c"');
  const key=route.slice(lang.prefix.length);
  if(key==='manufacturing/') html=scopeMachiningIndex(html,lang);
+ if(key===''||key==='manufacturing/') html=updateTurningCover(html,lang);
  if(configs[key]){
   html=removeRepeatedServicePhoto(html,'/'+route,key);
   html=html.replace(/<section class="section service-gallery"[\s\S]*?<\/section>/g,'').replace(/<style data-service-gallery>[\s\S]*?<\/style>/g,'');
@@ -253,6 +272,7 @@ if (fs.existsSync(previewFile)) {
   const locale=langs.find(l=>l.prefix&&route.startsWith('/'+l.prefix))||langs[0];
   page.body=renameBellowsNav(page.body,locale);
   page.body=ensureCoolingNav(page.body,locale,route);
+  if(route==='/'+locale.prefix||route==='/'+locale.prefix+'manufacturing/') page.body=updateTurningCover(page.body,locale);
  }
  for (const lang of langs) {
   const machiningRoute='/'+lang.prefix+'manufacturing/';
