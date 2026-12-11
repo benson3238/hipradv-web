@@ -1,0 +1,37 @@
+name: Redirect preflight and WebKit QA
+on:
+  push:
+    branches: ['qa/redirect-webkit-20261212']
+permissions:
+  contents: read
+jobs:
+  redirect-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Inspect first HTTP response and Location
+        run: node .github/qa/redirect-preflight.cjs
+  webkit-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install WebKit
+        run: |
+          mkdir -p "$RUNNER_TEMP/hipradv-webkit"
+          npm install --prefix "$RUNNER_TEMP/hipradv-webkit" --no-save --no-package-lock playwright@1.64.1
+          "$RUNNER_TEMP/hipradv-webkit/node_modules/.bin/playwright" install --with-deps webkit
+          cp .github/qa/webkit.cjs "$RUNNER_TEMP/hipradv-webkit/"
+      - name: Verify live site in WebKit
+        run: node "$RUNNER_TEMP/hipradv-webkit/webkit.cjs"
