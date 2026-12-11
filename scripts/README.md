@@ -1,6 +1,6 @@
 # Navigation and service photos
 
-Updated 2026-12-10. Keep About first in every locale: About, Machining, Bellows, Subassembly, Quality, Contact.
+Updated 2026-12-11. Keep About first in every locale: About, Machining, Bellows, Subassembly, Quality, Contact.
 
 After regenerating HTML, run from the website root:
 
@@ -9,7 +9,7 @@ node scripts/update-service-galleries.mjs .
 python3 scripts/apply_company_story.py .
 ```
 
-The update is idempotent. It preserves the first navigation item, the fixture detail pages and four related photos on each machining and bellows detail page. Gallery pages retain their original main image. The existing assembly text, quality information and original ISO PDF stay in their source files.
+The update is idempotent. It preserves the first navigation item, the fixture detail pages and the configured related photos (13 turning, 6 milling, and 4 on the remaining configured machining and bellows detail pages). Gallery pages retain their original main image. The existing assembly text, quality information and original ISO PDF stay in their source files.
 
 The current deployed preview uses the same hosted image assets as the main website. Apply equivalent content updates to the preview page map whenever source HTML changes.
 
@@ -19,7 +19,7 @@ Composite-image gallery panels open in the generated `assets/photo-views/` HTML 
 
 Each of the seven service detail routes in all three languages has one static main image (`figure.tile.service-detail-photo`) in place of the old card linking back to itself. The page's `h1` supplies the service name; do not add the duplicate caption, arrow or self-link again. Keep the image's existing alternative text, dimensions and crop. The retained `tile` class preserves the existing single-image and mobile layout; scoped styles remove the link-like hover effect.
 
-The generator applies this layout to both the published HTML and the corresponding 21 preview entries. Each detail page's main photo grid contains only its own static image. Do not restore the extra turning, milling, fixture or assembly selection cards on the semiconductor page, or the extra service selection card on either bellows page. Those entries remain available from the homepage, manufacturing index and shared navigation. All four related photos and their enlargement links are preserved. The other preview entries and its existing header, contact layout and company story remain unchanged.
+The generator applies this layout to both the published HTML and the corresponding 21 preview entries. Each detail page's main photo grid contains only its own static image. Do not restore the extra turning, milling, fixture or assembly selection cards on the semiconductor page, or the extra service selection card on either bellows page. Those entries remain available from the homepage, manufacturing index and shared navigation. All configured related photos and their enlargement links are preserved. The turning and milling galleries use the approved 2048 × 1536 WebP originals. The other preview entries and its existing header, contact layout and company story remain unchanged.
 
 ## Complete company story
 

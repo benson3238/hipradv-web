@@ -39,7 +39,7 @@ body{min-height:100vh;display:grid;place-items:center}
 const style = `.service-gallery{padding:36px 0 64px}.service-gallery h2{font-size:clamp(24px,3vw,34px);margin:0 0 24px}.service-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.service-gallery figure{margin:0;min-width:0}.service-gallery .gallery-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:#202326;border:1px solid #cbd1d6;cursor:zoom-in}.gallery-photo img{display:block;width:100%;height:100%;object-fit:contain}.gallery-photo .gallery-panel{display:block;width:100%;height:100%;background-size:200% 200%;background-repeat:no-repeat}.service-gallery figcaption{padding:12px 0;font-size:16px;line-height:1.6}.service-gallery a:focus-visible{outline:3px solid #2c9b85;outline-offset:4px}@media(max-width:640px){.service-gallery{padding:24px 0 40px}.service-gallery-grid{grid-template-columns:1fr;gap:20px}}`;
 const detailStyle = `.service-detail-photo .tile-photo{transition:none}.service-detail-photo:hover .tile-photo{filter:none}`;
 
-// A service detail page shows its own main image and four related photos.
+// A service detail page shows its own main image and configured related photos.
 // Service-selection cards belong on the homepage and manufacturing index.
 function simplifyServiceDetail(html, route) {
  let replaced = 0;
@@ -66,15 +66,26 @@ function simplifyServiceDetail(html, route) {
 const photo = (src, zh, en, ja, panel) => ({src,labels:[zh,en,ja],panel});
 const configs = {
  'manufacturing/cnc-turning/': [
-  photo('/images/cnc-turning-selected.jpg','螺紋階梯軸套','Threaded stepped sleeve','ねじ付き段付きスリーブ'),
-  photo('/images/automatic-lathe-parts.jpg','小型車削零件','Small turned components','小型旋削部品'),
-  photo('/images/mfg-turning.jpg','車床加工','Turning process','旋削加工'),
-  photo('/images/turn-mill-parts.jpg','車銑複合零件','Turn-mill components','複合旋盤加工部品')],
+  photo("/images/cnc-turning-20261211-01.webp","滾花螺紋軸套","Knurled threaded sleeve","ローレット付きねじスリーブ"),
+  photo("/images/cnc-turning-20261211-02.webp","階梯軸與螺紋套筒","Stepped shafts and threaded sleeves","段付きシャフトとねじスリーブ"),
+  photo("/images/cnc-turning-20261211-03.webp","法蘭零件尺寸檢測","Flange component inspection","フランジ部品の寸法検査"),
+  photo("/images/cnc-turning-20261211-04.webp","CNC 車削加工","CNC turning process","CNC旋削加工"),
+  photo("/images/cnc-turning-20261211-05.webp","大型螺紋法蘭","Large threaded flange","大型ねじ付きフランジ"),
+  photo("/images/cnc-turning-20261211-06.webp","精密法蘭與管件","Precision flanges and fittings","精密フランジと管継手"),
+  photo("/images/cnc-turning-20261211-07.webp","CNC 車銑複合加工","CNC turn-mill machining","CNC複合加工"),
+  photo("/images/cnc-turning-20261211-08.webp","小型精密車削零件","Small precision turned components","小型精密旋削部品"),
+  photo("/images/cnc-turning-20261211-09.webp","多面加工軸套與接頭","Multi-face machined sleeves and fittings","多面加工スリーブと継手"),
+  photo("/images/cnc-turning-20261211-10.webp","小型零件光學檢查","Optical inspection of small components","小型部品の光学検査"),
+  photo("/images/cnc-turning-20261211-11.webp","多孔內螺紋法蘭","Multi-port internally threaded flange","多孔内ねじ付きフランジ"),
+  photo("/images/cnc-turning-20261211-12.webp","車銑複合機構零件","Turn-mill mechanical components","複合加工機構部品"),
+  photo("/images/cnc-turning-20261211-13.webp","小徑零件車削加工","Small-diameter turning","小径部品の旋削加工")],
  'manufacturing/cnc-milling/': [
-  photo('/images/cnc-three-axis-selected.jpg','銑削機構零件','Milled mechanical component','切削機構部品'),
-  photo('/images/cnc-milling.jpg','銑床加工','Milling process','フライス加工'),
-  photo('/images/automation-parts.jpg','機構底板與支架','Mechanical baseplates and brackets','機構ベースとブラケット'),
-  photo('/images/mfg-milling.jpg','銑削零件','Milled components','フライス加工部品')],
+  photo("/images/cnc-milling-20261211-01.webp","工程塑膠銑削零件","Milled engineering plastic components","エンジニアリングプラスチック切削部品"),
+  photo("/images/cnc-milling-20261211-02.webp","精密槽孔板件","Precision slotted plates","精密長穴加工プレート"),
+  photo("/images/cnc-milling-20261211-03.webp","多孔螺紋塊件","Multi-port threaded blocks","多孔ねじ付きブロック"),
+  photo("/images/cnc-milling-20261211-04.webp","深腔銑削零件","Deep-pocket milled components","深いポケット加工部品"),
+  photo("/images/cnc-milling-20261211-05.webp","銅色支架與塊件","Copper-colored brackets and blocks","銅色のブラケットとブロック"),
+  photo("/images/cnc-milling-20261211-06.webp","框體與底板零件","Frames and baseplates","フレームとベースプレート")],
  'applications/semiconductor/': [
   photo('/images/semiconductor-parts.jpg','設備腔體零件','Equipment chamber component','装置用チャンバー部品'),
   photo('/images/wafer-handling.jpg','承載與搬送零件','Handling component','搬送部品'),
@@ -132,7 +143,7 @@ for(const file of filesAt(root).filter(f=>f.endsWith('.html'))){
   const figures=configs[key].map(p=>{
    assert(fs.existsSync(path.join(root,p.src)),p.src);
    const label=p.labels[lang.i];
-   const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="1448" height="1086" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
+   const visual=p.panel===undefined?`<img src="${p.src}" alt="${esc(label)}" width="${/\/cnc-(turning|milling)-20261211-\d+\.webp$/.test(p.src)?2048:1448}" height="${/\/cnc-(turning|milling)-20261211-\d+\.webp$/.test(p.src)?1536:1086}" loading="lazy" decoding="async">`:`<span class="gallery-panel" role="img" aria-label="${esc(label)}" style="background-image:url('${p.src}');background-position:${p.panel%2?'right':'left'} ${p.panel<2?'top':'bottom'}"></span>`;
    const href = p.panel === undefined ? p.src : panelView(p.panel);
    return `<figure><a class="gallery-photo" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label+' — '+lang.zoom)}">${visual}</a><figcaption>${esc(label)}</figcaption></figure>`;
   }).join('');
@@ -169,4 +180,4 @@ if (fs.existsSync(previewFile)) {
  preview = preview.replace(styleAnchor, `/* service-detail-photo:start */${detailStyle}/* service-detail-photo:end */${styleAnchor}`);
  fs.writeFileSync(previewFile, preview);
 }
-console.log(JSON.stringify({root,pages,galleries,photosPerGallery:4,newFixturePages:3,panelPhotoViews:panelTitles.length}));
+console.log(JSON.stringify({root,pages,galleries,photosPerGallery:Object.fromEntries(Object.entries(configs).map(([route,photos])=>[route,photos.length])),newFixturePages:3,panelPhotoViews:panelTitles.length}));
