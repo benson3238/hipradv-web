@@ -40,3 +40,13 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
     window.location.href=`mailto:benson3238@gmail.com?subject=${encodeURIComponent(form.dataset.subject||'Website inquiry')}&body=${encodeURIComponent(body)}`;
   });
 });
+
+// Avoid covering inquiry fields or instructions with the duplicate floating CTA.
+const floatingInquiry=document.querySelector('a.floating');
+const inquirySection=document.querySelector('#contact .inquiry-form')?.closest('#contact');
+if(floatingInquiry&&inquirySection&&'IntersectionObserver' in window){
+  const inquiryObserver=new IntersectionObserver(([entry])=>{
+    floatingInquiry.hidden=entry.isIntersecting;
+  });
+  inquiryObserver.observe(inquirySection);
+}
