@@ -111,7 +111,8 @@ const configs = {
   photo("/images/semiconductor-20261211-03.webp","晶圓搬送機構零件","Wafer-handling mechanism component","ウェーハ搬送機構部品"),
   photo("/images/semiconductor-20261211-04.webp","精密設備腔體","Precision equipment chamber","精密装置チャンバー"),
   photo("/images/semiconductor-20261211-05.webp","圓形吸附盤量測","Circular chuck inspection","円形吸着プレートの測定"),
-  photo("/images/semiconductor-20261211-06.webp","設備底板與支架","Equipment baseplates and brackets","装置用ベースプレートとブラケット")],
+  photo("/images/semiconductor-20261211-06.webp","設備底板與支架","Equipment baseplates and brackets","装置用ベースプレートとブラケット"),
+  photo("/images/semiconductor-20261211-07.webp","精密加工框體零件","Precision-machined frame component","精密加工フレーム部品",undefined,1448,1086)],
  'manufacturing/sheet-metal/': [
   photo("/images/sheet-metal-20261211-01.webp","設備鈑金箱體與外殼","Sheet metal equipment enclosures","装置用板金筐体・カバー",undefined,2048,1536),
   photo("/images/sheet-metal-20261211-02.webp","散熱開孔焊接箱體","Welded enclosure with ventilation slots","放熱スリット付き溶接筐体",undefined,2048,1536),
