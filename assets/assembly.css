@@ -1,0 +1,45 @@
+/* Assembly only. Keep the quote action before the photo on small screens. */
+.assembly-page .part-title .part-links{margin-top:16px;column-gap:0}
+.assembly-page .part-facts h2{margin:4px 0 10px;font-size:18px;line-height:1.45;letter-spacing:normal}
+.assembly-page .part-facts dt{color:var(--part-accent)}
+.assembly-page .part-title,.assembly-page .part-links,.assembly-page .inquiry-form,
+.assembly-page .inquiry-form>label{min-width:0}
+.assembly-page .assembly-bom{margin:0;border-left:3px solid var(--part-accent);padding:10px 14px;background:#edf6f3;color:#304c54;font-size:14px;line-height:1.6}
+.assembly-page .assembly-bom strong{color:#10584e;font-weight:600}
+.assembly-page .part-sector{max-width:84ch}
+.assembly-page .inquiry-form .rfq input[type=file]{min-width:0}
+.assembly-page .contact:not(.overseas-contact) .inquiry-form label{font-size:14px}
+.assembly-page .contact:not(.overseas-contact) .inquiry-form input:not([type=checkbox]):not([type=file]),
+.assembly-page .contact:not(.overseas-contact) .inquiry-form textarea,
+.assembly-page .contact:not(.overseas-contact) .inquiry-form select{font-size:16px;line-height:1.5}
+.assembly-page .contact:not(.overseas-contact) .inquiry-form textarea{min-height:130px}
+.assembly-page .part-title .part-links .button{margin-right:20px}
+.assembly-page .part-trail{column-gap:8px}
+@media(min-width:641px) and (max-width:860px){
+  .assembly-page .part-title .part-links a:not(.button){margin:0}
+}
+@media(max-width:1100px){
+  .assembly-page .product-detail~.floating{display:none}
+}
+@media(max-width:860px){
+  .assembly-page .part-title .part-links{margin-top:14px}
+  .assembly-page .part-facts h2{font-size:17px}
+  .assembly-page .part-links .button{min-height:46px}
+}
+@media(max-width:640px){
+  .assembly-page .part-title .part-links{display:grid;grid-template-columns:1fr auto;gap:0 14px}
+  .assembly-page .part-title .part-links a{margin:0}
+  .assembly-page .part-title .part-links .button{padding:10px 12px;text-align:center;margin:0}
+  .assembly-page .part-title .part-links a:not(.button){font-size:13px}
+  html[lang=en] .assembly-page .part-title .part-links{grid-template-columns:auto 1fr}
+  html[lang=en] .assembly-page .part-title .part-links a:not(.button){justify-self:center}
+  .assembly-page .part-facts dl>div{grid-template-columns:85px minmax(0,1fr);gap:8px}
+  html[lang=en] .assembly-page .part-facts dl>div{grid-template-columns:1fr;gap:3px}
+}
+@media(max-width:520px){
+  .assembly-page .inquiry-form{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:370px){
+  .assembly-page .part-title .part-links,html[lang=en] .assembly-page .part-title .part-links{grid-template-columns:1fr}
+  .assembly-page .part-title .part-links a:not(.button){justify-self:center}
+}
