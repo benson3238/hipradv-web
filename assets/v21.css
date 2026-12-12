@@ -53,3 +53,27 @@ main .eyebrow,main .hero .eyebrow{font-size:20px}
 main .energy .eyebrow{font-size:20px}
 main .assembly-copy .eyebrow{font-size:22px}
 }
+
+/* Homepage integrated manufacturing overview: three language homepages only. */
+.home-page .hero h1{max-width:1080px;font-size:clamp(38px,3.9vw,64px);line-height:1.27}
+.home-page .hero-copy{max-width:720px;margin-bottom:22px}
+.home-page .home-core-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,740px);margin:0 0 24px}
+.home-page .home-core-services a{display:flex;min-width:0;min-height:46px;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border:1px solid #a4c2be99;background:#101a257a;color:white;font-size:15px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.home-page .home-core-services a:hover,.home-page .home-core-services a:focus-visible{background:#217f75;color:#fff;border-color:#9bd4c5}
+.home-page .home-core-services a span{color:#9bd4c5;flex-shrink:0}
+.home-page .hero-regions{margin-top:24px}
+.home-page .home-services-intro{max-width:850px;color:var(--muted);margin:15px 0 0;line-height:1.9}
+.home-page .home-certification{font-weight:600;color:var(--ink);margin:14px 0 8px}
+.home-page .home-detail-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);line-height:1.5}
+.home-page .home-detail-link:hover{color:var(--ink)}
+@media(max-width:680px){
+.home-page .hero{height:auto;min-height:0;max-height:none}
+.home-page .hero-content{height:auto;min-height:0;padding-top:50px;padding-bottom:52px}
+.home-page .hero h1{font-size:clamp(29px,7.7vw,39px);line-height:1.35;letter-spacing:-.6px;margin-bottom:18px}
+.home-page .hero .eyebrow{margin-bottom:16px}
+.home-page .hero-copy{margin-bottom:18px}
+.home-page .home-core-services{gap:7px;margin-bottom:20px}
+.home-page .home-core-services a{font-size:13px;padding:8px 9px;gap:5px;min-height:48px}
+.home-page .hero-regions{margin-top:20px;max-width:100%}
+.home-page .home-services-intro{font-size:14px}
+}
