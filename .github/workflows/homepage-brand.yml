@@ -1,0 +1,26 @@
+name: Homepage brand and navigation QA
+on:
+  push:
+    branches: ['qa/homepage-brand-20261212']
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/homepage-qa"
+          npm install --prefix "$RUNNER_TEMP/homepage-qa" --no-save --no-package-lock playwright@1.64.1
+          "$RUNNER_TEMP/homepage-qa/node_modules/.bin/playwright" install --with-deps chromium
+          cp .github/qa/homepage-brand.cjs "$RUNNER_TEMP/homepage-qa/"
+      - name: Verify live homepage and all navigation
+        run: node "$RUNNER_TEMP/homepage-qa/homepage-brand.cjs"
