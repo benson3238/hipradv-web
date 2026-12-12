@@ -1,0 +1,67 @@
+/* Diagrams are drawn in a single coordinate system. Fit the whole drawing, including both end faces, on narrow screens. */
+.bellows-main .bellows-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:14px}
+.bellows-main .bellows-actions .button{margin:0;background:#146b61;border-color:#146b61}
+.bellows-main .bellows-actions .button:hover{background:#0b5149}
+.bellows-main .bellows-other{margin:0}
+.bellows-key{display:inline-flex;align-items:center;min-height:44px;color:#11665e;font-size:15px;line-height:1.45;font-weight:600}
+.bellows-key span{margin-left:8px}
+.bellows-key:hover{text-decoration:underline;text-underline-offset:4px}
+.bellows-guide{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:30px clamp(32px,5vw,82px);align-items:start;border-top:1px solid #c7d6d9;margin-top:40px;padding-top:36px;color:#162d3d}
+.bellows-guide:focus-visible{outline:2px solid #217f75;outline-offset:6px}
+.bellows-guide h2{font-size:clamp(21px,1.9vw,29px);line-height:1.35;letter-spacing:-.018em;margin:0 0 20px;text-wrap:balance}
+.bellows-guide figure{border:1px solid #d5e0e3;background:#f4f8f9;padding:12px 10px 13px;margin:0}
+.bellows-drawing{width:100%;display:block;height:auto;max-width:565px;margin:0 auto}
+.bellows-guide figcaption{color:#485e6d;font-size:13px;line-height:1.55;text-align:center}
+.bellows-guide dl{margin:0;line-height:1.65;font-size:15px}
+.bellows-guide dl>div{display:grid;grid-template-columns:minmax(95px,24%) minmax(0,1fr);gap:16px;border-bottom:1px solid #d6e0e3;padding:13px 0}
+.bellows-guide .bellows-measure dl>div:last-child{border-bottom:0;padding-bottom:0}
+.bellows-guide dt{font-weight:600;color:#11675f}
+.bellows-guide dd{margin:0;color:#354f5d}
+.bellows-guide .bellows-choose dl{border-top:2px solid #217f75}
+.bellows-guide .bellows-choose p{font-weight:600;color:#233d4c;margin:22px 0 12px;line-height:1.65;font-size:15px}
+.bellows-guide .bellows-flanges>div{grid-template-columns:54px minmax(0,1fr)}
+.bellows-guide .bellows-flanges dt{font-family:Arial,sans-serif;letter-spacing:.04em}
+.bellows-next{display:flex;align-items:center;flex-wrap:wrap;margin-top:12px}
+.bellows-next .bellows-key:first-child{margin-right:24px}
+.bellows-guide .bellows-key{text-decoration:underline;text-underline-offset:4px}
+.bellows-main .contact .contact-intro{max-width:900px;margin-bottom:16px}
+.bellows-sample{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:5px 22px;border-left:3px solid #217f75;background:#e9f3f1;padding:15px 20px;color:#294354;font-size:15px;line-height:1.7;margin:0 0 32px}
+.bellows-sample strong{color:#0d6056}
+.bellows-sample p{margin:0}
+.bellows-main .inquiry-form,.bellows-main .inquiry-form>label,.bellows-main .contact-grid>*{min-width:0}
+.bellows-main .contact:not(.overseas-contact) .inquiry-form label{font-size:14px}
+.bellows-main .contact:not(.overseas-contact) .inquiry-form textarea,
+.bellows-main .contact:not(.overseas-contact) .inquiry-form select,
+.bellows-main .contact:not(.overseas-contact) .inquiry-form input:not([type=checkbox]):not([type=file]){font-size:16px;line-height:1.5}
+.bellows-main .inquiry-form textarea{min-height:128px}
+@media(min-width:861px) and (max-width:1110px){
+  .bellows-guide dl:not(.bellows-flanges)>div{grid-template-columns:1fr;gap:3px}
+}
+@media(max-width:860px){
+  .bellows-guide{grid-template-columns:1fr;margin-top:28px;padding-top:26px}
+  .bellows-guide h2{margin-bottom:14px}
+  .bellows-main .bellows-actions{margin:-2px 0 16px}
+  .bellows-sample{grid-template-columns:1fr;margin-bottom:22px}
+  .bellows-main .overseas-contact .bellows-sample{margin-bottom:6px}
+}
+@media(max-width:580px){
+  .bellows-main .bellows-actions{display:grid;grid-template-columns:auto 1fr;gap:2px 18px}
+  .bellows-main .bellows-actions .button{grid-column:1/-1}
+  .bellows-main .bellows-other{justify-self:end;text-align:right}
+  .bellows-main .bellows-actions a:not(.button){font-size:14px}
+  .bellows-next .bellows-key:first-child{margin-right:18px}
+  .bellows-guide figure{padding:8px 2px 10px}
+  .bellows-guide figcaption{font-size:12px;padding:0 8px}
+  .bellows-guide dl:not(.bellows-flanges)>div{grid-template-columns:1fr;gap:3px;padding:11px 0}
+  .bellows-guide .bellows-flanges>div{grid-template-columns:40px minmax(0,1fr);gap:9px}
+  .bellows-sample{padding:12px 14px}
+  .bellows-main .contact:not(.overseas-contact) .inquiry-form{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  html[lang=en] .bellows-main .bellows-actions{grid-template-columns:1fr}
+  html[lang=en] .bellows-main .bellows-actions a{justify-self:stretch;justify-content:center}
+}
+@media(max-width:365px){
+  .bellows-main .bellows-actions{grid-template-columns:1fr}
+  .bellows-main .bellows-actions a{justify-self:stretch;justify-content:center}
+}
