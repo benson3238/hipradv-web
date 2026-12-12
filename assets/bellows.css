@@ -1,0 +1,65 @@
+/* Bellows product and service details. Shared across the three locales. */
+.bellows-detail{padding:34px 0 56px}
+.bellows-detail .breadcrumb{color:#526675;display:inline-block;margin-bottom:20px;font-size:14px}
+.bellows-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-areas:"intro photos" "details photos" "actions photos";grid-template-rows:auto auto 1fr;column-gap:clamp(32px,5vw,82px);align-items:start}
+.bellows-intro{grid-area:intro}
+.bellows-intro h1{font-size:clamp(32px,3vw,50px);line-height:1.25;margin:0;letter-spacing:-.03em;text-wrap:balance}
+.bellows-intro p{margin:16px 0 24px;line-height:1.8;color:#485967;font-size:17px}
+.bellows-spec{grid-area:details}
+.bellows-spec dl{margin:0;border-top:2px solid var(--accent);font-size:16px;line-height:1.65}
+.bellows-spec dl>div{display:grid;grid-template-columns:minmax(92px,28%) 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bellows-spec dt{font-weight:600}
+.bellows-spec dd{margin:0;color:#374d5e}
+.bellows-spec aside{margin-top:18px;padding:14px 18px;border-left:3px solid #337d75;background:#f2f7f6;font-size:14px;line-height:1.7;color:#374d5e}
+.bellows-spec aside strong{display:block;color:#16695f;margin-bottom:2px}
+.bellows-actions{grid-area:actions;display:flex;flex-wrap:wrap;align-items:center;margin-top:16px}
+.bellows-actions .button{margin:8px 24px 0 0;gap:0;min-height:48px;text-align:center;line-height:1.45}
+.bellows-actions .button span{margin-left:16px}
+.bellows-other{margin-top:8px;display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.5;color:#176b60;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#93bbb6}
+.bellows-other:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.bellows-gallery{grid-area:photos;margin:0;min-width:0}
+.bellows-zoom{display:block;position:relative;background:white;border:1px solid #dbe3e7;cursor:zoom-in}
+.bellows-zoom img{width:100%;height:clamp(306px,30vw,444px);padding:12px;object-fit:contain}
+.bellows-zoom svg{position:absolute;right:10px;top:10px;padding:8px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.bellows-gallery figcaption{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 14px;font-size:14px;line-height:1.5;color:#445769}
+.bellows-count{flex:none;margin-left:12px;font-variant-numeric:tabular-nums;color:#1b7267;font-weight:700}
+.bellows-thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.bellows-thumbs a{display:flex;align-items:center;min-height:48px;background:white;border:1px solid #cbd6da;padding:4px;cursor:pointer}
+.bellows-thumbs img{width:100%;height:clamp(52px,6vw,84px);object-fit:contain}
+.bellows-thumbs a:hover{border-color:var(--accent)}
+.bellows-thumbs a[aria-current=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.bellows-detail+.contact{background:#f6f8f9;border-top:1px solid var(--line);padding:68px 0 86px}
+.bellows-detail+.contact .inquiry-form :is(input,select,textarea){background-color:white}
+.bellows-detail+.contact textarea::placeholder{color:#606f79;opacity:1}
+@media(max-width:1080px){
+ .bellows-spec dl{font-size:15px}
+ .bellows-spec dl>div{padding:11px 0}
+ .bellows-intro p{font-size:16px}
+ .bellows-actions .button{padding:12px 18px}
+}
+@media(max-width:860px){
+ .bellows-detail{padding:22px 0 38px}
+ .bellows-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "actions" "photos" "details"}
+ .bellows-detail .breadcrumb{margin-bottom:14px}
+ .bellows-intro h1{font-size:clamp(28px,6vw,38px)}
+ .bellows-intro p{margin:12px 0 18px}
+ .bellows-actions{margin:-8px 0 18px}
+ .bellows-gallery{width:100%;margin:0 0 24px}
+ .bellows-zoom img{height:clamp(192px,59vw,360px);padding:6px}
+ .bellows-thumbs{gap:7px}
+ .bellows-thumbs img{height:clamp(44px,11vw,78px)}
+ .bellows-thumbs a{padding:2px}
+ .bellows-gallery figcaption{font-size:13px;margin:8px 0 12px}
+ .bellows-detail+.contact{padding:46px 0 68px}
+}
+@media(max-width:520px){
+ .bellows-actions{display:grid;grid-template-columns:1fr;gap:4px}
+ .bellows-actions .button{margin-right:0}
+ .bellows-other{margin-top:0;justify-content:center;text-align:center}
+ .bellows-spec dl>div{grid-template-columns:86px minmax(0,1fr);gap:10px}
+ :lang(en) .bellows-spec dl>div,:lang(ja) .bellows-spec dl>div{grid-template-columns:1fr;gap:2px}
+ .bellows-detail+.contact .inquiry-form input:not([type=checkbox]),.bellows-detail+.contact .inquiry-form textarea,.bellows-detail+.contact .inquiry-form select{font-size:16px}
+}
+
+/* Both pages have a dedicated in-flow inquiry link. */
+main.bellows-main~.floating{display:none}
