@@ -1,0 +1,26 @@
+name: Accent font QA
+on:
+  push:
+    branches: ['qa/accent-font-20261212']
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/accent-font"
+          npm install --prefix "$RUNNER_TEMP/accent-font" --no-save --no-package-lock playwright@1.64.1
+          "$RUNNER_TEMP/accent-font/node_modules/.bin/playwright" install --with-deps chromium
+          cp .github/qa/accent-font.cjs "$RUNNER_TEMP/accent-font/"
+      - name: Verify production typography and layout without analytics
+        run: node "$RUNNER_TEMP/accent-font/accent-font.cjs"
