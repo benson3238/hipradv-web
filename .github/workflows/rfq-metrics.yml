@@ -1,0 +1,25 @@
+name: Inquiry metrics QA
+on:
+  push:
+    branches: ['qa/rfq-metrics-20261212-live']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Prepare isolated browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/contact"
+          npm install --prefix "$RUNNER_TEMP/contact" --no-save --no-package-lock playwright@1.64.1
+          "$RUNNER_TEMP/contact/node_modules/.bin/playwright" install chromium
+          cp .github/qa/contact-check.cjs "$RUNNER_TEMP/contact/"
+      - name: Verify inquiries with simulated receipts and intercepted measurement requests
+        run: node "$RUNNER_TEMP/contact/contact-check.cjs"
