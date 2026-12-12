@@ -1,0 +1,13 @@
+.inquiry-form .rfq{min-width:0}
+.inquiry-form .rfq label,.rfq p,.rfq-list{color:#435365;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.rfq p{margin:8px 0 14px}
+.inquiry-form .rfq input[type=file]{max-width:100%;cursor:pointer}
+.inquiry-form .rfq input[type=file]::file-selector-button{border:1px solid #b8c9cc;background:#fff;color:#162333;padding:8px 12px;margin-right:10px;cursor:pointer}
+.rfq-list ul{margin:0;padding-inline-start:20px}
+.rfq-list button{color:#196b62;border:0;text-decoration:underline;background:none;cursor:pointer;padding:8px 0}
+.inquiry-form .rfq-agree{display:flex;align-items:flex-start;margin:16px 0}
+.inquiry-form .rfq-agree input{flex:none;min-height:0;width:20px;height:20px;margin:2px 10px 0 0;accent-color:#196b62}
+.rfq-success{font-weight:600;overflow-wrap:anywhere;padding:20px;color:#154f45;background:#e9f6f3;border-left:4px solid #217f75}
+.rfq .button{min-height:48px}
+.rfq .button:disabled{opacity:.6;cursor:wait}
+@media(max-width:680px){.rfq .button{width:100%}}
