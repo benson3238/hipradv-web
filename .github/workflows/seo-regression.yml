@@ -1,0 +1,34 @@
+name: SEO final patch verification
+on:
+  push:
+    branches: ['qa/seo-final-patch-20261212']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/hipradv-seo-qa"
+          npm install --prefix "$RUNNER_TEMP/hipradv-seo-qa" --no-save --no-package-lock playwright@1.64.1
+          "$RUNNER_TEMP/hipradv-seo-qa/node_modules/.bin/playwright" install --with-deps chromium
+          cp .github/qa/seo-regression.cjs "$RUNNER_TEMP/hipradv-seo-qa/"
+      - name: Verify deployed website (read only)
+        run: node "$RUNNER_TEMP/hipradv-seo-qa/seo-regression.cjs"
+      - name: Archive QA evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: seo-final-patch
+          path: qa-results/
+          retention-days: 14
+          if-no-files-found: warn
