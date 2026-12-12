@@ -1,0 +1,32 @@
+name: Mobile language switcher QA
+on:
+  push:
+    branches: ['qa/mobile-language-20261212']
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/mobile-lang"
+          npm install --prefix "$RUNNER_TEMP/mobile-lang" --no-save --no-package-lock playwright@1.64.1
+          "$RUNNER_TEMP/mobile-lang/node_modules/.bin/playwright" install --with-deps chromium
+          cp .github/qa/mobile-language.cjs "$RUNNER_TEMP/mobile-lang/"
+      - name: Verify production without sending analytics
+        run: node "$RUNNER_TEMP/mobile-lang/mobile-language.cjs"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: mobile-language-qa
+          path: qa-results/
+          retention-days: 14
