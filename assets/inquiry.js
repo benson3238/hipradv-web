@@ -40,13 +40,13 @@
       input.setCustomValidity(valid(files)?'':copy[6]); status.textContent=input.validationMessage;
     };
     list.querySelector('button').onclick=()=>{input.value='';input.onchange();input.focus();};
-    let busy=false, id='';
+    let busy=false, received=false, id='';
     const fieldLimits={contact:100,company:150,email:254,phone:50,requirements:4000};
     for (const k in fieldLimits) if (form.elements[k]) form.elements[k].maxLength=fieldLimits[k];
     form.addEventListener('input',()=>{if(!busy) id='';});
     form.addEventListener('submit',async e=>{
       e.preventDefault();e.stopImmediatePropagation();
-      if(busy || !form.reportValidity()) return;
+      if(busy || received || !form.reportValidity()) return;
       const files=current();
       if(!valid(files)){status.textContent=copy[6];return;}
       const data=new FormData(form);
@@ -64,8 +64,11 @@
         if(!response.ok) throw Error('response');
         const result=await response.json();
         if(result.ok===true && /^RFQ-[A-F0-9]{20}$/.test(result.ticket)){
+          received=true;
           form.reset();form.textContent='';status.className='full rfq-success';
           status.textContent=copy[5]+' '+result.ticket;form.append(status);
+          // Notify the site only after a validated server receipt. No request or ticket data.
+          try { form.dispatchEvent(new CustomEvent('hiprime:received', {detail:files.length>0})); } catch {}
         }else status.textContent=result.code==='invalid'?copy[6]:copy[7];
       } catch {status.textContent=copy[7];}
       finally {

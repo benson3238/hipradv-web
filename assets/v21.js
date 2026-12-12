@@ -84,3 +84,63 @@ document.querySelectorAll('.direct-info .copy-email').forEach(button=>{
     expire=setTimeout(()=>{feedback.textContent='';},5000);
   });
 });
+
+// Count the contact action on this page. Never forward form values or URLs supplied by a visitor.
+(() => {
+  if (location.origin !== 'https://hipradv.com') return;
+  const pages = new Map([
+    ['/', 'home'], ['/manufacturing/', 'manufacturing'],
+    ['/manufacturing/cnc-turning/', 'cnc_turning'], ['/manufacturing/cnc-milling/', 'cnc_milling'],
+    ['/manufacturing/sheet-metal/', 'sheet_metal'], ['/manufacturing/fixtures/', 'fixtures'],
+    ['/applications/semiconductor/', 'semiconductor'], ['/applications/bellows/', 'bellows_supply'],
+    ['/manufacturing/welding/', 'bellows_welding'], ['/applications/server-liquid-cooling/', 'liquid_cooling'],
+    ['/assembly/', 'assembly'], ['/quality/', 'quality'], ['/about/', 'about'], ['/contact/', 'contact']
+  ]);
+  const section = path => pages.get(path.replace(/^\/(en|jp)\//, '/'));
+  const current = section(location.pathname);
+  if (!current) return;
+  const language = location.pathname.startsWith('/jp/') ? 'ja' :
+    location.pathname.startsWith('/en/') ? 'en' : 'zh-Hant';
+  // If a product led directly to Contact, keep it as the group without storing browsing history.
+  let group = current, referrer = '';
+  if (document.referrer) {
+    try {
+      const ref = new URL(document.referrer);
+      const previous = ref.origin === location.origin && section(ref.pathname);
+      if (previous) {
+        referrer = ref.origin + ref.pathname;
+        if (current === 'contact') group = previous;
+      }
+    } catch { /* No usable referrer. */ }
+  }
+  function count(name, attached) {
+    try {
+      if (typeof window.gtag !== 'function' || navigator.globalPrivacyControl === true ||
+          navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+      const params = {
+        send_to: 'G-4VYP1XPHQF',
+        page_location: location.origin + location.pathname,
+        page_referrer: referrer,
+        content_group: group,
+        site_language: language
+      };
+      if (name === 'generate_lead') {
+        params.lead_source = 'website';
+        params.has_attachment = attached ? 'yes' : 'no';
+      }
+      window.gtag('event', name, params);
+    } catch { /* Analytics must never affect a contact or its receipt. */ }
+  }
+  document.addEventListener('click', event => {
+    if (!event.isTrusted || event.defaultPrevented || event.button !== 0) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    if (link.matches('.line-inquiry') && link.origin === 'https://line.me') count('line_click');
+    else if (link.protocol === 'tel:') count('phone_click');
+  });
+  for (const form of document.querySelectorAll('form.inquiry-form')) {
+    form.addEventListener('hiprime:received', event => {
+      count('generate_lead', event.detail === true);
+    }, { once: true });
+  }
+})();
