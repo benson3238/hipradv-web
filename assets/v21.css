@@ -37,3 +37,19 @@ html{scroll-padding-top:120px}
 .header .mobile-languages a{flex:1 1 0}
 .header nav{top:107px;max-height:calc(100svh - 108px)}
 }
+
+/* Content accent headings: 2x the existing font size at each breakpoint.
+   Navigation, buttons, body copy, and icons remain unchanged. */
+main .eyebrow{font-size:24px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+main .energy .eyebrow{font-size:20px}
+main .regions span{font-size:24px;line-height:1.35;overflow-wrap:anywhere}
+main .company-story .story-chapter-number{font-size:24px;line-height:1.35;overflow-wrap:anywhere}
+main .quality-specs dt{font-size:26px;line-height:1.35;overflow-wrap:anywhere}
+main .assembly-copy .eyebrow{font-size:22px}
+main .assembly-copy .assembly-benefit{font-size:clamp(40px,3.3vw,52px);overflow-wrap:anywhere}
+@media(max-width:1100px){main .assembly-copy .assembly-benefit{font-size:42px}}
+@media(max-width:680px){
+main .eyebrow,main .hero .eyebrow{font-size:20px}
+main .energy .eyebrow{font-size:20px}
+main .assembly-copy .eyebrow{font-size:22px}
+}
