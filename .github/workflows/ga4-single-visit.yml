@@ -1,0 +1,25 @@
+name: GA4 single fresh browser visit
+on:
+  push:
+    branches: ['qa/ga4-single-visit-20261212']
+permissions:
+  contents: read
+jobs:
+  one-visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/ga4-one-visit"
+          npm install --prefix "$RUNNER_TEMP/ga4-one-visit" --no-save --no-package-lock playwright@1.64.1
+          "$RUNNER_TEMP/ga4-one-visit/node_modules/.bin/playwright" install --with-deps chromium
+          cp .github/qa/ga4-single-visit.cjs "$RUNNER_TEMP/ga4-one-visit/"
+      - name: Perform exactly one fresh browser navigation
+        run: node "$RUNNER_TEMP/ga4-one-visit/ga4-single-visit.cjs"
