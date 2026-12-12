@@ -11,3 +11,8 @@
 .rfq .button{min-height:48px}
 .rfq .button:disabled{opacity:.6;cursor:wait}
 @media(max-width:680px){.rfq .button{width:100%}}
+
+.inquiry-form .rfq [hidden]{display:none!important}
+.about-page .inquiry-form .rfq label,.about-page .rfq p,.about-page .rfq-list,.about-page .line-contact p{color:#d0d9e0}
+.about-page .rfq-list button,.about-page .contact-action{color:#94d6c4}
+.about-page .contact-info>a[href]:hover,.about-page .contact-info>a[href]:focus-visible{background:#101a25}
