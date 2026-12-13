@@ -31,7 +31,9 @@ module.exports = {
 'applications/semiconductor': [
 '可詢問哪些半導體設備零件？|可依圖評估晶圓載台、搬送機構件、腔體零件與流道塊。|Which semiconductor equipment parts can you quote?|We review drawings for wafer stages, transfer components, chamber parts and manifold blocks.|どのような半導体製造装置部品の加工を依頼できますか？|ウェーハステージ、搬送機構部品、チャンバー部品、マニホールドなどの加工を図面に基づいて検討します。',
 '詢價時要說明零件的用途嗎？|請說明設備內的安裝位置與配合功能。|What application details should I include?|Describe where the part is installed and how it interfaces with adjacent components.|用途の説明は必要ですか？|装置内の取付位置と相手部品との関係をお知らせください。',
-'吸附盤平面度要如何指定？|請在圖面圈出有效接觸區與平面度量測範圍。|How should I specify flatness on a vacuum chuck?|Mark the working contact area and the region to measure for flatness.|吸着盤の平面度はどう指定しますか？|有効接触面と平面度の測定範囲を図面に示してください。'],
+'吸附盤平面度要如何指定？|請在圖面圈出有效接觸區與平面度量測範圍。|How should I specify flatness on a vacuum chuck?|Mark the working contact area and the region to measure for flatness.|吸着盤の平面度はどう指定しますか？|有効接触面と平面度の測定範囲を図面に示してください。',
+'公差與平面度能做到多少？|孔徑公差最小可達 0.001 mm，平面度依圖面、材質與尺寸大小判斷。|What tolerance and flatness can you achieve?|Hole tolerance can be as tight as 0.001 mm. Flatness is judged against the drawing, material and part size.|公差と平面度はどこまで対応できますか？|穴公差は最小 0.001 mm まで対応可能です。平面度は図面、材質、寸法に応じて判断します。',
+'真空腔體可以做氦氣測漏嗎？|可以。使用 ULVAC HELIOT 711 氦氣測漏儀，允收漏率依客戶圖面及技術規範確認。|Can you helium leak test vacuum chambers?|Yes. We use a ULVAC HELIOT 711 helium leak detector, and the acceptable leak rate follows your drawing and technical specification.|真空チャンバーのヘリウムリーク試験は可能ですか？|可能です。ULVAC HELIOT 711 ヘリウムリークディテクタを使用し、許容リークレートはお客様の図面・技術仕様に基づいて確認します。'],
 'applications/bellows': [
 '波紋管可單獨採購嗎？|成型式與焊接式真空波紋管可單獨採購，也可搭配法蘭。|Can I order bellows separately?|Formed and welded vacuum bellows are available separately or with flanges.|ベローズ単体で購入できますか？|成形・溶接ベローズは単体でもフランジ付きでもご相談いただけます。',
 '搭配法蘭要提供什麼？|請說明兩端的 KF、CF 或 ISO 規格與公稱口徑。|What flange details do you need?|Specify the KF, CF or ISO connection and nominal size at each end.|フランジの指定方法は？|両端それぞれの規格（KF・CF・ISO）と呼び径をお知らせください。',
