@@ -1,0 +1,76 @@
+/* Keep all service shortcuts and the CTA visible as translated text wraps. */
+.home-page .hero {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+.home-page .hero-content {
+  height: auto;
+  min-height: 660px;
+  min-height: clamp(660px, calc(100svh - 94px), 940px);
+}
+.home-page .hero h1 {
+  max-width: min(100%, 1030px);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.home-page .service-motto {
+  margin: 0 0 12px;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.5;
+  color: #fff;
+}
+.home-page .home-core-services a { background-color: #101a25b8; }
+.home-page .home-core-services a > div { min-width: 0; }
+.home-page .home-core-services small {
+  display: block;
+  margin-top: 5px;
+  font-weight: 400;
+  line-height: 1.55;
+  font-size: 13px;
+  color: #eef9f7;
+}
+.home-page .tile-summary, .bellows-gallery .bellows-photo-note {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #354c5c;
+}
+.bellows-gallery .bellows-photo-note { margin: 0 0 16px; }
+.photo-notes { margin: 1em 0; font-size: 15px; line-height: 1.65; }
+.photo-notes summary { cursor: pointer; color: #11685f; padding: 10px 0; }
+.photo-notes ol { padding-inline-start: 1.6em; margin: 0; }
+.photo-notes li { margin-block: .65em; }
+.drawing-email {
+  color: #11685f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .home-page .hero-content { min-height: 0; }
+  .home-page .home-core-services { grid-template-columns: 1fr; }
+}
+.home-page .hero-shade {
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(90deg, rgba(9,16,24,.93), rgba(9,16,24,.77) 49%, rgba(9,16,24,.51));
+}
+.home-page .hero h1 .service-term, .home-page .hero h1 .term-divider {
+  display: inline;
+  color: inherit;
+  white-space: nowrap;
+}
+.home-page .hero h1 .term-divider { color: #9bd4c5; }
+.home-page .hero h1:lang(en) { max-width: 30ch; }
+.home-page .hero-regions { color: #f0f3f5; }
+.home-page .hero .button.ghost { background: #101a25ad; }
+.home-page .hero .button.ghost:hover { background: #217f75; }
+@media (min-width: 961px) {
+  .home-page .hero h1:not(:lang(en)) { font-size: min(3.15vw, 51px); max-width: 100%; }
+}
+@media (max-width: 960px) {
+  .home-page .hero-shade { background: linear-gradient(110deg, #091018e8, #091018a8); }
+  .home-page .hero h1 .service-term { display: block; white-space: normal; }
+  .home-page .hero h1 .term-divider { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .home-page .hero h1:lang(ja) { font-size: clamp(18px, 6.9vw, 38px); }
+  .home-page .hero h1:lang(zh) { font-size: clamp(22px, 8.3vw, 38px); }
+}
