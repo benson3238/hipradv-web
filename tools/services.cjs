@@ -12,7 +12,8 @@ module.exports = {
 '哪些零件可詢問車削？|可依圖加工軸套、階梯軸、螺紋法蘭與管路接頭。|Which parts can be turned?|We machine sleeves, stepped shafts, threaded flanges and pipe fittings to your drawings.|どんな旋削部品を依頼できますか？|図面に基づき、ブッシュ、段付き軸、ねじ込みフランジ、配管継手を加工します。',
 '何時可評估車銑複合加工？|同一工件有徑向孔、平面或偏心特徵時，可一併評估。|When should I consider turn-mill machining?|We can assess turn-mill machining for parts with cross holes, flats or off-centre features.|複合加工を検討するのはどんな場合ですか？|同じ部品に径方向の穴、平面部、偏心部がある場合です。',
 '法蘭圖要標哪些尺寸？|請標示配合內徑、法蘭厚度與螺栓孔分布圓直徑。|What should a flange drawing show?|Mark the mating bore diameter, flange thickness and bolt circle diameter.|フランジ図面には何を記載しますか？|はめあい部の内径、フランジ厚さ、ボルト穴のピッチ円直径を明記してください。',
-'孔徑公差最小能做到多少？|孔徑公差最小可達 0.001 mm，實際依圖面、材質、孔徑尺寸與量測條件確認。|How tight can a hole tolerance be?|Hole tolerance can be as tight as 0.001 mm. We confirm it against the drawing, material, hole size and measurement conditions.|穴公差はどこまで対応できますか？|穴公差は最小 0.001 mm まで対応可能です。図面、材質、穴径、測定条件に応じて確認します。'],
+'孔徑公差最小能做到多少？|孔徑公差最小可達 0.001 mm，實際依圖面、材質、孔徑尺寸與量測條件確認。|How tight can a hole tolerance be?|Hole tolerance can be as tight as 0.001 mm. We confirm it against the drawing, material, hole size and measurement conditions.|穴公差はどこまで対応できますか？|穴公差は最小 0.001 mm まで対応可能です。図面、材質、穴径、測定条件に応じて確認します。',
+'平面度能做到多少？|依圖面、材質與尺寸大小判斷。|What flatness can you achieve?|We judge flatness against the drawing, material and part size.|平面度はどこまで対応できますか？|図面、材質、寸法に応じて判断します。'],
 'manufacturing/cnc-milling': [
 '哪些工件可評估銑削？|設備底板、腔體、支架及治具零件可依圖評估銑削。|Which parts can you mill?|We review drawings for equipment baseplates, chambers, brackets and fixture components.|どんな部品のフライス加工を相談できますか？|装置用ベースプレート、チャンバー、ブラケット、治具部品の図面をもとに加工を検討します。',
 '多面加工或斜孔怎麼評估？|可依圖面特徵，結合自有設備與協力資源評估四軸或五軸加工。|How do you assess parts with angled holes or multiple faces?|We review the geometry and plan four- or five-axis milling using our own equipment and manufacturing partners.|多面加工や斜め穴にはどう対応しますか？|図面の形状を確認し、自社設備と協力先を活用して4軸・5軸加工を検討します。',
