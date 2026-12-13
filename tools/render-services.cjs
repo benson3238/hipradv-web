@@ -48,6 +48,22 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
     assert.equal(fields.length,6);
     return fields.slice(lang*2,lang*2+2);
   });
+  const office = t(
+    {streetAddress:'中正二街586號', addressLocality:'台南市永康區'},
+    {streetAddress:'No. 586, Zhongzheng 2nd St.', addressLocality:'Yongkang Dist., Tainan City'},
+    {streetAddress:'中正二街586号', addressLocality:'台南市永康区'}
+  );
+  // Retain the legal name and every existing alias. Use only names already
+  // published by the site, including the short brand on Japanese pages.
+  const alias = t(null, 'HiPrime Advanced Co., Ltd.', '上元先進');
+  function businessSchema(tag, raw) {
+    const data = JSON.parse(raw);
+    if (data['@id'] !== 'https://hipradv.com/#organization') return tag;
+    data['@type'] = [...new Set([data['@type']].flat().concat('LocalBusiness'))];
+    Object.assign(data.address, office);
+    if (alias) data.alternateName = [...new Set([alias].concat(data.alternateName || []))];
+    return schema(data);
+  }
   const highlights = {
     'manufacturing': t('車削、銑削與治具製作可依圖評估。','Send drawings for turning, milling or fixture work.','旋削・フライス加工・治具製作を図面から検討します。'),
     'manufacturing/sheet-metal': t('從板件折彎到箱體與框架焊接。','Request bent panels, welded enclosures or frames.','板曲げから筐体・フレームの溶接まで対応します。'),
@@ -92,7 +108,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       .replaceAll('加工詢價與圖面上傳','加工詢價與圖面寄送')
       .replaceAll('可上傳圖面與照片並註明','請以 Email 附上圖面與照片，並註明')
       .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請在需求說明列出自備零件與委託項目。零件清單可隨 Email 附上。','List the parts you supply and the work requested. You can attach your BOM in the email.','支給品と依頼範囲をご記入ください。部品表はメールに添付できます。')+'</p>')
-      .replace('"@type":"Organization","@id":"https://hipradv.com/#organization"', '"@type":["Organization","LocalBusiness"],"@id":"https://hipradv.com/#organization"')
+      .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, businessSchema)
       .replaceAll('class="bellows-count">','class="bellows-count" aria-hidden="true">')
       .replace(/(<span class="part-name">[^<]+?)(?:：|: )?<\/span>/g,'$1'+t('：',': ','：')+'</span>')
       .replace(/\/assets\/parts.js\?v=[^"]+/g,'/assets/parts.js?v=20261213-separator');
@@ -155,7 +171,9 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
     const businesses=jsonLd.filter(record=>[record['@type']].flat().includes('LocalBusiness'));
     assert.equal(businesses.length,1,file(key));
     const company=businesses[0];
-    assert(company.name && company.taxID==='53483238' && company.telephone==='+88662316589' && company.address.streetAddress.includes('586'),file(key));
+    assert(company.name==='上元先進股份有限公司' && company.taxID==='53483238' && company.telephone==='+88662316589',file(key));
+    for(const [field,value] of Object.entries(office)) assert.equal(company.address[field],value,file(key));
+    if(alias) assert(company.alternateName.includes(alias),file(key));
     assert(!/data-endpoint|上傳|upload|アップロード|フォームに添付|<input[^>]*type="file"/i.test(html),file(key));
     if(services[key]){
       const faqNodes=jsonLd.filter(x=>x['@type']==='FAQPage');
