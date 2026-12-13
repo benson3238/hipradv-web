@@ -100,3 +100,15 @@ main .assembly-copy .eyebrow{font-size:22px}
   .contact-info>a[href]:hover,.contact-info>a[href]:focus-visible{border-color:var(--accent);background:#f3faf8}
   .contact-action{display:inline;color:#196b62;font-weight:600}
 }
+
+/* Keep the English language selector beside the desktop links. */
+@media (min-width:1101px){
+  html[lang="en"] .header-inner{gap:16px}
+  html[lang="en"] .header #navigation{flex-wrap:nowrap;column-gap:clamp(9px,1vw,16px)}
+  html[lang="en"] .header #navigation>a,
+  html[lang="en"] .header #navigation .languages{white-space:nowrap;flex-shrink:0}
+}
+@media (min-width:1101px) and (max-width:1240px){
+  html[lang="en"] .header .header-inner{width:calc(100% - 40px)}
+  html[lang="en"] .header #navigation{font-size:13px;column-gap:10px}
+}
