@@ -52,10 +52,18 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
 const floatingInquiry=document.querySelector('a.floating');
 const inquirySection=document.querySelector('#contact .inquiry-form')?.closest('#contact');
 if(floatingInquiry&&inquirySection&&'IntersectionObserver' in window){
-  const inquiryObserver=new IntersectionObserver(([entry])=>{
-    floatingInquiry.hidden=entry.isIntersecting;
+  // The homepage already has its own inquiry button and four service links.
+  const hero=document.querySelector('.home-page .hero');
+  const visible=new Set();
+  const inquiryObserver=new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if(entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    floatingInquiry.hidden=visible.size>0;
   });
   inquiryObserver.observe(inquirySection);
+  if(hero) inquiryObserver.observe(hero);
 }
 
 

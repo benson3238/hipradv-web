@@ -37,7 +37,7 @@
   for (const button of document.querySelectorAll('.part-use')) {
     const caption = button.closest('figure')?.querySelector('figcaption .part-name');
     if (!caption) continue;
-    const reference = button.dataset.reference + caption.textContent.trim();
+    const reference = button.dataset.reference + caption.textContent.trim().replace(/[：:]$/, "");
     button.hidden = false;
     button.addEventListener('click', () => {
       if (notes.disabled || !notes.isConnected) { go(); return; }
@@ -53,7 +53,7 @@
         notes.value = updated;
         notes.dispatchEvent(new Event('input', {bubbles:true}));
       }
-      display(caption.textContent.trim());
+      display(caption.textContent.trim().replace(/[：:]$/, ""));
       go();
     });
   }
