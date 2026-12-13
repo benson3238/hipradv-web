@@ -1,0 +1,45 @@
+// Run with node tools/services.cjs from the repo root. Static output also works without JS.
+// Each group has three rows: question/answer pairs for zh, en and ja.
+// The first answer doubles as the service summary on the homepage.
+module.exports = {
+'manufacturing': [
+'可詢問哪些加工項目？|可依圖評估 CNC 車削、銑削、鈑金焊接及治具製作。|Which processes can I request?|We review drawings for CNC turning, milling, sheet metal fabrication, welding and fixtures.|どのような加工を相談できますか？|図面に基づき、CNC旋削・フライス加工、板金・溶接、治具製作を検討します。',
+'常用金屬有哪些？|常用材質包括不鏽鋼、鋁合金、銅材與鈦合金。|Which metals are commonly used?|Common materials include stainless steel, aluminum alloys, copper and titanium alloys.|主な金属材料は何ですか？|ステンレス、アルミ合金、銅材、チタン合金などです。',
+'可以詢問工程塑膠加工嗎？|可以，請註明需要 POM、PTFE 或 PEEK 等材質。|Can I request machined plastic parts?|Yes. Specify the material, such as POM, PTFE or PEEK.|樹脂加工も相談できますか？|はい。POM、PTFE、PEEKなどの材質をご指定ください。'],
+'manufacturing/cnc-turning': [
+'哪些零件可詢問車削？|可依圖加工軸套、階梯軸、螺紋法蘭與管路接頭。|Which parts can be turned?|We turn bushings, stepped shafts, threaded flanges and pipe fittings to drawing.|どんな旋削部品を依頼できますか？|図面に合わせてブッシュ、段付き軸、ねじ付きフランジ、配管継手を加工します。',
+'何時可評估車銑複合加工？|同一工件有徑向孔、平面或偏心特徵時，可一併評估。|When should I ask about turn-milling?|Ask about turn-milling if the part has radial holes, flats or off-center features.|複合加工を検討するのはどんな場合ですか？|同じ部品に径方向の穴、平面、偏心部がある場合です。',
+'法蘭圖要標哪些尺寸？|請標示配合內徑、法蘭厚度與螺栓孔分布圓直徑。|What should a flange drawing show?|Mark the mating bore diameter, flange thickness and bolt circle diameter.|フランジ図面には何を記載しますか？|はめあい部の内径、フランジ厚さ、ボルト穴のピッチ円直径を明記してください。'],
+'manufacturing/cnc-milling': [
+'哪些工件可評估銑削？|設備底板、腔體、支架及治具零件可依圖評估銑削。|What parts can I submit for milling?|We review drawings for equipment baseplates, chambers, brackets and fixture components.|どんな部品のフライス加工を相談できますか？|装置用ベースプレート、チャンバー、ブラケット、治具部品の図面をもとに加工を検討します。',
+'多面加工或斜孔怎麼評估？|可依圖面特徵，結合自有設備與協力資源評估四軸或五軸加工。|How are angled holes or multiple faces evaluated?|We review the geometry and coordinate four- or five-axis milling with our manufacturing partners.|多面加工や斜め穴にはどう対応しますか？|図面の形状を確認し、協力先と連携して4軸・5軸加工を検討します。',
+'深腔要標哪些尺寸？|請標示腔深、內角半徑及底部保留厚度。|What dimensions matter for a deep pocket?|Specify pocket depth, inside corner radius and remaining floor thickness.|深いポケットの必要寸法は何ですか？|深さ、内隅の半径、底部の残り厚さをご指定ください。'],
+'manufacturing/sheet-metal': [
+'設備外殼可委託哪些工序？|可依外殼或框架成品圖評估折彎、焊接、表面處理與組裝。|Which operations can I request for an enclosure?|We review enclosure and frame drawings for bending, welding, finishing and assembly.|装置カバーはどの工程を相談できますか？|カバーやフレームの完成図から、曲げ・溶接・表面処理・組立の範囲を確認します。',
+'多款箱體如何詢價？|各款請分列圖號、材質、板厚與數量。|How do I request several enclosure designs?|List the drawing number, material, sheet thickness and quantity for each design.|複数の筐体をまとめて見積依頼できますか？|種類ごとに図番、材質、板厚、数量をお知らせください。',
+'散熱孔要如何標示？|請標出孔徑或開孔尺寸、孔距、接頭開孔位置與外觀面。|What should I mark for a vented panel?|Show vent sizes, spacing, connector cutout positions and visible surfaces.|放熱穴の図面には何を記載しますか？|開口寸法、穴の間隔、コネクタ用開口の位置、外観面を明記してください。'],
+'manufacturing/fixtures': [
+'可以洽詢哪些治具？|可依工件與作業流程評估定位、夾持、組裝或檢測治具。|Which fixtures can I request?|We review your part and process for locating, clamping, assembly or inspection fixtures.|どんな治具を相談できますか？|ワークと作業手順に合わせ、位置決め・クランプ・組立・検査用の治具を検討します。',
+'沒有治具圖也能詢價嗎？|可先提供工件圖與現場照片，說明要固定或檢查的部位。|Can I start without a fixture drawing?|Send a part drawing and workplace photos. Identify the areas to hold or inspect.|治具図面がなくても相談できますか？|ワーク図と現場写真を添え、固定箇所や検査箇所をお知らせください。',
+'滑軌式治具要說明哪些動作？|請標示滑動方向、行程、停止位置與裝卸空間。|What should I specify for a sliding fixture?|Show the direction of travel, stroke, stop positions and loading clearance.|スライド治具にはどんな情報が必要ですか？|移動方向、ストローク、停止位置、着脱スペースをご指定ください。'],
+'applications/semiconductor': [
+'可詢問哪些半導體設備零件？|可依圖評估晶圓載台、搬送機構件、腔體零件與流道塊。|Which semiconductor equipment parts can I submit?|We review drawings for wafer stages, transfer components, chamber parts and manifold blocks.|どんな半導体装置部品を相談できますか？|ウエハーステージ、搬送機構部品、チャンバー部品、流路ブロックの加工を図面から検討します。',
+'詢價時要說明零件的用途嗎？|請說明設備內的安裝位置與配合功能。|What application details should I include?|Describe where the part is installed and how it interfaces with adjacent components.|用途の説明は必要ですか？|装置内の取付位置と相手部品との関係をお知らせください。',
+'吸附盤平面度要如何指定？|請在圖面圈出有效接觸區與平面度量測範圍。|How should I specify flatness on a vacuum chuck?|Mark the working contact area and the region to measure for flatness.|吸着盤の平面度はどう指定しますか？|有効接触面と平面度の測定範囲を図面に示してください。'],
+'applications/bellows': [
+'波紋管可單獨採購嗎？|成型式與焊接式真空波紋管可單獨採購，也可搭配法蘭。|Can I order bellows separately?|Formed and welded vacuum bellows are available separately or with flanges.|ベローズ単体で購入できますか？|成形・溶接ベローズは単体でもフランジ付きでもご相談いただけます。',
+'搭配法蘭要提供什麼？|請說明兩端的 KF、CF 或 ISO 規格與公稱口徑。|What flange details do you need?|Specify the KF, CF or ISO connection and nominal size at each end.|フランジの指定方法は？|両端それぞれの規格（KF・CF・ISO）と呼び径をお知らせください。',
+'不確定管型時怎麼辦？|可先附上零件全貌與兩端近照。|What if I am unsure of the type?|Send a photo of the whole part and close-ups of both ends.|形式が分からない場合は？|部品全体の写真と両端の拡大写真をお送りください。'],
+'manufacturing/welding': [
+'波紋管可焊接哪些部位？|可依接合圖評估波紋管與真空法蘭、直管端或管件的焊接。|Which bellows joints can I submit?|We review drawings for welds joining bellows to vacuum flanges, straight ends or fittings.|ベローズのどの接合部を相談できますか？|真空フランジ、直管端、管継手とベローズの溶接を図面から検討します。',
+'可否沿用舊法蘭只換管身？|不承接沿用舊法蘭的換管維修。整組換新可提供原件尺寸或圖面。|Can I reuse old flanges and replace just the bellows?|We do not reuse old flanges for repairs. Send the original dimensions or drawing for a complete replacement.|旧フランジを再利用して管だけ交換できますか？|旧フランジを再利用する修理は承っていません。一式交換の場合は現品寸法や図面をお送りください。',
+'焊後總長如何標註？|請指定量測起點、終點、單位及公差。|How should I specify the length after welding?|Mark both measurement endpoints, the units and the tolerance.|溶接後の全長はどう指定しますか？|測定の始点と終点、単位、公差を明記してください。'],
+'applications/server-liquid-cooling': [
+'液冷管路可詢問哪些組件？|可依管路配置評估金屬波紋管、金屬編織軟管與接頭組件。|Which liquid cooling components can I request?|We review routing drawings for metal bellows, braided metal hoses and fittings.|液冷配管の相談対象は何ですか？|配管経路に合わせて金属ベローズ、金属ブレードホース、継手を検討します。',
+'兩端接頭朝向不同怎麼辦？|請在圖面標示兩端方向與安裝角度。|What if the ends face different directions?|Mark each fitting orientation and the installation angle on the drawing.|両端の向きが違う場合は？|両端の継手の向きと取付角度を図面に示してください。',
+'U 型管路要提供哪些尺寸？|請提供中心線間距、安裝外形與彎曲半徑。|What dimensions matter for a U-shaped route?|Provide centerline spacing, the installation envelope and bend radius.|U字配管に必要な寸法は？|中心線間の距離、取付スペースの外形、曲げ半径をお知らせください。'],
+'assembly': [
+'可以自備部分零件嗎？|可由客戶提供部分零件，上元配合加工、代購標準件及組裝。|Can I supply some of the parts?|You can supply parts and ask us to machine others, source standard components and assemble the module.|部品の一部を支給できますか？|支給品と組み合わせて、部品加工・規格品の調達・組立を承ります。',
+'如何確認分工？|請在組裝圖或 BOM 區分客供件、委製件與代購件。|How do we assign sourcing responsibilities?|Identify customer-supplied, made-to-order and purchased parts on the assembly drawing or BOM.|分担はどう指定しますか？|組立図や部品表で支給品、製作品、調達品を区別してください。',
+'交付前的檢查要如何指定？|請提供安裝基準、滑軌行程及需要確認的作動項目。|How do I specify pre-delivery checks?|List mounting datums, slide travel and the movements to check.|納入前の確認事項は？|取付基準、スライドのストローク、動作確認項目をお知らせください。']
+};
