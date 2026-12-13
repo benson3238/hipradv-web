@@ -16,3 +16,5 @@
 .spec-apps h3{margin:0 0 .5rem;font-size:1.02rem}
 .spec-apps a{color:var(--deep,#101a25);text-decoration:none;border-bottom:2px solid var(--accent,#217f75)}
 .spec-apps p{margin:0;color:var(--muted,#66717d);line-height:1.75;font-size:.93rem}
+.about-service-links a{color:#8fe0d2;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.about-service-links a:hover,.about-service-links a:focus-visible{color:#fff}
