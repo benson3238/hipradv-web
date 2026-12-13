@@ -23,11 +23,15 @@ module.exports = {
 'manufacturing/sheet-metal': [
 '設備外殼可委託哪些工序？|可依外殼或框架成品圖評估折彎、焊接、表面處理與組裝。|Which operations can I request for an enclosure?|We review enclosure and frame drawings for bending, welding, finishing and assembly.|装置カバーの製作では、どの工程を依頼できますか？|カバーやフレームの完成図から、曲げ・溶接・表面処理・組立の範囲を確認します。',
 '多款箱體如何詢價？|各款請分列圖號、材質、板厚與數量。|How do I request a quote for several enclosure designs?|List the drawing number, material, sheet thickness and quantity for each design.|複数の筐体をまとめて見積依頼できますか？|種類ごとに図番、材質、板厚、数量をお知らせください。',
-'散熱孔要如何標示？|請標出孔徑或開孔尺寸、孔距、接頭開孔位置與外觀面。|What should I mark for a vented panel?|Show vent sizes, spacing, connector cutout positions and visible surfaces.|放熱穴の図面には何を記載しますか？|開口寸法、穴の間隔、コネクタ用開口の位置、外観面を明記してください。'],
+'散熱孔要如何標示？|請標出孔徑或開孔尺寸、孔距、接頭開孔位置與外觀面。|What should I mark for a vented panel?|Show vent sizes, spacing, connector cutout positions and visible surfaces.|放熱穴の図面には何を記載しますか？|開口寸法、穴の間隔、コネクタ用開口の位置、外観面を明記してください。',
+'可以做哪些表面處理？|請在圖面或需求中註明表面處理種類與規格（例如烤漆），上元協調後段處理並確認外觀與驗收條件。|Which surface treatments can I request?|State the finish and its specification on the drawing or in your request, such as a baked paint finish. We coordinate the finishing step and confirm appearance and acceptance conditions.|どのような表面処理を依頼できますか？|図面または依頼内容に表面処理の種類と仕様（例：塗装）を明記してください。後工程を調整し、外観と検収条件を確認します。',
+'鈑金件的尺寸如何確認？|成品尺寸、孔位與折彎依圖面確認，可使用 ZEISS WMM850 三次元量測；量測項目請在詢價時指定。|How are sheet metal part dimensions checked?|Finished dimensions, hole positions and bends are checked against the drawing. A ZEISS WMM850 coordinate measuring machine is available; please specify the features to measure when you request a quote.|板金部品の寸法はどう確認しますか？|完成寸法、穴位置、曲げは図面に基づいて確認します。ZEISS WMM850 三次元測定機を使用でき、測定項目はお見積り時にご指定ください。'],
 'manufacturing/fixtures': [
 '可以洽詢哪些治具？|可依工件與作業流程評估定位、夾持、組裝或檢測治具。|What types of fixtures can you quote?|We assess locating, clamping, assembly and inspection fixtures based on your workpiece and process.|どのような治具の製作を依頼できますか？|ワークと作業手順に合わせ、位置決め・クランプ・組立・検査用の治具を検討します。',
 '沒有治具圖也能詢價嗎？|可先提供工件圖與現場照片，說明要固定或檢查的部位。|Can I start without a fixture drawing?|Send a part drawing and workplace photos. Identify the areas to hold or inspect.|治具図面がなくても相談できますか？|ワーク図と現場写真を添え、固定箇所や検査箇所をお知らせください。',
-'滑軌式治具要說明哪些動作？|請標示滑動方向、行程、停止位置與裝卸空間。|What should I specify for a sliding fixture?|Show the direction of travel, stroke, stop positions and loading clearance.|スライド治具にはどんな情報が必要ですか？|移動方向、ストローク、停止位置、着脱スペースをご指定ください。'],
+'滑軌式治具要說明哪些動作？|請標示滑動方向、行程、停止位置與裝卸空間。|What should I specify for a sliding fixture?|Show the direction of travel, stroke, stop positions and loading clearance.|スライド治具にはどんな情報が必要ですか？|移動方向、ストローク、停止位置、着脱スペースをご指定ください。',
+'治具報價需要提供什麼？|請提供工件圖與現場照片，並標明定位基準、夾持方式、檢測項目及允收條件，也請說明是否有樣件。|What do you need to quote a fixture?|Send a part drawing and workplace photos, mark the locating datums, clamping method, inspection items and acceptance conditions, and tell us whether a sample part is available.|治具の見積りに必要な情報は？|ワーク図面と現場写真をお送りいただき、位置決め基準、クランプ方式、検査項目、合否条件、サンプルの有無をお知らせください。',
+'治具材質如何選擇？|依治具用途選用，常見有 A5052 鋁合金、MIC-6 鑄鋁板、S45C／S50C 及 FC250 鑄鐵，可依工件與使用方式討論。|How do I choose a fixture material?|The choice depends on the fixture use. Common options are A5052 aluminum alloy, MIC-6 cast aluminum plate, S45C/S50C and FC250 cast iron; we can discuss them against your part and operation.|治具の材質はどう選びますか？|治具の用途に応じて選定します。一般的には A5052 アルミニウム合金、MIC-6 アルミ鋳造板、S45C／S50C、FC250 鋳鉄があり、ワークと使い方に応じてご相談いただけます。'],
 'applications/semiconductor': [
 '可詢問哪些半導體設備零件？|可依圖評估晶圓載台、搬送機構件、腔體零件與流道塊。|Which semiconductor equipment parts can you quote?|We review drawings for wafer stages, transfer components, chamber parts and manifold blocks.|どのような半導体製造装置部品の加工を依頼できますか？|ウェーハステージ、搬送機構部品、チャンバー部品、マニホールドなどの加工を図面に基づいて検討します。',
 '詢價時要說明零件的用途嗎？|請說明設備內的安裝位置與配合功能。|What application details should I include?|Describe where the part is installed and how it interfaces with adjacent components.|用途の説明は必要ですか？|装置内の取付位置と相手部品との関係をお知らせください。',
@@ -37,7 +41,9 @@ module.exports = {
 'applications/bellows': [
 '波紋管可單獨採購嗎？|成型式與焊接式真空波紋管可單獨採購，也可搭配法蘭。|Can I order bellows separately?|Formed and welded vacuum bellows are available separately or with flanges.|ベローズ単体で購入できますか？|成形・溶接ベローズは単体でもフランジ付きでもご相談いただけます。',
 '搭配法蘭要提供什麼？|請說明兩端的 KF、CF 或 ISO 規格與公稱口徑。|What flange details do you need?|Specify the KF, CF or ISO connection and nominal size at each end.|フランジの指定方法は？|両端それぞれの規格（KF・CF・ISO）と呼び径をお知らせください。',
-'不確定管型時怎麼辦？|可先附上零件全貌與兩端近照。|What if I am unsure of the type?|Send a photo of the whole part and close-ups of both ends.|形式が分からない場合は？|部品全体の写真と両端の拡大写真をお送りください。'],
+'不確定管型時怎麼辦？|可先附上零件全貌與兩端近照。|What if I am unsure of the type?|Send a photo of the whole part and close-ups of both ends.|形式が分からない場合は？|部品全体の写真と両端の拡大写真をお送りください。',
+'波紋管可以做氦氣測漏嗎？|可以。使用 ULVAC HELIOT 711 氦氣測漏儀，允收漏率依客戶圖面及技術規範確認。|Can bellows be helium leak tested?|Yes. We use a ULVAC HELIOT 711 helium leak detector, and the acceptable leak rate follows your drawing and technical specification.|ベローズのヘリウムリーク試験は可能ですか？|可能です。ULVAC HELIOT 711 ヘリウムリークディテクタを使用し、許容リークレートはお客様の図面・技術仕様に基づいて確認します。',
+'波紋管可以選哪些材質？|供應 SUS304、SUS316 及 SUS316L 不鏽鋼，詢價時請說明使用條件與需求。|Which materials are available for bellows?|We supply SUS304, SUS316 and SUS316L stainless steel. Please describe the operating conditions and requirements when you request a quote.|ベローズの材質は何が選べますか？|SUS304、SUS316、SUS316L のステンレス鋼を供給しています。お見積り時に使用条件とご要望をお知らせください。'],
 'manufacturing/welding': [
 '波紋管可焊接哪些部位？|可依接合圖評估波紋管與真空法蘭、直管端或管件的焊接。|Which bellows joints can you weld?|We review drawings for welds between bellows and vacuum flanges, tube ends or fittings.|ベローズとどのような部品の溶接を依頼できますか？|ベローズと真空フランジ、直管端、管継手との溶接を図面に基づいて検討します。',
 '可否沿用舊法蘭只換管身？|不承接沿用舊法蘭的換管維修。整組換新可提供原件尺寸或圖面。|Can I reuse old flanges and replace just the bellows?|We do not reuse old flanges for repairs. Send the original dimensions or drawing for a complete replacement.|旧フランジを再利用して管だけ交換できますか？|旧フランジを再利用する修理は承っていません。一式交換の場合は現品寸法や図面をお送りください。',
@@ -50,5 +56,7 @@ module.exports = {
 'assembly': [
 '可以自備部分零件嗎？|可由客戶提供部分零件，上元配合加工、代購標準件及組裝。|Can I supply some of the parts?|You can supply parts and ask us to machine others, source standard components and assemble the module.|部品の一部を支給できますか？|支給品を使った組立が可能です。部品加工や標準品の調達もご相談いただけます。',
 '如何確認分工？|請在組裝圖或 BOM 區分客供件、委製件與代購件。|How do we assign sourcing responsibilities?|Identify customer-supplied, made-to-order and purchased parts on the assembly drawing or BOM.|分担はどう指定しますか？|組立図や部品表で支給品、製作品、調達品を区別してください。',
-'交付前的檢查要如何指定？|請提供安裝基準、滑軌行程及需要確認的作動項目。|How do I specify pre-delivery checks?|List mounting datums, slide travel and the movements to check.|納入前の確認事項は？|取付基準、スライドのストローク、動作確認項目をお知らせください。']
+'交付前的檢查要如何指定？|請提供安裝基準、滑軌行程及需要確認的作動項目。|How do I specify pre-delivery checks?|List mounting datums, slide travel and the movements to check.|納入前の確認事項は？|取付基準、スライドのストローク、動作確認項目をお知らせください。',
+'可以從打樣開始嗎？|可以。從打樣、小量試作到批次供應，依下一道工序確認模組交付時的組裝狀態。|Can I start with a prototype?|Yes. From prototypes and small trial runs to batch supply, we confirm the assembly state at delivery against your next process.|試作から始められますか？|はい。試作・少量から量産までの供給に対応し、次工程に合わせて納品時の組立状態を確認します。',
+'組裝後會做哪些檢查？|依 ISO 9001:2015 品質管理系統及專案要求安排量測、組裝檢查與功能測試，確認需隨貨提供的紀錄。|What checks are done after assembly?|Under our ISO 9001:2015 quality management system and your project requirements, we arrange measurement, assembly checks and functional tests, and confirm the records to ship with the parts.|組立後にどのような検査をしますか？|ISO 9001:2015 品質マネジメントシステムと案件の要求に基づき、測定、組立検査、機能試験を手配し、納品時に添付する記録を確認します。']
 };
