@@ -11,11 +11,15 @@ module.exports = {
 'manufacturing/cnc-turning': [
 '哪些零件可詢問車削？|可依圖加工軸套、階梯軸、螺紋法蘭與管路接頭。|Which parts can be turned?|We machine sleeves, stepped shafts, threaded flanges and pipe fittings to your drawings.|どんな旋削部品を依頼できますか？|図面に基づき、ブッシュ、段付き軸、ねじ込みフランジ、配管継手を加工します。',
 '何時可評估車銑複合加工？|同一工件有徑向孔、平面或偏心特徵時，可一併評估。|When should I consider turn-mill machining?|We can assess turn-mill machining for parts with cross holes, flats or off-centre features.|複合加工を検討するのはどんな場合ですか？|同じ部品に径方向の穴、平面部、偏心部がある場合です。',
-'法蘭圖要標哪些尺寸？|請標示配合內徑、法蘭厚度與螺栓孔分布圓直徑。|What should a flange drawing show?|Mark the mating bore diameter, flange thickness and bolt circle diameter.|フランジ図面には何を記載しますか？|はめあい部の内径、フランジ厚さ、ボルト穴のピッチ円直径を明記してください。'],
+'法蘭圖要標哪些尺寸？|請標示配合內徑、法蘭厚度與螺栓孔分布圓直徑。|What should a flange drawing show?|Mark the mating bore diameter, flange thickness and bolt circle diameter.|フランジ図面には何を記載しますか？|はめあい部の内径、フランジ厚さ、ボルト穴のピッチ円直径を明記してください。',
+'孔徑公差最小能做到多少？|孔徑公差最小可達 0.001 mm，實際依圖面、材質、孔徑尺寸與量測條件確認。|How tight can a hole tolerance be?|Hole tolerance can be as tight as 0.001 mm. We confirm it against the drawing, material, hole size and measurement conditions.|穴公差はどこまで対応できますか？|穴公差は最小 0.001 mm まで対応可能です。図面、材質、穴径、測定条件に応じて確認します。',
+'平面度能做到多少？|依圖面、材質與尺寸大小判斷。|What flatness can you achieve?|We judge flatness against the drawing, material and part size.|平面度はどこまで対応できますか？|図面、材質、寸法に応じて判断します。'],
 'manufacturing/cnc-milling': [
 '哪些工件可評估銑削？|設備底板、腔體、支架及治具零件可依圖評估銑削。|Which parts can you mill?|We review drawings for equipment baseplates, chambers, brackets and fixture components.|どんな部品のフライス加工を相談できますか？|装置用ベースプレート、チャンバー、ブラケット、治具部品の図面をもとに加工を検討します。',
 '多面加工或斜孔怎麼評估？|可依圖面特徵，結合自有設備與協力資源評估四軸或五軸加工。|How do you assess parts with angled holes or multiple faces?|We review the geometry and plan four- or five-axis milling using our own equipment and manufacturing partners.|多面加工や斜め穴にはどう対応しますか？|図面の形状を確認し、自社設備と協力先を活用して4軸・5軸加工を検討します。',
-'深腔要標哪些尺寸？|請標示腔深、內角半徑及底部保留厚度。|What dimensions matter for a deep pocket?|Specify pocket depth, inside corner radius and remaining floor thickness.|深いポケットの必要寸法は何ですか？|深さ、内隅の半径、底部の残り厚さをご指定ください。'],
+'深腔要標哪些尺寸？|請標示腔深、內角半徑及底部保留厚度。|What dimensions matter for a deep pocket?|Specify pocket depth, inside corner radius and remaining floor thickness.|深いポケットの必要寸法は何ですか？|深さ、内隅の半径、底部の残り厚さをご指定ください。',
+'孔徑公差最小能做到多少？|孔徑公差最小可達 0.001 mm，實際依圖面、材質、孔徑尺寸與量測條件確認。|How tight can a hole tolerance be?|Hole tolerance can be as tight as 0.001 mm. We confirm it against the drawing, material, hole size and measurement conditions.|穴公差はどこまで対応できますか？|穴公差は最小 0.001 mm まで対応可能です。図面、材質、穴径、測定条件に応じて確認します。',
+'平面度能做到多少？|依圖面、材質與尺寸大小判斷。|What flatness can you achieve?|We judge flatness against the drawing, material and part size.|平面度はどこまで対応できますか？|図面、材質、寸法に応じて判断します。'],
 'manufacturing/sheet-metal': [
 '設備外殼可委託哪些工序？|可依外殼或框架成品圖評估折彎、焊接、表面處理與組裝。|Which operations can I request for an enclosure?|We review enclosure and frame drawings for bending, welding, finishing and assembly.|装置カバーの製作では、どの工程を依頼できますか？|カバーやフレームの完成図から、曲げ・溶接・表面処理・組立の範囲を確認します。',
 '多款箱體如何詢價？|各款請分列圖號、材質、板厚與數量。|How do I request a quote for several enclosure designs?|List the drawing number, material, sheet thickness and quantity for each design.|複数の筐体をまとめて見積依頼できますか？|種類ごとに図番、材質、板厚、数量をお知らせください。',
@@ -35,7 +39,8 @@ module.exports = {
 'manufacturing/welding': [
 '波紋管可焊接哪些部位？|可依接合圖評估波紋管與真空法蘭、直管端或管件的焊接。|Which bellows joints can you weld?|We review drawings for welds between bellows and vacuum flanges, tube ends or fittings.|ベローズとどのような部品の溶接を依頼できますか？|ベローズと真空フランジ、直管端、管継手との溶接を図面に基づいて検討します。',
 '可否沿用舊法蘭只換管身？|不承接沿用舊法蘭的換管維修。整組換新可提供原件尺寸或圖面。|Can I reuse old flanges and replace just the bellows?|We do not reuse old flanges for repairs. Send the original dimensions or drawing for a complete replacement.|旧フランジを再利用して管だけ交換できますか？|旧フランジを再利用する修理は承っていません。一式交換の場合は現品寸法や図面をお送りください。',
-'焊後總長如何標註？|請指定量測起點、終點、單位及公差。|How should I specify the length after welding?|Mark both measurement endpoints, the units and the tolerance.|溶接後の全長はどう指定しますか？|測定の始点と終点、単位、公差を明記してください。'],
+'焊後總長如何標註？|請指定量測起點、終點、單位及公差。|How should I specify the length after welding?|Mark both measurement endpoints, the units and the tolerance.|溶接後の全長はどう指定しますか？|測定の始点と終点、単位、公差を明記してください。',
+'氦氣測漏使用什麼設備？|使用 ULVAC HELIOT 711 氦氣測漏儀，可採真空噴氦法或吸槍法；允收漏率依客戶圖面及技術規範確認。|What equipment do you use for helium leak testing?|We use a ULVAC HELIOT 711 helium leak detector, with the vacuum helium spray or sniffing method. The acceptable leak rate follows your drawing and technical specification.|ヘリウムリーク試験にはどの装置を使いますか？|ULVAC HELIOT 711 ヘリウムリークディテクタを使用し、真空ヘリウムスプレー法またはスニッフィング法で試験します。許容リークレートはお客様の図面・技術仕様に基づいて確認します。'],
 'applications/server-liquid-cooling': [
 '液冷管路可詢問哪些組件？|可依管路配置評估金屬波紋管、金屬編織軟管與接頭組件。|Which liquid cooling components can I request?|We review routing drawings for metal bellows, braided metal hoses and fittings.|液冷配管にはどのような部品を使えますか？|配管経路に合わせて、金属ベローズ、金属製ブレードホース、継手部品を検討します。',
 '兩端接頭朝向不同怎麼辦？|請在圖面標示兩端方向與安裝角度。|What if the ends face different directions?|Mark each fitting orientation and the installation angle on the drawing.|両端の向きが違う場合は？|両端の継手の向きと取付角度を図面に示してください。',
