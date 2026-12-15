@@ -1,0 +1,76 @@
+name: About gallery responsive QA (isolated)
+on:
+  push:
+    branches:
+      - qa/about-mobile-20261215
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser test runtime
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify three localized About pages at eight widths
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/gallery-http.log 2>&1 &
+          python3 - <<'PY'
+          import time, urllib.request, hashlib
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          base='http://127.0.0.1:8765'
+          for _ in range(40):
+              try:
+                  urllib.request.urlopen(base, timeout=1).close()
+                  break
+              except Exception:
+                  time.sleep(.25)
+          files=[('company-story-uav-20261215.webp','ff6957bd2f8f4277ce9cd4c2d1b654ddc6489fe9f7874476ddee282a6f6ec573',(2048,1536)),('company-story-charging-20261215.webp','476967f8d89e9b4e11aad9e2affeaf0f50f13dff01f904adca12e3a8738d262c',(2048,1152))]
+          for name,sha,_ in files:
+              assert hashlib.sha256((Path('assets')/name).read_bytes()).hexdigest()==sha, name
+          failures=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page()
+              for path in ['/about/','/en/about/','/jp/about/']:
+                  for width in [320,375,390,430,680,681,768,1280]:
+                      page.set_viewport_size({'width':width,'height':900})
+                      page.goto(base+path,wait_until='domcontentloaded')
+                      gallery=page.locator('.story-gallery')
+                      gallery.scroll_into_view_if_needed()
+                      page.locator('.story-gallery img').evaluate_all('(imgs)=>Promise.all(imgs.map(i=>i.decode()))')
+                      got=gallery.evaluate("""g=>{
+                       const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
+                       return {box:box(g),pageWidth:document.documentElement.scrollWidth,cols:getComputedStyle(g).gridTemplateColumns,
+                        figures:[...g.querySelectorAll('figure')].map(box),
+                        imgs:[...g.querySelectorAll('img')].map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight,fit:getComputedStyle(i).objectFit,box:box(i),href:i.parentElement.getAttribute('href'),target:i.parentElement.getAttribute('target'),alt:i.alt}))};
+                      }""")
+                      try:
+                          assert len(got['imgs'])==2
+                          assert got['box']['left']>=-1 and got['box']['right']<=width+1
+                          assert got['pageWidth']<=width+1, f"page overflow: {got['pageWidth']}"
+                          for img,(name,_,size) in zip(got['imgs'],files):
+                              assert img['src']==img['href']=='/assets/'+name
+                              assert img['target']=='_blank' and img['alt'] and img['fit']=='contain'
+                              assert (img['width'],img['height'])==size
+                              if width<=680:
+                                  assert abs(img['box']['width']/img['box']['height']-size[0]/size[1])<.03
+                          a,b=got['figures']
+                          assert (b['top']>=a['bottom']-1) if width<=680 else (abs(b['top']-a['top'])<1)
+                          print(f"PASS {path} {width}px; columns={got['cols']}; page={got['pageWidth']}px; original images decoded",flush=True)
+                      except AssertionError as e:
+                          failures.append((path,width,str(e),got))
+                          print(f"FAIL {path} {width}px: {e}",flush=True)
+              browser.close()
+          for failure in failures:
+              print(failure)
+          assert not failures, f'{len(failures)} failed cases'
+          print('PASS 24/24 viewports; original image checksums verified')
+          PY
