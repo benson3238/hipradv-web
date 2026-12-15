@@ -19,17 +19,19 @@ ENTRY_START = "<!-- company-story:entry -->"
 ENTRY_END = "<!-- /company-story:entry -->"
 CSS_START = "/* company-story:start */"
 CSS_END = "/* company-story:end */"
-STYLESHEET = "/assets/company-story.css?v=20261210a"
-IMAGE = "/assets/company-story-hydrogen.webp"
+STYLESHEET = "/assets/company-story.css?v=20261215-h2-gallery"
+IMAGE_ASSETS = (
+    ("uav", "/assets/company-story-uav-20261215.webp", 2048, 1536),
+    ("charging", "/assets/company-story-charging-20261215.webp", 2048, 1152),
+)
 
 LOCALES = {
     "zh-Hant": {
         "path": "about/index.html", "route": "/about/", "prefix": "",
         "eyebrow": "公司故事", "entry": "閱讀公司故事 ↓",
-        "image_alt": "多軸氫能無人機與氫能發電設備",
+        "uav_alt": "多軸氫能無人機", "uav_label": "在新分頁查看多軸氫能無人機圖片",
+        "charging_alt": "氫能移動充電設備", "charging_label": "在新分頁查看氫能移動充電設備圖片",
         "image_action": "點擊查看大圖 ↗",
-        "image_label": "在新分頁查看多軸氫能無人機與氫能發電設備圖片",
-        "caption": "多軸氫能無人機與氫能發電設備",
         "next": "了解上元的製造服務與品質管理，或前往崇瀚了解能源應用。",
         "manufacturing": "查看加工服務 ↗", "quality": "查看品質管理 ↗",
         "energy": "前往崇瀚能源網站 ↗",
@@ -37,10 +39,9 @@ LOCALES = {
     "en": {
         "path": "en/about/index.html", "route": "/en/about/", "prefix": "/en",
         "eyebrow": "Our story", "entry": "Read our story ↓",
-        "image_alt": "Multi-rotor hydrogen UAV and hydrogen power equipment",
+        "uav_alt": "Multi-rotor hydrogen UAV", "uav_label": "Open the hydrogen UAV image in a new tab",
+        "charging_alt": "Mobile hydrogen charging equipment", "charging_label": "Open the mobile hydrogen charging equipment image in a new tab",
         "image_action": "View full image ↗",
-        "image_label": "Open the hydrogen UAV and power equipment image in a new tab",
-        "caption": "Multi-rotor hydrogen UAV and hydrogen power equipment",
         "next": "Explore HiPrime’s manufacturing services and quality management, or visit the CHONEX energy website.",
         "manufacturing": "Manufacturing services ↗", "quality": "Quality management ↗",
         "energy": "CHONEX energy website ↗",
@@ -48,10 +49,9 @@ LOCALES = {
     "ja": {
         "path": "jp/about/index.html", "route": "/jp/about/", "prefix": "/jp",
         "eyebrow": "私たちの歩み", "entry": "創業の物語を読む ↓",
-        "image_alt": "マルチローター型水素ドローンと水素発電設備",
+        "uav_alt": "マルチローター型水素ドローン", "uav_label": "水素ドローンの画像を新しいタブで開く",
+        "charging_alt": "移動式水素充電設備", "charging_label": "移動式水素充電設備の画像を新しいタブで開く",
         "image_action": "画像を拡大する ↗",
-        "image_label": "水素ドローンと水素発電設備の画像を新しいタブで開く",
-        "caption": "マルチローター型水素ドローンと水素発電設備",
         "next": "上元の製造サービスと品質管理、または崇瀚のエネルギー分野の取り組みをご覧ください。",
         "manufacturing": "加工サービスを見る ↗", "quality": "品質管理を見る ↗",
         "energy": "崇瀚のエネルギーサイトへ ↗",
@@ -89,6 +89,22 @@ def parse_story(path: Path) -> tuple[str, str, list[str], list[tuple[str, list[s
     return title, byline, intro, chapters
 
 
+def render_gallery(labels: dict[str, str]) -> str:
+    parts = ['<div class="story-gallery">']
+    for key, image, width, height in IMAGE_ASSETS:
+        alt = html.escape(labels[f"{key}_alt"], quote=True)
+        label = html.escape(labels[f"{key}_label"], quote=True)
+        parts.extend([
+            '<figure class="story-figure">',
+            f'<a class="story-image-link" href="{image}" target="_blank" rel="noopener noreferrer" aria-label="{label}">',
+            f'<img src="{image}" width="{width}" height="{height}" alt="{alt}" loading="lazy" decoding="async">',
+            f'<span class="story-image-open" aria-hidden="true">{html.escape(labels["image_action"])}</span></a>',
+            f'<figcaption>{alt}</figcaption></figure>',
+        ])
+    parts.append('</div>')
+    return "".join(parts)
+
+
 def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
     title, byline, intro, chapters = parse_story(root / "content/company-story" / f"{locale}.md")
     separator = "：" if "：" in title else ": "
@@ -107,11 +123,7 @@ def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
         f'<p class="story-byline">{inline(byline)}</p></div>',
         f'<h2 id="company-story-title">{title_html}</h2></header>',
         f'<div class="story-intro">{paragraphs}</div>',
-        '<figure class="story-figure">',
-        f'<a class="story-image-link" href="{IMAGE}" target="_blank" rel="noopener noreferrer" aria-label="{html.escape(labels["image_label"], quote=True)}">',
-        f'<img src="{IMAGE}" width="2048" height="1536" alt="{html.escape(labels["image_alt"], quote=True)}" loading="lazy" decoding="async">',
-        f'<span class="story-image-open" aria-hidden="true">{html.escape(labels["image_action"])}</span></a>',
-        f'<figcaption>{html.escape(labels["caption"])}</figcaption></figure>',
+        render_gallery(labels),
         '<div class="story-chapters">',
     ]
     for index, (heading, copy) in enumerate(chapters, 1):
