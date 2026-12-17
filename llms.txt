@@ -1,0 +1,53 @@
+# 上元先進股份有限公司（HiPrime Advanced Co., Ltd.）
+
+> 台南永康的精密製造公司，承接 CNC 車削與銑削、半導體設備零件、客製化治具、鈑金焊接、真空波紋管供應與焊接、伺服器液冷波紋管，以及設備半成品代組裝。原名世構科技有限公司，創立於 2010 年，統一編號 53483238 不變。
+
+## 服務項目
+
+- [CNC 車床與車銑複合加工](https://hipradv.com/manufacturing/cnc-turning/)：軸套、階梯軸、螺紋法蘭與管路接頭等，依圖加工。
+- [CNC 銑床加工](https://hipradv.com/manufacturing/cnc-milling/)：設備底板、腔體、支架及治具零件。
+- [半導體設備零件](https://hipradv.com/applications/semiconductor/)：晶圓載台、搬送機構件、腔體零件與流道塊，依圖評估。
+- [客製化治具](https://hipradv.com/manufacturing/fixtures/)：定位、夾持、組裝或檢測治具。
+- [鈑金焊接](https://hipradv.com/manufacturing/sheet-metal/)：折彎、焊接、表面處理與組裝。
+- [波紋管焊接與氦氣測漏](https://hipradv.com/manufacturing/welding/)：波紋管與真空法蘭、直管端或管件的焊接。
+- [真空波紋管買賣與供應](https://hipradv.com/applications/bellows/)：成型式與焊接式真空波紋管，可單獨採購，也可搭配法蘭。
+- [伺服器液冷波紋管與軟管](https://hipradv.com/applications/server-liquid-cooling/)：依伺服器水冷管路配置洽詢直型、彎曲型、U 型波紋管與接頭組件。
+- [設備半成品組裝](https://hipradv.com/assembly/)：依組裝圖或 BOM 確認分工，可由客戶提供部分零件。
+
+## 加工設備與材質
+
+- 自有與協力設備涵蓋：CNC 車銑複合機、走刀／走心自動車床、四軸／五軸 CNC 銑床、單件臥式與傳統車銑，以及鈑金、焊接與後製程（含表面處理）。設備資源合計逾 290 台，實際調度依案件確認。
+- 銑削設備：KAFO CV-11A，原廠標準 XYZ 行程 1,100 × 600 × 600 mm。
+- 常用材質：64 鈦（Ti-6Al-4V）、不鏽鋼（303／304／316／440C／630）、鋁合金（6061／7075）、銅材、碳鋼／鉻鉬鋼、POM／PTFE／PEEK；其他材質依圖面確認。
+
+## 品質與檢驗
+
+- ISO 9001:2015 品質管理系統驗證（證書編號 ARES/TW/I2603039Q）
+- 孔徑公差最小可達 0.001 mm，實際依圖面、材質、孔徑尺寸與量測條件確認。
+- 三次元量測：ZEISS WMM850
+- 氦氣測漏：ULVAC HELIOT 711，允收漏率依客戶圖面及技術規範確認。
+- 詳細說明：https://hipradv.com/quality/
+
+## 服務範圍
+
+- 台灣：新竹（竹科）、台中（中科）、台南、高雄（南科）。
+- 日本：熊本及其他日本地區。日本製作案件可由台灣或日本接單，於日本生產並交貨（日本配合公司：株式会社日本超特急部品 J-SEP）。
+
+## 詢價方式
+
+提供圖面、材質、數量、期望交期及特殊要求；沒有完整圖面，也可先提供照片與用途討論。
+
+- 電話：06-2316589（+886-6-2316589）
+- Email：benson@worldwidetw.com
+- LINE 傳圖詢價：https://line.me/R/ti/p/eM1nKwsBaR
+- 地址：710 台南市永康區中正二街586號
+- 聯絡頁：https://hipradv.com/contact/
+
+## 其他語言
+
+- English: https://hipradv.com/en/
+- 日本語: https://hipradv.com/jp/
+
+## English summary
+
+HiPrime Advanced Co., Ltd. (formerly Secou Technology, founded 2010) is a precision manufacturer in Yongkang District, Tainan, Taiwan. It provides CNC turning and milling, semiconductor equipment parts, custom fixtures, sheet metal welding, vacuum bellows supply and welding, server liquid-cooling bellows, and equipment subassembly. ISO 9001:2015 certified. Serves Hsinchu, Taichung and Tainan science parks in Taiwan, and Kumamoto and other regions in Japan. Contact: +886-6-2316589, benson@worldwidetw.com.
