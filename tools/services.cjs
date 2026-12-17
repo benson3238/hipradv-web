@@ -6,7 +6,7 @@ module.exports = {
 // Use the corresponding full sentence from its About page verbatim.
 'manufacturing': [
 '可詢問哪些加工項目？|可依圖評估 CNC 車削、銑削、鈑金焊接及治具製作。|Which processes can I request?|We review drawings for CNC turning, milling, sheet metal fabrication, welding and fixtures.|どのような加工を相談できますか？|図面に基づき、CNC旋削・フライス加工、板金・溶接、治具製作を検討します。',
-'可加工哪些材質？|加工材質涵蓋 64 鈦（Ti-6Al-4V）、不鏽鋼（303／304／316／440C／630）、鋁合金（6061／7075）、銅材、碳鋼／鉻鉬鋼，以及 POM／PTFE／PEEK。|Which materials can you machine?|Materials include Ti-6Al-4V titanium, stainless steel (303/304/316/440C/630), aluminium alloys (6061/7075), copper materials, carbon and chromium-molybdenum steels, and POM/PTFE/PEEK.|どのような材質に対応していますか？|対応材質はTi-6Al-4Vチタン合金、ステンレス鋼（303／304／316／440C／630）、アルミニウム合金（6061／7075）、銅材、炭素鋼／クロムモリブデン鋼、POM／PTFE／PEEKです。',
+'可加工哪些材質？|加工材質涵蓋 64 鈦（Ti-6Al-4V）、不鏽鋼（303／304／316／440C／630）、鋁合金（6061／7075）、銅材、碳鋼／鉻鉬鋼，以及 POM／PTFE／PEEK。|Which materials can you machine?|Materials include Ti-6Al-4V titanium, stainless steel (303/304/316/440C/630), aluminium alloys (6061/7075), copper materials, carbon and chromium-molybdenum steels, and POM/PTFE/PEEK.|どのような材質に対応していますか？|対応材質は64チタン（Ti-6Al-4V）、ステンレス鋼（SUS303／SUS304／SUS316／SUS440C／SUS630）、アルミニウム合金（A6061／A7075）、銅材、炭素鋼／クロムモリブデン鋼、POM／PTFE／PEEKです。鋼種・合金番号はJIS表記で、相当材を含みます。',
 '可以詢問工程塑膠加工嗎？|可以，請註明需要 POM、PTFE 或 PEEK 等材質。|Can I request machined plastic parts?|Yes. Specify the material, such as POM, PTFE or PEEK.|樹脂加工も相談できますか？|はい。POM、PTFE、PEEKなどの材質をご指定ください。'],
 'manufacturing/cnc-turning': [
 '哪些零件可詢問車削？|可依圖加工軸套、階梯軸、螺紋法蘭與管路接頭。|Which parts can be turned?|We machine sleeves, stepped shafts, threaded flanges and pipe fittings to your drawings.|どんな旋削部品を依頼できますか？|図面に基づき、ブッシュ、段付き軸、ねじ込みフランジ、配管継手を加工します。',
