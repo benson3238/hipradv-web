@@ -1,0 +1,357 @@
+/* Keep the RFQ action in the sticky header, clear of all photos and text. */
+.header .header-quote {
+  flex: none;
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: #116b60;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.header .header-quote:is(:hover,:focus-visible) { background: var(--ink); }
+.header :is(.header-quote,.quote-link,.menu-toggle,.mobile-languages a):focus-visible { outline-offset: 1px; }
+.header-inner:has(.header-quote) { gap: 16px; }
+.header-inner:has(.header-quote) #navigation { margin-left: auto; }
+@media (min-width:1101px) and (max-width:1300px) {
+  html .header .header-inner:has(.header-quote) { width: calc(100% - 40px); gap: 12px; }
+  html .header .header-inner:has(.header-quote) #navigation { font-size: 13px; column-gap: 10px; }
+  .header-inner:has(.header-quote) .languages { gap: 8px; padding-left: 10px; }
+  .header .header-quote { padding-inline: 12px; font-size: 13px; }
+}
+@media (min-width:1101px) and (max-width:1179px) {
+  html:lang(ja) .header .header-inner:has(.header-quote) #navigation { column-gap: 8px; font-size: 12.5px; }
+  .header-inner:lang(ja):has(.header-quote) .brand strong { font-size: 20px; }
+}
+@media (max-width:1100px) {
+  .header .header-inner:has(.header-quote) { gap: 6px; }
+  .header .header-quote { padding-inline: 12px; }
+  .header-inner:has(.header-quote) .menu-toggle { order: 2; }
+  .header-inner:has(.header-quote) #navigation { max-height: calc(100svh - 80px); top: 100%; overscroll-behavior: contain; }
+  .header #navigation.open > a { white-space: normal; line-height: 1.45; }
+}
+@media (max-width:540px) {
+  html:not(:has(.preview-toolbar)) { scroll-padding-top: 116px; }
+  .header:has(.header-quote) { height: 104px; }
+  .header .header-inner:has(.header-quote) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    grid-template-rows: 58px 44px;
+    gap: 0 6px;
+  }
+  .header-inner:has(.header-quote) .brand { grid-area: 1 / 1; }
+  .header-inner:has(.header-quote) .brand strong { font-size: 20px; }
+  .header-inner:has(.header-quote) .brand strong span { font-size: 11px; }
+  .header-inner:has(.header-quote) .brand > span { margin-top: 3px; }
+  .header .header-quote { grid-area: 1 / 2; padding-inline: 10px; font-size: 13px; }
+  .header-inner:has(.header-quote) .menu-toggle { grid-area: 1 / 3; }
+  .header-inner:has(.header-quote) .mobile-languages { grid-area: 2 / 1 / 3 / -1; width: 100%; border-top: 1px solid var(--line); }
+  .header-inner:has(.header-quote) .mobile-languages a { flex: 1; }
+  .header-inner:has(.header-quote) #navigation { max-height: calc(100svh - 104px); }
+}
+@media (max-width:355px) {
+  html:lang(en) .header .brand strong { font-size: 18px; }
+  html:lang(en) .header .brand strong span { font-size: 10px; }
+  html:lang(en) .header :is(.mobile-quote,.header-quote) { font-size: 12px; padding-inline: 7px; }
+}
+@media (max-width:1100px) and (max-height:520px) {
+  .header #navigation.open { padding-block: 6px 12px; overscroll-behavior: contain; }
+  .header #navigation.open > a { padding-block: 12px; }
+}
+.footer { padding-bottom: max(32px,env(safe-area-inset-bottom)); }
+.footer .footer-inner { flex-wrap: wrap; }
+.footer-inner > * { min-width: 0; overflow-wrap: anywhere; }
+
+/* Readable labels, full-width entry fields and consistent focus targets. */
+.inquiry-form, .inquiry-form > *, .contact-grid > * { min-width: 0; }
+.inquiry-form input:not([type=checkbox]), .inquiry-form select, .inquiry-form textarea {
+  min-width: 0; max-width: 100%; font-size: 16px; line-height: 1.5;
+}
+.inquiry-form label, .inquiry-form .form-hint { font-size: 14px; }
+.inquiry-form textarea { min-height: 140px; }
+/* Allow even the longest selected service to fit beside the native arrow. */
+.inquiry-form { container: inquiry / inline-size; }
+@container inquiry (max-width: 330px) {
+  main .contact-grid .inquiry-form select { padding-inline: 4px; font-size: clamp(14px, 5cqi, 16px); }
+}
+.inquiry-form button, .contact .button { text-wrap: balance; text-align: center; }
+@media (max-width:600px) {
+  main .contact .inquiry-form { grid-template-columns: minmax(0,1fr); }
+  .inquiry-form .full > .button { width: 100%; }
+}
+@media (max-width:360px) {
+  .contact-info > a[href^="mailto:"] { overflow-wrap: anywhere; }
+}
+main :is(h1,h2,h3,h4,summary,th) { text-wrap: balance; }
+main :is(h1,h2,h3,h4,summary,th):is(:lang(zh),:lang(ja)) { line-break: strict; }
+main :is(p,li,dd,td) { text-wrap: pretty; }
+main :is(h1,h2,h3,h4,summary,th):lang(ja) { word-break: auto-phrase; }
+main .measure { display: inline-block; max-width: 100%; line-break: auto; }
+@media (max-width:355px) {
+  .part-page .page-top h1 { font-size: 26px; }
+}
+@media (max-width:400px) {
+  .part-page:lang(en) .page-top h1 { font-size: clamp(24px,7.5vw,30px); }
+}
+main .faq details summary::after { top: 50%; transform: translateY(-50%); line-height: 1; }
+main .faq details summary { padding-right: 32px; }
+@media (max-width:680px) {
+  .faq details summary { font-size: 16px; }
+  .faq details p { font-size: 15px; padding-right: 0; }
+}
+
+/* On narrow screens read the row heading above its value. The column
+   headers remain available to assistive technology. */
+@media (max-width:600px) {
+  main :is(.spec-data-table:not(.wide),.seo-specs-table) { display: block; position: relative; font-size: 15px; }
+  main :is(.spec-data-table:not(.wide),.seo-specs-table) thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  main :is(.spec-data-table:not(.wide),.seo-specs-table) :is(tbody,tr,tbody th,td) { display: block; width: 100%; }
+  main :is(.spec-data-table:not(.wide),.seo-specs-table) tbody :is(th,td) { padding: 10px 12px; overflow-wrap: anywhere; }
+  main :is(.spec-data-table:not(.wide),.seo-specs-table) tbody td { border-top: 0; }
+  main :is(.spec-data-table:not(.wide),.seo-specs-table) tr + tr th { border-top: 0; }
+}
+.spec-data .wrap:has(.wide) { container: sizes / inline-size; }
+.spec-data .spec-data-table.wide { min-width: 560px; }
+.spec-data-table.wide tbody th { width: auto; }
+.bellows-main .spec-data-table.wide tbody th { white-space: nowrap; }
+.table-tip { display: none; }
+@container sizes (width < 560px) {
+  .table-tip { display: block; margin: 0 0 8px; font-size: 14px; color: #116b60; }
+  .spec-scroll:has(.wide) { padding-bottom: 6px; }
+}
+
+/* Preserve the machined parts in the full-width background at both wide and narrow sizes. */
+.home-page .hero, .about-page .about-hero {
+  background-color: #09121d;
+  max-height: none;
+  height: auto;
+}
+.home-page .hero .hero-image, .about-page .about-hero .hero-image {
+  object-fit: contain;
+  object-position: right top;
+  mask-image: linear-gradient(90deg, transparent, #000 46%);
+}
+.home-page .hero .hero-shade, .about-page .about-hero .hero-shade {
+  background: linear-gradient(90deg, #09121d 0%, #09121dd9 34%, #09121d8c 58%, #09121d0d 80%),
+              linear-gradient(0deg, #09121dd4, transparent 45%);
+}
+.about-page .about-hero .hero-content {
+  height: auto;
+  min-height: clamp(660px, calc(100svh - 94px), 940px);
+}
+.home-page .hero h1 > .phrase, .about-page .about-hero h1 > .phrase,
+main .heading-group {
+  display: inline-block;
+  max-width: 100%;
+  color: inherit;
+}
+.home-page .hero .hero-content h1:lang(en), .about-page .about-hero h1:lang(en),
+.home-page .core-item strong, .home-page #services h3, .home-page #quality a,
+.about-page #company-story :is(h2,h3), .about-page #coverage h2, .about-page #japan h2,
+#inquiry-checklist h2 {
+  text-wrap: balance;
+}
+.home-page .trust-list li, .home-page .flows h3 { text-wrap: balance; }
+.home-page .flow strong, .about-page .flow strong {
+  display: block;
+  text-wrap: balance;
+}
+.home-page .flow .step-num, .about-page .flow .step-num { flex-shrink: 0; }
+.about-page .flow:lang(en) strong { overflow-wrap: break-word; }
+@media (max-width: 1100px) {
+  .about-page #japan .flows { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 960px) {
+  .home-page .hero .hero-image, .about-page .about-hero .hero-image {
+    mask-image: linear-gradient(0deg, transparent, #000 32%);
+    height: auto;
+    max-height: 100%;
+  }
+  .home-page .hero .hero-shade, .about-page .about-hero .hero-shade {
+    background: linear-gradient(100deg,#09121df2,#09121d80),linear-gradient(0deg,#09121d 12%,transparent 88%);
+  }
+  .about-page .about-hero, .about-page .about-hero .hero-content {
+    min-height: 0;
+  }
+  .about-page .about-hero .hero-content { padding-block: 56px 86px; }
+  .about-page .about-hero h1:lang(en) { font-size: clamp(26px,8vw,46px); }
+  .about-page .about-hero h1:lang(ja) { font-size: clamp(30px,9vw,46px); }
+}
+@media (max-width: 680px) {
+  .home-page .hero .hero-content h1:lang(en) { font-size: clamp(22px,6.8vw,38px); }
+  .about-page .about-hero .actions {
+    width: 100%;
+    display: grid;
+    gap: 10px;
+  }
+  .about-page .about-hero .actions .button { justify-content: center; }
+  .about-page #company-story .story-subtitle { text-wrap: balance; }
+  .home-page .trust-list:lang(ja) { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 540px) {
+  .home-page .flow:lang(ja), .about-page .flow:not(:lang(zh)) {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .home-page .flow:lang(ja) li, .about-page .flow:not(:lang(zh)) li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 12px;
+  }
+  .home-page .flow:lang(ja) li + li, .about-page .flow:not(:lang(zh)) li + li {
+    border-left: 0;
+    border-top: 1px solid #46515e;
+  }
+  .home-page .flow:lang(ja) li + li::before, .about-page .flow:not(:lang(zh)) li + li::before {
+    content: "↓";
+    left: 12px;
+    top: 0;
+  }
+  .home-page .flow:lang(ja) .step-num, .about-page .flow:not(:lang(zh)) .step-num { margin: 0; }
+  .home-page .flow strong, .about-page .flow strong { text-wrap: pretty; }
+}
+@media (max-width: 380px) {
+  .about-page .faq h2:lang(ja) { font-size: clamp(24px,8vw,30px); }
+  .about-page .flow:lang(zh) li { padding-inline: 8px; }
+  .about-page .flow:lang(zh) strong { font-size: 13px; }
+}
+
+/* Manufacturing overview: align the rules under adjacent captions. */
+.part-page .photo-grid .tile { display:flex; flex-direction:column; }
+.part-page .photo-grid .tile-caption { flex:1; align-items:flex-start; }
+.part-page .photo-grid .tile-photo { aspect-ratio:4/3; }
+.part-page .photo-grid .tile-text h3,
+.product-detail :is(.part-name,.part-facts dt,.cnc-guide h3,.assembly-advantage h3) { text-wrap:balance; }
+.part-page:lang(ja) :is(.tile-text,.part-facts dt,.cnc-guide h3,.assembly-advantage h3) { word-break:auto-phrase; overflow-wrap:anywhere; }
+.part-page .part-region a { display:inline-block; }
+@media(max-width:380px) {
+  .part-page .page-top + .section .photo-grid { grid-template-columns:minmax(0,1fr); }
+  .part-page .photo-grid .tile-text h3 { font-size:16px; }
+}
+
+/* Use full-width notes and keep links clear of the assembly description. */
+.assembly-page .part-visual .assembly-photo-note { flex-basis:100%; }
+.assembly-page .part-visual .part-name { flex:1 1 40%; font-weight:600; }
+.product-detail .part-use { min-height:44px; }
+.product-detail figcaption :is(.cnc-note,.assembly-photo-note) { text-wrap:pretty; }
+@media(min-width:861px) and (max-width:1100px) {
+  .product-detail:is(:lang(en),:lang(ja)) .part-facts dl>div { grid-template-columns:minmax(9em,25%) minmax(0,1fr); }
+}
+@media(max-width:640px) {
+  .product-detail .part-visual figcaption { padding-top:9px; }
+  .product-detail:lang(ja) .part-facts dl>div,
+  .assembly-page .part-facts dl>div { grid-template-columns:1fr; gap:3px; }
+  .cnc-job:lang(zh) .part-facts dl>div { grid-template-columns:7em minmax(0,1fr); }
+}
+@media(max-width:430px) {
+  html:is(:lang(en),:lang(ja)) .assembly-page .part-title .part-links { grid-template-columns:1fr; }
+  .assembly-page .part-title .part-links a:not(.button) { justify-self:center; }
+}
+
+/* Let longer English and Japanese names use the full width in narrow cards. */
+.product-detail:is(:lang(en),:lang(ja)) :is(.part-visual,.service-gallery figure) { container:part-card / inline-size; }
+.part-page .service-gallery figure { display:flex; flex-direction:column; }
+@container part-card (max-width:420px) {
+  .part-page .service-gallery figcaption,
+  .part-page .part-visual figcaption {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    justify-items:start;
+    align-items:start;
+  }
+  .part-page .service-gallery figcaption { flex:1; grid-template-rows:auto 1fr auto; }
+  .product-detail figcaption .part-name { order:-2; margin-right:0; min-width:0; }
+  .product-detail figcaption :is(.cnc-note,.assembly-photo-note) { order:-1; }
+  .product-detail .part-visual .cnc-quick { width:100%; }
+  .product-detail .part-use { margin-top:4px; }
+}
+
+/* Keep technical terms, dimensions and diagram keys together. */
+:is(.quality-page,.bellows-main,.part-page) .tech-group {
+  display:inline-block;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:normal;
+  vertical-align:baseline;
+}
+.bellows-main :is(.bellows-spec dt,.bellows-guide dt,.bellows-guide figcaption,.bellows-caption,.spec-data h3),
+.cooling-guide :is(h3,figcaption), .server-cooling-gallery h2,
+.quality-page main :is(h1,h2,h3,figcaption,dt) { text-wrap:balance }
+.bellows-main :is(.bellows-spec dd,.bellows-guide dd,.bellows-photo-note),
+.quality-page main :is(.quality-specs dd,.q-card p,.quality-note) { text-wrap:pretty }
+html[lang=ja] .bellows-main #leak-test-title { font-size:clamp(25px,7.6vw,40px) }
+@media (min-width:521px) {
+  html[lang=ja] .bellows-spec dl>div { grid-template-columns:minmax(150px,28%) minmax(0,1fr) }
+}
+@media (min-width:581px) and (max-width:860px), (min-width:1111px) {
+  html[lang=ja] .bellows-guide dl:not(.bellows-flanges)>div { grid-template-columns:minmax(140px,24%) minmax(0,1fr) }
+}
+.bellows-guide .bellows-choose h2+p:has(+h2) { font-weight:400; margin-bottom:24px }
+@media (max-width:480px) {
+  html[lang=ja] .bellows-main .bellows-actions { grid-template-columns:1fr }
+  html[lang=ja] .bellows-main .bellows-actions a { justify-self:stretch; justify-content:center }
+}
+html[lang=ja] .part-overview:has(+.server-cooling-gallery) .part-facts dl>div { grid-template-columns:minmax(110px,25%) minmax(0,1fr) }
+@media (max-width:520px) {
+  html[lang=ja] .part-overview:has(+.server-cooling-gallery) .part-facts dl>div { grid-template-columns:1fr; gap:4px }
+}
+
+/* The equipment keys occupy a narrow definition-list column. */
+.quality-page main .quality-specs dt {
+  font-size:15px;
+  line-height:1.65;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.quality-page main .quality-specs > div { grid-template-columns:minmax(140px,27%) minmax(0,1fr) }
+.quality-page .quality-specs ~ .quality-specs > div:nth-child(2) dd {
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:normal;
+  color:#445563;
+}
+.quality-page .quality-note + .quality-equipment-name { margin-top:32px }
+.quality-page .q-table-wrap + .q-note { margin-top:12px }
+.quality-page .q-table caption { text-wrap:balance }
+.quality-page .q-guide .q-card a { display:inline-block; text-wrap:balance }
+@media (max-width:1024px) {
+  .quality-page main .quality-specs > div { grid-template-columns:minmax(0,1fr); gap:5px }
+  .quality-page main .quality-specs dt { font-size:16px }
+}
+@media (min-width:681px) and (max-width:960px) {
+  .quality-page .quality-equipment-grid { grid-template-columns:minmax(0,1fr) }
+  .quality-page .quality-equipment-photo { width:100%; max-width:420px; justify-self:center }
+}
+
+/* Reflow the sample report by feature and retain its original column headings. */
+@media (max-width:560px) {
+  .quality-page main .q-table { display:block; min-width:0; position:relative }
+  .quality-page main .q-table :is(caption,tbody,tr,th) { display:block }
+  .quality-page main .q-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .quality-page main .q-table tbody tr { border:1px solid #ccd9df; margin-bottom:12px }
+  .quality-page main .q-table tbody th { background:#193c49 !important; color:#fff !important; border:0; padding:8px 10px }
+  .quality-page main .q-table td {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(88px,41%);
+    gap:8px;
+    align-items:baseline;
+    border:0;
+    padding:7px 10px;
+  }
+  .quality-page main .q-table td+td { border-top:1px solid #d4e1e5 }
+  .quality-page main .q-table td::before {
+    content:attr(data-field);
+    content:attr(data-field) / "";
+    font-size:13px;
+    color:#264658;
+    font-weight:600;
+  }
+}

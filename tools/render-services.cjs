@@ -79,7 +79,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
     let html=!key ? source : source.replace(/<!-- services:([\w-]+) -->[\s\S]*?<!-- \/services:\1 -->/g,'');
     if(['manufacturing','manufacturing/cnc-turning','manufacturing/cnc-milling','applications/bellows','manufacturing/welding'].includes(key)){
       const stylesheet=source.match(/href="(\/assets\/service-content\.css(?:\?v=[\w-]+)?)"/)?.[1] || '/assets/service-content.css';
-      html=html.replace('</head>',block('styles','<link rel="stylesheet" href="'+stylesheet+'">')+'</head>');
+      html=html.replace(/(?=<link rel="stylesheet" href="\/assets\/responsive\.css|<\/head>)/,block('styles','<link rel="stylesheet" href="'+stylesheet+'">'));
     }
     if(html.includes('class="inquiry-form"')){
       assert(mailto, 'No direct email link in '+file(key));
@@ -107,7 +107,9 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       .replace(/(<span class="part-name">[^<]+?)(?:：|: )?<\/span>/g,'$1'+t('：',': ','：')+'</span>');
     // Each homepage now has its own editorial copy, inline links and phrase boundaries.
     if(key==='manufacturing/sheet-metal'||key==='applications/bellows'){
-      html=html.replace(/(<h1[^>]*>).*?<\/h1>/,'$1'+names[key]+'</h1>');
+      // Retain the phrase boundaries used for narrow headings when the title is current.
+      html=html.replace(/(<h1[^>]*>)(.*?)<\/h1>/,(full,open,title)=>
+        title.replace(/<span class="tech-group">|<\/span>/g,'')===names[key] ? full : open+names[key]+'</h1>');
     }
     if(key==='manufacturing/sheet-metal'){
       html=html.replace(/(<h1 id="part-title">.*?<\/h1>)<p>.*?<\/p>/,'$1<p>'+sheetIntro+'</p>')

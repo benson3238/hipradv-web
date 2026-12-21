@@ -4,6 +4,10 @@ const nav=document.getElementById('navigation');
 if(toggle&&nav){
   const close=()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');};
   toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));});
+  document.querySelector('.header-quote')?.addEventListener('click',close);
+  document.addEventListener('click',event=>{
+    if(nav.classList.contains('open') && !event.target.closest('.header')) close();
+  });
   nav.addEventListener('click',event=>{if(event.target.closest('a'))close();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){close();toggle.focus();}});
   window.matchMedia('(min-width:1101px)').addEventListener('change',close);
@@ -47,25 +51,6 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
     window.location.href=`mailto:benson@worldwidetw.com?subject=${encodeURIComponent(form.dataset.subject||'Website inquiry')}&body=${encodeURIComponent(body)}`;
   });
 });
-
-// Avoid covering inquiry fields or instructions with the duplicate floating CTA.
-const floatingInquiry=document.querySelector('a.floating');
-const inquirySection=document.querySelector('#contact .inquiry-form')?.closest('#contact');
-if(floatingInquiry&&inquirySection&&'IntersectionObserver' in window){
-  // The homepage already has its own inquiry button and four service links.
-  const hero=document.querySelector('.home-page .hero');
-  const visible=new Set();
-  const inquiryObserver=new IntersectionObserver(entries=>{
-    for (const entry of entries) {
-      if(entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
-    }
-    floatingInquiry.hidden=visible.size>0;
-  });
-  inquiryObserver.observe(inquirySection);
-  if(hero) inquiryObserver.observe(hero);
-}
-
 
 // The public mailbox stays usable as a mailto link if clipboard access is unavailable.
 document.querySelectorAll('.direct-info .copy-email').forEach(button=>{

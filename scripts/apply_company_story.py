@@ -108,12 +108,40 @@ def render_gallery(labels: dict[str, str]) -> str:
     return "".join(parts)
 
 
+HEADING_GROUPS = {
+    '從一張零件圖到一台氫能發電機': ('從一張零件圖', '到一台氫能發電機'),
+    '剛開始，先把手上這張圖做好': ('剛開始，', '先把手上這張圖做好'),
+    '零件加工好了，什麼時候能交貨？': ('零件加工好了，', '什麼時候能交貨？'),
+    '換我們自己畫整台設備的圖': ('換我們自己畫', '整台設備的圖'),
+    '世構改名為上元，氫能事業交給崇瀚': ('世構改名為上元，', '氫能事業交給崇瀚'),
+    '現在台南廠接哪些工作？': ('現在台南廠', '接哪些工作？'),
+    '一枚の図面から、水素発電機の開発へ': ('一枚の図面から、', '水素発電機の開発へ'),
+    '台南で「世構科技」を創業': ('台南で', '「世構科技」を創業'),
+    '表面処理から検査、出荷まで': ('表面処理から', '検査、出荷まで'),
+    '自分たちの製品をつくりたい': ('自分たちの製品を', 'つくりたい'),
+    '上元先進への社名変更と崇瀚の設立': ('上元先進への', '社名変更と', '崇瀚の設立'),
+    '台南の工場で今、手がけていること': ('台南の工場で今、', '手がけていること'),
+    '三つの社名を振り返って': ('三つの社名を', '振り返って'),
+    'How our machine shop came to build a hydrogen-powered generator': ('How our ', 'machine shop ', 'came to ', 'build a ', 'hydrogen-powered ', 'generator'),
+}
+
+
+def heading_html(text: str) -> str:
+    """Keep meaningful phrases together in narrow heading columns."""
+    if text not in HEADING_GROUPS:
+        return inline(text)
+    return "".join(
+        f'<span class="heading-group">{inline(part.rstrip())}</span>' + (" " if part.endswith(" ") else "")
+        for part in HEADING_GROUPS[text]
+    )
+
+
 def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
     title, byline, intro, chapters = parse_story(root / "content/company-story" / f"{locale}.md")
     separator = "：" if "：" in title else ": "
     if separator in title:
         main, subtitle = title.split(separator, 1)
-        title_html = f'{inline(main)}<span class="story-subtitle">{inline(subtitle)}</span>'
+        title_html = f'{heading_html(main)}<span class="story-subtitle">{inline(subtitle)}</span>'
     else:
         title_html = inline(title)
     paragraphs = "".join(f"<p>{inline(paragraph)}</p>" for paragraph in intro)
@@ -135,7 +163,7 @@ def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
             f'<section class="story-chapter" aria-labelledby="{heading_id}">',
             '<div class="story-chapter-heading">',
             f'<span class="story-chapter-number" aria-hidden="true">{index:02d}</span>',
-            f'<h3 id="{heading_id}">{inline(heading)}</h3></div>',
+            f'<h3 id="{heading_id}">{heading_html(heading)}</h3></div>',
             '<div class="story-chapter-copy">',
         ])
         for paragraph in copy:
