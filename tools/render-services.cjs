@@ -10,22 +10,22 @@ const output = new Map();
 // Match verified photos by file, so a change in carousel order never swaps captions.
 const supplyPhotos = {
   'bellows-welding-20261211-03.webp': [
-    '圖中法蘭由小到大排列，環面上可見 KF 標示。詢價時請提供設備端的公稱口徑與配對規格，並說明是否需要夾環或中心圈。',
+    '圖中從 KF10 到 KF50，口徑可從法蘭上的刻字辨認。請核對設備端的規格，並註明是否要一併採購夾環和中心圈。',
     'Check the KF marking on the flange face. Tell us the nominal size and connection type on your equipment, and whether you need a clamp or a centering ring.',
     'フランジ端面の刻印でKFのサイズを確認できます。装置側の接続規格と呼び径のほか、クランプやセンターリングが必要かどうかもお知らせください。'
   ],
   'bellows-welding-20261211-02.webp': [
-    '照片上下排列的波紋管，兩端都是直管，中間波紋段的長度各不相同。請分別標出兩端直管長度、波紋段長度及安裝總長。如需伸縮，請提供工作範圍。',
+    '兩端直管段的長度會影響安裝。請分別標出左右兩端的直管長度、波紋段長度和安裝總長。使用時若會伸縮，也請標出最短和最長尺寸。',
     'Specify the length of the corrugated section, the straight length at each end and the overall installed length. If the bellows expands or contracts in service, include the full range of travel.',
     '両端の直管部と中央の蛇腹部は、それぞれの長さを図面に明記してください。取付時の全長と、伸縮させる場合は使用時の最短・最長寸法もお知らせください。'
   ],
   'bellows-welding-20261211-04.webp': [
-    '從斜前方可看出各支波紋管的管口大小和直管端外形。請註明圖面標示的是內徑或外徑，並提供直管端尺寸、配合方式與公差。',
+    '同樣標示管徑，可能指內徑，也可能指外徑。請在尺寸旁註明內徑（ID）或外徑（OD），並標出直管端尺寸、配合方式和公差。',
     'Mark each diameter as ID or OD. Specify the dimensions, fit and tolerances for both tube ends.',
     '直管部の口径を比較した写真です。図面には内径・外径の別を明記し、両端の寸法、公差、相手部品とのはめあいをご指定ください。'
   ],
   'bellows-welding-20261211-06.webp': [
-    '多支波紋管並排，可比較兩端直管與中央波紋段的銜接位置。若要同時詢問多種規格，請分列各款尺寸、數量、材質及端部加工要求。',
+    '請在圖上標明直管段與波紋段的分界。若有多種規格，每一款都請註明材質、尺寸、數量和管端加工要求。',
     'Show where the corrugations start and stop. For multiple configurations, list dimensions, material, end preparation and quantity for each.',
     '直管部から蛇腹部に切り替わる位置をご確認ください。複数の仕様をまとめてご依頼の場合は、品目ごとに寸法、本数、材質、端部の加工内容をお知らせください。'
   ]
@@ -67,9 +67,9 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
   const names = Object.fromEntries(keys.map(key=>[key,read(key).match(/<h1[^>]*>(.*?)<\/h1>/)[1]]));
   names['manufacturing/sheet-metal']=t('鈑金加工與焊接','Sheet metal fabrication','板金加工・溶接');
   names['applications/bellows']=t('真空波紋管與法蘭供應','Vacuum bellows and flanges','真空用ベローズ・フランジ');
-  const email=t('點擊 Email 開啟本機郵件程式，請在郵件中附上圖面或照片。','Email us your drawings or photos as attachments.','図面や写真はメールに添付してお送りください。');
+  const email=t('請用 Email 寄送圖面或照片，並附上材質、數量與希望交期。','Email us your drawings or photos as attachments.','図面や写真はメールに添付してお送りください。');
   const sheetIntro=t(
-    '上元整合自有設備與協力資源，依不鏽鋼層架、設備外殼或機架的成品圖，評估折彎、焊接、表面處理與組裝。請分列各款的材質、板厚及需求數量，方便確認加工安排。',
+    '設備外殼、機架和不鏽鋼層架都可以用成品圖詢價。請按圖號列出材質、板厚和數量，我們會和協力廠確認折彎、焊接、表面處理及組裝各道工序怎麼安排。',
     'We fabricate enclosures, machine frames and stainless steel racks. Send a drawing of the finished part with the material grade, sheet thickness and quantity. We’ll plan bending, welding, finishing and assembly with our partner shops.',
     '装置カバーや架台、ステンレス棚を製作します。完成図をもとに、当社と協力会社で曲げ加工から溶接、表面処理、組立までを手配します。お見積もりの際は、品目ごとに材質、板厚、数量をお知らせください。'
   );
@@ -85,22 +85,22 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       // Native mailto fallback avoids a GET containing form fields if JS is unavailable.
       html=html.replace(/<form class="inquiry-form"(?= data-)/,
         '<form class="inquiry-form" action="'+mailto+'" method="post" enctype="text/plain"')
-        .replace('使用 Email 傳送 ↗','開啟郵件程式 ↗')
-        .replace('點擊後開啟您的郵件程式；圖檔可在郵件中附上。','請在郵件程式中附上圖檔，確認內容後按「寄出」。');
+        .replace('使用 Email 傳送 ↗','開啟詢價郵件 ↗')
+        .replace('點擊後開啟您的郵件程式；圖檔可在郵件中附上。','按下按鈕會開啟郵件草稿。請在郵件裡附上圖檔，確認內容後再寄出。');
     }
     // Keep v21.js mailto handling and the existing direct mail link. Disable the optional upload UI.
     html=html.replace(/<script[^>]*src="\/assets\/inquiry\.js[^>]*><\/script>/g,'')
-      .replace(/<tr><th scope="row">(?:線上傳圖|Online attachments|添付ファイル|圖面寄送|Sending drawings|図面の送付)<\/th><td>.*?<\/td><\/tr>/g,()=>{
+      .replace(/<tr><th scope="row">(?:線上傳圖|Online attachments|添付ファイル|圖面寄送|寄送圖面|Sending drawings|図面の送付)<\/th><td>.*?<\/td><\/tr>/g,()=>{
         assert(mailto, file(key));
         const label=t('Email','Email us','メール');
         const link='<a class="drawing-email" href="'+mailto+'">'+label+'</a>';
-        return '<tr><th scope="row">'+t('圖面寄送','Sending drawings','図面の送付')+'</th><td>'+email.replace(label,link)+'</td></tr>';
+        return '<tr><th scope="row">'+t('寄送圖面','Sending drawings','図面の送付')+'</th><td>'+email.replace(label,link)+'</td></tr>';
       })
       .replaceAll('You can attach drawings or photos to your request.',email)
       .replaceAll('図面や写真は下のフォームに添付できます。',email)
       .replaceAll('加工詢價與圖面上傳','加工詢價與圖面寄送')
       .replaceAll('可上傳圖面與照片並註明','請以 Email 附上圖面與照片，並註明')
-      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請在需求說明列出自備零件與委託項目。零件清單可隨 Email 附上。','List the parts you’ll supply and the work you need. Attach your BOM to the email draft.','ご支給品と当社に依頼する作業をご記入ください。部品表はメールソフトが開いてから添付してください。')+'</p>')
+      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請列出自備的零件和要委託上元處理的項目。開啟郵件程式後，可直接附上 BOM。','List the parts you’ll supply and the work you need. Attach your BOM to the email draft.','ご支給品と当社に依頼する作業をご記入ください。部品表はメールソフトが開いてから添付してください。')+'</p>')
       .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, businessSchema)
       .replaceAll('class="bellows-count">','class="bellows-count" aria-hidden="true">')
       .replace(/(<span class="part-name">[^<]+?)(?:：|: )?<\/span>/g,'$1'+t('：',': ','：')+'</span>');
@@ -121,16 +121,16 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       });
       assert.equal(seen.size,Object.keys(supplyPhotos).length,'Recheck the bellows gallery '+file(key));
       html=html.replace('"name":"Vacuum bellows and flanges","item":','"name":"'+names[key]+'","item":');
-      const title=names[key]+t('｜成型式、焊接式波紋管｜上元先進',' | KF, CF and ISO | HiPrime Advanced','｜KF・CF・ISO規格対応｜上元先進');
+      const title=names[key]+t('｜KF、CF、ISO 法蘭｜上元先進',' | KF, CF and ISO | HiPrime Advanced','｜KF・CF・ISO規格対応｜上元先進');
       html=html.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/(property="og:title" content=")[^"]+"/,'$1'+title+'"');
       const photos=[...html.matchAll(/data-photo-note="([^"]+)"><img [^>]*alt="([^"]+)"/g)];
       assert.equal(photos.length,5);
       const list=photos.map(([,note,label])=>'<li><strong>'+label+t('：',' — ','')+'</strong> '+note+'</li>').join('\n');
-      html=html.replace(/(<div class="bellows-thumbs".*?<\/div>)/,'$1'+block('photos','<details class="photo-notes"><summary>'+t('查看全部照片說明','See sizing notes for all five photos','写真別の確認事項を見る')+'</summary><ol>'+list+'</ol></details>'));
+      html=html.replace(/(<div class="bellows-thumbs".*?<\/div>)/,'$1'+block('photos','<details class="photo-notes"><summary>'+t('一次查看 5 張照片的尺寸說明','See sizing notes for all five photos','写真別の確認事項を見る')+'</summary><ol>'+list+'</ol></details>'));
     }
     if(key==='manufacturing/welding'){
-      const title=t('氬焊與雷射焊接怎麼選','TIG or laser welding?','TIG溶接とレーザー溶接の使い分け');
-      const body=t('接頭需要填料或手動調整熔池時，可先評估氬焊。若接合面能緊密對準，且希望減少局部熱變形，可評估雷射焊接。選擇時還要確認材質、壁厚、接頭間隙與密封要求。','TIG lets the welder add filler metal and control the weld pool by hand. Laser welding can limit local distortion when the joint fits closely. We check the material, wall thickness, joint gap and sealing requirements before selecting a process.','溶加材が必要な場合や、溶融池の状態を見ながら手作業で溶接する場合は、TIG溶接が適しています。接合面を精度よく突き合わせることができ、熱による局所的な変形を抑えたい場合は、レーザー溶接を検討します。材質や肉厚、継手のすきま、必要な気密性を確認して溶接方法を選びます。');
+      const title=t('氬焊和雷射焊接怎麼選？','TIG or laser welding?','TIG溶接とレーザー溶接の使い分け');
+      const body=t('接頭需要填料或焊接時需要手動控制熔池，可先考慮氬焊。兩側接合面能緊密對合、又要減少局部熱變形時，可評估雷射焊接。實際工法還要看材質、壁厚、接頭間隙和氣密要求。','TIG lets the welder add filler metal and control the weld pool by hand. Laser welding can limit local distortion when the joint fits closely. We check the material, wall thickness, joint gap and sealing requirements before selecting a process.','溶加材が必要な場合や、溶融池の状態を見ながら手作業で溶接する場合は、TIG溶接が適しています。接合面を精度よく突き合わせることができ、熱による局所的な変形を抑えたい場合は、レーザー溶接を検討します。材質や肉厚、継手のすきま、必要な気密性を確認して溶接方法を選びます。');
       html=html.replace('<div class="bellows-choose">','<div class="bellows-choose">'+block('selection','<h2>'+title+'</h2><p>'+body+'</p>'));
     }
     if(related[key]){

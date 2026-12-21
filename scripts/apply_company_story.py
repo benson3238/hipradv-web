@@ -28,13 +28,13 @@ IMAGE_ASSETS = (
 LOCALES = {
     "zh-Hant": {
         "path": "about/index.html", "route": "/about/", "prefix": "",
-        "eyebrow": "公司故事", "entry": "閱讀公司故事 ↓",
+        "eyebrow": "上元的故事", "entry": "讀創辦人的話 ↓",
         "uav_alt": "多軸氫能無人機", "uav_label": "在新分頁查看多軸氫能無人機圖片",
         "charging_alt": "氫能移動充電設備", "charging_label": "在新分頁查看氫能移動充電設備圖片",
-        "image_action": "點擊查看大圖 ↗",
-        "next": "了解上元的製造服務與品質管理，或前往崇瀚了解能源應用。",
-        "manufacturing": "查看加工服務 ↗", "quality": "查看品質管理 ↗",
-        "energy": "前往崇瀚能源網站 ↗",
+        "image_action": "看大圖 ↗",
+        "next": "加工實例和檢驗設備請看上元的介紹。氫能發電機和無人機的資料請見崇瀚官網。",
+        "manufacturing": "加工實例 ↗", "quality": "檢驗設備與報告 ↗",
+        "energy": "前往崇瀚動能官網 ↗",
     },
     "en": {
         "path": "en/about/index.html", "route": "/en/about/", "prefix": "/en",
@@ -61,7 +61,7 @@ LOCALES = {
 
 def inline(text: str) -> str:
     text = html.escape(text, quote=True)
-    text = re.sub(r"\[([^\]]+)\]\((/(?:en|jp)/[a-z0-9/-]+/)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"\[([^\]]+)\]\((/(?:(?:en|jp)/)?[a-z0-9-]+(?:/[a-z0-9-]+)*/)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
 
@@ -86,7 +86,7 @@ def parse_story(path: Path) -> tuple[str, str, list[str], list[tuple[str, list[s
     if len(intro) != 2 or len(chapters) != 6:
         raise ValueError(f"Expected two introduction paragraphs and six chapters: {path}")
     # The localized sources include the published equipment and service details.
-    counts = [3, 5, 4, 4, 7, 5] if path.stem in {"en", "ja"} else [3, 3, 4, 4, 3, 5]
+    counts = [3, 5, 4, 4, 7, 5]
     if [len(paras) for _, paras in chapters] != counts:
         raise ValueError(f"Incomplete story paragraphs: {path}")
     return title, byline, intro, chapters

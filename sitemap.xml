@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hipradv.com/</loc>
-    <lastmod>2026-12-18T12:03:12+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/hero-dark.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-cover-20261211.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-cover-20261211.jpg</image:loc></image:image>
@@ -16,7 +16,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/</loc>
-    <lastmod>2026-12-17T23:15:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-cover-20261211.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-cover-20261211.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/semiconductor-vacuum.webp</image:loc></image:image>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/cnc-turning/</loc>
-    <lastmod>2026-12-14T02:05:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-20261211-06.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-20261211-02.webp</image:loc></image:image>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/cnc-milling/</loc>
-    <lastmod>2026-12-14T02:05:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-20261211-04.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-20261211-02.webp</image:loc></image:image>
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/sheet-metal/</loc>
-    <lastmod>2026-12-14T02:21:11+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/sheet-metal-20261211-02.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/sheet-metal-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/sheet-metal-20261211-03.webp</image:loc></image:image>
@@ -61,7 +61,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/fixtures/</loc>
-    <lastmod>2026-12-14T02:21:11+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/fixtures-20261211-03.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/fixtures-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/fixtures-20261211-02.webp</image:loc></image:image>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/applications/semiconductor/</loc>
-    <lastmod>2026-12-14T02:05:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/semiconductor-20261211-05.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/semiconductor-20261211-02.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/semiconductor-20261211-03.webp</image:loc></image:image>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/applications/bellows/</loc>
-    <lastmod>2026-12-14T02:21:11+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/precision-bellows.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-03.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-02.webp</image:loc></image:image>
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/welding/</loc>
-    <lastmod>2026-12-14T02:05:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-05.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/mfg-pipe-weld.jpg</image:loc></image:image>
@@ -97,7 +97,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/applications/server-liquid-cooling/</loc>
-    <lastmod>2026-12-14T02:05:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/server-liquid-cooling-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/server-liquid-cooling-20261211-02.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/server-liquid-cooling-20261211-03.webp</image:loc></image:image>
@@ -108,7 +108,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/assembly/</loc>
-    <lastmod>2026-12-14T02:21:11+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/equipment-subassembly.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/assembly-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/assembly-20261211-02.webp</image:loc></image:image>
@@ -116,20 +116,20 @@
   </url>
   <url>
     <loc>https://hipradv.com/quality/</loc>
-    <lastmod>2026-12-14T02:05:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/iso-9001-certificate.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/cmm-inspection.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hipradv.com/about/</loc>
-    <lastmod>2026-12-18T12:03:12+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/hero-dark.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/company-story-uav-20261215.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/company-story-charging-20261215.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hipradv.com/contact/</loc>
-    <lastmod>2026-12-14T02:05:00+08:00</lastmod>
+    <lastmod>2026-12-22T00:54:09+08:00</lastmod>
   </url>
   <url>
     <loc>https://hipradv.com/en/</loc>

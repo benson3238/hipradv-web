@@ -169,7 +169,7 @@ function scopeMachiningIndex(html, lang) {
 }
 
 
-const bellowsNavLabels = ["真空波紋管焊接與買賣","Vacuum bellows","真空用ベローズ"];
+const bellowsNavLabels = ["真空波紋管供應與焊接","Vacuum bellows","真空用ベローズ"];
 const previousBellowsNavLabels = ["波紋管","Bellows","ベローズ"];
 function renameBellowsNav(html,lang){
  const href="/"+lang.prefix+"applications/bellows/";
@@ -184,7 +184,7 @@ function renameBellowsNav(html,lang){
 }
 
 const coolingRoute='applications/server-liquid-cooling/';
-const coolingNavLabels=['伺服器水冷波紋管','Server cooling','サーバー液冷用ベローズ'];
+const coolingNavLabels=['伺服器液冷管路','Server cooling','サーバー液冷用ベローズ'];
 // Keep the server cooling item adjacent to the vacuum bellows item.
 function ensureCoolingNav(html,lang,currentRoute){
  const bellowsHref='/'+lang.prefix+'applications/bellows/';

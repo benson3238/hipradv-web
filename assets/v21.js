@@ -14,7 +14,7 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
     ? ['ご相談の分野（任意）','お選びください','CNC精密加工','半導体製造装置部品','板金加工・治具製作','ベローズ溶接','真空用ベローズの購入','サーバー液冷用ベローズ','装置ユニット組立','その他']
     : language.startsWith('en')
       ? ['Service (optional)','Select a service','CNC machining','Semiconductor equipment parts','Sheet metal and fixtures','Bellows welding','Vacuum bellows','Server liquid cooling','Equipment subassemblies','Other']
-      : ['需求類型（選填）','請選擇','CNC 加工','半導體設備零件','鈑金與治具','波紋管焊接','波紋管採購','半成品組裝','其他'];
+      : ['詢價項目（選填）','請選擇詢價項目','CNC 加工','半導體設備零件','客製化治具','鈑金加工與焊接','真空波紋管採購','波紋管焊接與氦氣測漏','伺服器液冷管路','設備半成品組裝','其他'];
   const requirement=form.querySelector('[name="requirements"]');
   if(requirement&&!form.querySelector('[name="type"]')){
     const label=document.createElement('label');
@@ -30,7 +30,7 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
     });
     label.append(select);
     requirement.closest('label').before(label);
-    if (/^(en|ja)/.test(language) && types.slice(2).includes(form.dataset.inquiryType)) {
+    if (types.slice(2).includes(form.dataset.inquiryType)) {
       select.value=form.dataset.inquiryType;
     }
   }
@@ -41,7 +41,7 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
     const names=language.startsWith('ja')
       ? ['お名前','会社名','メールアドレス','電話番号','ご相談の分野','お問い合わせ内容']
       : language.startsWith('en') ? ['Name','Company','Email','Phone','Service','Project details']
-      : ['Contact','Company','Email','Phone','Requirement type','Requirements'];
+      : ['聯絡人','公司名稱','電子信箱','聯絡電話','詢價項目','需求說明'];
     const fields=['contact','company','email','phone','type','requirements'].map((key,i)=>[names[i],data.get(key)]);
     const body=fields.map(([name,value])=>`${name}: ${String(value||'').trim()}`).join('\r\n\r\n');
     window.location.href=`mailto:benson@worldwidetw.com?subject=${encodeURIComponent(form.dataset.subject||'Website inquiry')}&body=${encodeURIComponent(body)}`;

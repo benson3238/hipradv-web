@@ -1,6 +1,6 @@
 # Navigation and service photos
 
-Updated 2026-12-11. Keep About first in every locale: About, Machining, Vacuum bellows welding & sales, Server liquid-cooling bellows, Subassembly, Quality, Contact. The global bellows navigation label is 真空波紋管焊接與買賣 (zh-Hant), Vacuum bellows (en), and 真空用ベローズ (ja); keep the original destination `/applications/bellows/` and its localized equivalents.
+Updated 2026-12-11. Keep About first in every locale: About, Machining, Vacuum bellows welding & sales, Server liquid-cooling bellows, Subassembly, Quality, Contact. The global bellows navigation label is 真空波紋管供應與焊接 (zh-Hant), Vacuum bellows (en), and 真空用ベローズ (ja); keep the original destination `/applications/bellows/` and its localized equivalents.
 
 After regenerating HTML, run from the website root:
 
