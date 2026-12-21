@@ -69,7 +69,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
   names['applications/bellows']=t('真空波紋管與法蘭供應','Stainless steel vacuum bellows and flanges','真空用ベローズ・フランジ');
   const email=t('請用 Email 寄送圖面或照片，並附上材質、數量與希望交期。','Email us your drawings or photos as attachments.','図面や写真はメールに添付してお送りください。');
   const sheetIntro=t(
-    '設備外殼、機架和不鏽鋼層架都可以用成品圖詢價。請按圖號列出材質、板厚和數量，我們會和協力廠確認折彎、焊接、表面處理及組裝各道工序怎麼安排。',
+    '我們依圖製作機台外罩、鈑金機箱、機架和不鏽鋼層架。從折彎、焊接到烤漆和組裝，可由上元統一報價並安排協力廠配合。還沒有展開圖，也可以先用成品圖詢價。',
     'We fabricate custom sheet metal enclosures, chassis, machine frames and stainless steel racks in Taiwan. We coordinate bending, welding, finishing and assembly with our partner shops. Send a finished-part drawing, material grade, sheet thickness and quantity.',
     '装置用の板金筐体やカバー、架台、ステンレス棚を製作します。完成図をもとに、協力会社と連携して曲げ加工、溶接、表面処理、組立まで手配します。お見積もりの際は、図番ごとに材質、板厚、数量をお知らせください。'
   );
@@ -124,7 +124,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       });
       assert.equal(seen.size,Object.keys(supplyPhotos).length,'Recheck the bellows gallery '+file(key));
       html=html.replace('"name":"Vacuum bellows and flanges","item":','"name":"'+names[key]+'","item":');
-      const title=t(names[key]+'｜KF、CF、ISO 法蘭｜上元先進','Stainless Steel Vacuum Bellows | KF, CF and ISO Flanges | HiPrime','真空用ベローズとKF・CF・ISOフランジ｜上元先進');
+      const title=t('不鏽鋼真空波紋管與法蘭｜KF、CF、ISO 規格｜上元先進','Stainless Steel Vacuum Bellows | KF, CF and ISO Flanges | HiPrime','真空用ベローズとKF・CF・ISOフランジ｜上元先進');
       html=html.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/(property="og:title" content=")[^"]+"/,'$1'+title+'"');
       const photos=[...html.matchAll(/data-photo-note="([^"]+)"><img [^>]*alt="([^"]+)"/g)];
       assert.equal(photos.length,5);
