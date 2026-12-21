@@ -22,7 +22,7 @@ Over time we took on more of that work for our customers. We brought in speciali
 
 A machinist looks at a drawing and thinks about how to hold the part. A welder looks at the same drawing and thinks about how the joint might move as it cools. The person inspecting it needs to know which surfaces to use as datums. We spent years visiting each other’s shops to work through details like these. That’s how we came to trust the people we work with today.
 
-Our shop and our partners have more than 290 machines between us. We use CNC mill-turn machines, fixed-head and Swiss-type automatic lathes, horizontal lathes and conventional mills and lathes for one-off jobs. Our partners also provide four- and five-axis milling. We coordinate sheet metal fabrication, welding and finishing, and check equipment availability before scheduling a job.
+Our shop and our partners have more than 290 machines between us. We use CNC mill-turn machines, fixed-head and Swiss-type automatic lathes, three-axis machining centers, horizontal lathes and conventional mills and lathes for one-off jobs. Our partners also provide four- and five-axis milling. We coordinate sheet metal fabrication, welding and finishing, and check equipment availability before scheduling a job.
 
 We start with the drawing and the customer’s delivery date. Does the customer need individual parts or an assembled unit? Once we know that, we decide which operations to run here and which to schedule with our partners. We follow the job through each shop until it ships.
 
@@ -56,7 +56,7 @@ Explore our work in [CNC turning](/en/manufacturing/cnc-turning/), [CNC milling]
 
 Some jobs call for mill-turn parts, wafer stages or heater plate bases. Others involve painted machine enclosures, multitier stainless steel racks, bellows, load-bearing frames or complete subassemblies. For each one, we plan the work here and at our partners’ shops around the drawing and the delivery date.
 
-We machine Ti-6Al-4V titanium, stainless steel (303, 304, 316, 440C and 630), aluminum (6061 and 7075), copper, carbon steel, chromium-molybdenum steel and engineering plastics (POM, PTFE and PEEK).
+We machine Ti-6Al-4V titanium, stainless steel (303, 304, 316, 440C and 630), aluminum (6061 and 7075), copper and copper alloys, carbon steel, chromium-molybdenum steel and engineering plastics (POM, PTFE and PEEK).
 
 ARES has certified our quality management system to ISO 9001:2015 for machining metal parts for high-precision machinery (certificate ARES/TW/I2603039Q).
 

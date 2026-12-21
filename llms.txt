@@ -1,6 +1,6 @@
 # 上元先進股份有限公司（HiPrime Advanced Co., Ltd.）
 
-> 台南永康的精密製造公司，承接 CNC 車削與銑削、半導體設備零件、客製化治具、鈑金焊接、真空波紋管供應與焊接、伺服器液冷波紋管，以及設備半成品代組裝。原名世構科技有限公司，創立於 2010 年，統一編號 53483238 不變。
+> 台南永康的精密製造公司，承接 CNC 車削與銑削、半導體設備零件、客製化治具、鈑金焊接、真空波紋管供應與焊接、伺服器液冷波紋管與軟管，以及設備半成品代組裝。原名世構科技有限公司，創立於 2010 年，統一編號 53483238 不變。
 
 ## 服務項目
 
@@ -10,23 +10,24 @@
 - [客製化治具](https://hipradv.com/manufacturing/fixtures/)：定位、夾持、組裝或檢測治具。
 - [鈑金焊接](https://hipradv.com/manufacturing/sheet-metal/)：折彎、焊接、表面處理與組裝。
 - [波紋管焊接與氦氣測漏](https://hipradv.com/manufacturing/welding/)：波紋管與真空法蘭、直管端或管件的焊接。
-- [真空波紋管買賣與供應](https://hipradv.com/applications/bellows/)：成型式與焊接式真空波紋管，可單獨採購，也可搭配法蘭。
+- [真空波紋管與法蘭供應](https://hipradv.com/applications/bellows/)：成型式與焊接式真空波紋管，可單獨採購，也可搭配法蘭。
 - [伺服器液冷波紋管與軟管](https://hipradv.com/applications/server-liquid-cooling/)：依伺服器水冷管路配置洽詢直型、彎曲型、U 型波紋管與接頭組件。
 - [設備半成品組裝](https://hipradv.com/assembly/)：依組裝圖或 BOM 確認分工，可由客戶提供部分零件。
 
 ## 加工設備與材質
 
-- 自有與協力設備涵蓋：CNC 車銑複合機、走刀／走心自動車床、四軸／五軸 CNC 銑床、單件臥式與傳統車銑，以及鈑金、焊接與後製程（含表面處理）。設備資源合計逾 290 台，實際調度依案件確認。
-- 銑削設備：KAFO CV-11A，原廠標準 XYZ 行程 1,100 × 600 × 600 mm。
-- 常用材質：64 鈦（Ti-6Al-4V）、不鏽鋼（303／304／316／440C／630）、鋁合金（6061／7075）、銅材、碳鋼／鉻鉬鋼、POM／PTFE／PEEK；其他材質依圖面確認。
+- 上元和協力廠合計有 290 多台設備，包括 CNC 車銑複合機、走刀式和走心式自動車床、三軸加工中心機、臥式車床及傳統車銑床。四軸、五軸銑削與協力廠配合，依圖面確認設備與交期。
+- 銑削設備包括 KAFO CV-11A，標準 X、Y、Z 軸行程為 1,100 × 600 × 600 mm，另有 1,500 mm 級銑床。協力廠的四軸銑床為 700～1,100 mm 級。工件尺寸須考量裝夾方式與刀具空間。
+- 協力廠的自動送料 CNC 車床可加工零件外徑 1～51 mm，自動車床的車削直徑為 1～26 mm。臥式 CNC 車床最大車削外徑 75 mm、最大旋徑 300 mm、最大加工長度 1,500 mm。各項上限分開計算，同一工件的外徑和長度須看圖確認。
+- 常用材料有 64 鈦（Ti-6Al-4V）、不鏽鋼（303、304、316、440C、630）、鋁合金（6061、7075）、銅及銅合金、碳鋼、鉻鉬鋼、POM、PTFE、PEEK。請註明材料規格、牌號及是否接受相當材。
 
 ## 品質與檢驗
 
-- ISO 9001:2015 品質管理系統驗證（證書編號 ARES/TW/I2603039Q）
-- 孔徑公差最小可達 0.001 mm，實際依圖面、材質、孔徑尺寸與量測條件確認。
-- 三次元量測：ZEISS WMM850
-- 氦氣測漏：ULVAC HELIOT 711，允收漏率依客戶圖面及技術規範確認。
-- 詳細說明：https://hipradv.com/quality/
+- ISO 9001:2015 驗證範圍為「各項高精度機械之金屬零件加工」（證書編號 ARES/TW/I2603039Q）。
+- 部分工件的孔徑公差可做到 0.001 mm，須依材質、孔徑、工件形狀與量測條件確認。平面度另依圖面確認。
+- ZEISS WMM850 三次元量測儀的量測行程為 1,300 × 850 × 600 mm。實際量測範圍取決於工件固定方式及探針能否接觸到待測部位。
+- ULVAC HELIOT 711W1 的氦氣最小可檢知漏率為 1 × 10⁻¹³ Pa·m³/s（1 × 10⁻¹² mbar·L/s），為真空法 Super fine leak 模式的型錄值，不適用於吸槍法。工件的允收漏率依圖面及雙方確認的測試條件判定。
+- [品質管理與檢驗報告](https://hipradv.com/quality/)
 
 ## 服務範圍
 
@@ -50,4 +51,18 @@
 
 ## English summary
 
-HiPrime Advanced Co., Ltd. (formerly Secou Technology, founded 2010) is a precision manufacturer in Yongkang District, Tainan, Taiwan. It provides CNC turning and milling, semiconductor equipment parts, custom fixtures, sheet metal welding, vacuum bellows supply and welding, server liquid-cooling bellows, and equipment subassembly. ISO 9001:2015 certified. Serves Hsinchu, Taichung and Tainan science parks in Taiwan, and Kumamoto and other regions in Japan. Contact: +886-6-2316589, benson@worldwidetw.com.
+HiPrime Advanced Co., Ltd. (formerly Secou Technology) has machined precision parts in Tainan, Taiwan, since 2010. Services include CNC machining, semiconductor equipment parts, custom fixtures, sheet metal fabrication, vacuum bellows supply and welding, server liquid cooling lines and equipment subassemblies. HiPrime and its partners operate more than 290 machines in total. Partner shops handle 4- and 5-axis milling.
+
+- [Machining capabilities](https://hipradv.com/en/manufacturing/) include the KAFO CV-11A with 1,100 × 600 × 600 mm of standard travel. Partner shops can machine parts with outside diameters from 1 to 51 mm on bar-fed CNC lathes. The turning diameter range on automatic lathes is 1 to 26 mm. For horizontal CNC lathes, the maximum turning diameter of 75 mm, swing of 300 mm and maximum machining length of 1,500 mm are separate limits.
+- [Quality and inspection](https://hipradv.com/en/quality/) covers ISO 9001:2015 certification for machining metal parts for high-precision machinery (ARES/TW/I2603039Q). A 0.001 mm bore diameter tolerance is possible on select parts after drawing review. We evaluate flatness separately. The ZEISS WMM850 CMM has 1,300 × 850 × 600 mm of measuring travel.
+- [Helium leak testing](https://hipradv.com/en/manufacturing/welding/) uses a ULVAC HELIOT 711W1. Its rated minimum detectable helium leak rate of 1 × 10⁻¹³ Pa·m³/s (1 × 10⁻¹² mbar·L/s) applies only to Super fine leak mode under vacuum. Sniffer testing has different limits. The drawing and agreed test conditions govern acceptance.
+- [Contact HiPrime](https://hipradv.com/en/contact/) for orders in Taiwan and Japan. Call +886-6-2316589 or email benson@worldwidetw.com.
+
+## 日本語のご案内
+
+上元先進（旧・世構科技）は2010年に台湾・台南で創業しました。CNC精密加工、半導体製造装置部品の加工、特注治具の製作、板金加工・溶接、真空用ベローズの販売・溶接、サーバー液冷用配管、装置ユニット組立を承ります。自社と協力工場の設備は合わせて290台を超えます。4軸・5軸加工は協力工場と連携して対応します。
+
+- [加工設備と対応範囲](https://hipradv.com/jp/manufacturing/)をご覧ください。KAFO CV-11Aの標準ストロークは1,100 × 600 × 600 mmです。協力工場の自動給材機付きCNC旋盤は部品外径1～51 mm、自動旋盤は旋削径1～26 mmに対応します。横形CNC旋盤の最大旋削径75 mm、振り300 mm、最大加工長1,500 mmはそれぞれの上限です。
+- [品質管理と検査](https://hipradv.com/jp/quality/)では、各種高精度機械用の金属部品加工を対象とするISO 9001:2015認証（ARES/TW/I2603039Q）をご案内しています。穴径公差は条件により最小0.001 mmまで対応可能です。平面度は図面をもとに別途確認します。三次元測定機ZEISS WMM850の測定ストロークは1,300 × 850 × 600 mmです。
+- [ヘリウムリーク試験](https://hipradv.com/jp/manufacturing/welding/)にはULVAC HELIOT 711W1を使用します。カタログ上のヘリウム最小可検リーク量1 × 10⁻¹³ Pa·m³/s（1 × 10⁻¹² mbar·L/s）は真空法のSuper fine leak設定時の値で、スニファー法には適用されません。合否は図面と事前に取り決めた試験条件に基づき判定します。
+- 台湾・日本でのご発注は[お問い合わせ窓口](https://hipradv.com/jp/contact/)へご相談ください。電話 +886-6-2316589、メール benson@worldwidetw.com。

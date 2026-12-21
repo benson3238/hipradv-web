@@ -11,9 +11,9 @@ if(toggle&&nav){
 document.querySelectorAll('.inquiry-form').forEach(form=>{
   const language=document.documentElement.lang.toLowerCase();
   const types=language.startsWith('ja')
-    ? ['ご相談の分野（任意）','お選びください','CNC精密加工','半導体製造装置部品','板金加工・治具製作','ベローズ溶接','真空用ベローズの購入','サーバー液冷用ベローズ','装置ユニット組立','その他']
+    ? ['ご相談の分野（任意）','お選びください','CNC精密加工','半導体製造装置部品','特注治具','板金加工・溶接','真空用ベローズの購入','ベローズ溶接・ヘリウムリーク試験','サーバー液冷用配管','装置ユニット組立','その他']
     : language.startsWith('en')
-      ? ['Service (optional)','Select a service','CNC machining','Semiconductor equipment parts','Sheet metal and fixtures','Bellows welding','Vacuum bellows','Server liquid cooling','Equipment subassemblies','Other']
+      ? ['Service (optional)','Select a service','CNC machining','Semiconductor equipment parts','Custom fixtures','Sheet metal fabrication and welding','Vacuum bellows','Bellows welding and helium leak testing','Server liquid cooling lines','Equipment subassemblies','Other']
       : ['詢價項目（選填）','請選擇詢價項目','CNC 加工','半導體設備零件','客製化治具','鈑金加工與焊接','真空波紋管採購','波紋管焊接與氦氣測漏','伺服器液冷管路','設備半成品組裝','其他'];
   const requirement=form.querySelector('[name="requirements"]');
   if(requirement&&!form.querySelector('[name="type"]')){
