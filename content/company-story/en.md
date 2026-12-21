@@ -1,63 +1,75 @@
-# From a Drawing to a Generator: Sixteen Years on the Manufacturing Floor in Tainan
+# How our machine shop came to build a hydrogen-powered generator: Sixteen years in Tainan, Taiwan
 
-*Founder’s note*
+*A note from our founder*
 
-People often ask me how a precision machining factory came to take the next step into developing hydrogen energy equipment.
+People often ask me how a shop that machines parts for semiconductor equipment got into hydrogen power.
 
-For me, the answer is simple: innovation begins with the care we put into every part. The machining experience we have built over the years, our understanding of mechanical structures, and the problems we have worked through on the factory floor gradually became the foundation for a new business.
+I think back to the conversations we had over customers’ drawings. How would we hold this part while we cut it? Would it still fit after welding? Every time we worked through a question like that, we learned a little more about how the whole machine worked. Eventually, we knew enough to try building one of our own.
 
-## Starting on the Manufacturing Floor in Tainan
+## Our first years in Tainan
 
-Sixteen years ago, I founded 世構科技 on the manufacturing floor in Tainan. We had no grand slogans. I simply believed that if we carefully fulfilled the requirements of every drawing a customer entrusted to us, we could build our own path, one step at a time.
+I started Secou Technology in Tainan in 2010. My plan was simple. If we took the time to understand each drawing and made the part the way the customer needed it, we’d earn the next job.
 
-From those early days through 2026, we have remained closely involved in manufacturing components for semiconductor equipment. Semiconductor engineers set demanding standards for precision and quality. Over these sixteen years, we have worked alongside them to address every detail in their drawings and solve the problems that arise as a part moves from design into actual use.
+For 16 years, much of our work has been making parts for semiconductor equipment. The engineers who design those machines ask a lot of a part. Working alongside them, we’ve seen how a detail on a drawing can make all the difference when it’s time to put the equipment together.
 
-Drawing by drawing and part by part, we have worked to understand the design intent, confirm dimensions and tolerances, and select suitable machining processes. Our task is to turn requirements on paper into parts that meet inspection requirements and work as intended within the assembled equipment. This daily work has shaped our understanding of manufacturing and given customers a reason to keep entrusting their requirements to us.
+So we start by asking what the part has to do. That guides how we read the dimensions and tolerances, choose the machining sequence and check the finished piece. The real test comes when the part passes inspection, fits into the assembly and works as the engineer intended. I think that’s why customers keep coming back.
 
-## From Making a Part to Coordinating Every Step
+## What happens after machining
 
-Years on the factory floor have taught us where customers face the greatest difficulties. Getting a part from a drawing to delivery also means coordinating the processes that follow machining, along with inspection, cleaning, packaging, and delivery scheduling. If one stage is not coordinated properly, it can affect subsequent assembly and the overall development schedule.
+A part can come off the machine exactly to spec and still hold up an entire project. Finishing, inspection, cleaning, packing and shipping all have to line up with the customer’s assembly schedule.
 
-Building on our own equipment and machining experience, we have gradually brought together the specialist resources of our long-standing manufacturing partners. We serve as the single point of contact, coordinating process planning, communication between factories, and progress tracking.
+Over time we took on more of that work for our customers. We brought in specialists we knew well, worked out the sequence with each shop and gave customers one point of contact for the whole job.
 
-When customers bring us their drawings and requirements, we first clarify what needs to be made and how it must be delivered. We then arrange the appropriate combination of in-house machining and partner processes for the project. From the initial discussion through to delivery, we continue to coordinate each step, helping customers bring their parts and assemblies to completion.
+Put the same drawing in front of three shops and you’ll get three different questions. A machinist wants to know where to clamp the part. A welder is thinking about how it will fit after welding. The next shop needs a datum to work from. Getting everyone to agree on those details often takes more work than planning the sequence. Many of our closest partnerships grew out of those visits to each other’s shops.
 
-## Turning Manufacturing Experience into Product Development
+Between HiPrime and our partners, we have access to more than 290 machines across five groups. These include CNC mill-turn machines, fixed-head and Swiss-type automatic lathes, four- and five-axis CNC mills, horizontal and conventional machines for one-off turning and milling, and equipment for sheet metal work, welding and finishing. We check availability for each job.
 
-After sixteen years of working closely with machining, mechanical structures, and assembly, an idea began to take shape: if we understood so well how equipment was made, could we use that experience to develop products of our own?
+When a customer sends us a drawing, we agree on what we’ll make, how far to take the assembly and when it’s needed. We decide which operations to run here and which to schedule with our partners. We stay in touch with each shop until the parts or assemblies are delivered.
 
-That idea led us to bring our years of manufacturing experience into the development of hydrogen energy equipment.
+## Building a product of our own
 
-**In 2026, our team built a multi-rotor hydrogen-powered UAV and developed a 5 kW-class hydrogen power generator.**
+After years of working out how each part would fit into someone else’s machine, we started asking a different question. What could we build if we drew up the whole machine ourselves?
 
-Moving from making individual parts to developing complete equipment gave us the opportunity to bring together the machining, mechanical engineering, and assembly experience we had accumulated separately. It also helped us see more of what our manufacturing capabilities could make possible.
+That question led us to develop equipment powered by hydrogen.
 
-## From 世構 to HiPrime, and a New Chapter with 崇瀚
+**In 2026, we built a hydrogen-powered multirotor drone and developed a 5 kW-class generator that runs on hydrogen.**
 
-As our work gradually expanded from precision components into equipment development, we decided to give this new stage a new name. 世構科技 was formally renamed **上元先進股份有限公司（HiPrime Advanced Co., Ltd.）**.
+This time, we were responsible for the design, the machining and the final assembly. We could see how a decision we made at the drawing board affected every step on the shop floor. It changed my sense of what our team could build.
 
-To me, HiPrime carries forward sixteen years of manufacturing experience, the trust our customers have placed in us, and our commitment to taking responsibility for every job. These foundations will continue to support the company as it enters its next stage.
+## How HiPrime and CHONEX took shape
 
-As the hydrogen energy business developed, we went on to establish a new venture, **崇瀚動能科技股份有限公司**, dedicated to hydrogen energy technologies and related power generation equipment.
+As we began developing equipment of our own, Secou Technology became **HiPrime Advanced Co., Ltd.**
 
-I have always believed that doing each business well requires a clear division of responsibilities. **HiPrime continues to focus on precision machining and manufacturing integration, while 崇瀚 focuses on hydrogen energy technologies and equipment development.** Each business has its own direction, while both carry forward the same attention to manufacturing detail, quality, and delivery.
+What mattered most to me was keeping what we’d earned over 16 years. Customers knew the people doing the work and trusted us to see each job through.
 
-## HiPrime Today: Still Rooted in Manufacturing
+As our hydrogen projects grew, we set up a separate company, **CHONEX Power Systems**, to develop hydrogen technology and power generation equipment.
 
-Today, HiPrime remains rooted in the manufacturing work we know best, serving industries including **semiconductor equipment, automation equipment, precision machinery, optoelectronics, and new energy**.
+I wanted customers to know exactly who to call. **HiPrime machines precision parts and manages production through assembly. CHONEX develops hydrogen technology and equipment.** At both companies, we take the same care with the details, the quality of the work and the delivery date we agree to.
 
-With our own equipment at the core, supported by long-standing manufacturing partners, we provide **CNC turning and milling, sheet metal fabrication, welding, bellows welding and supply, and contract assembly of equipment subassemblies**.
+## The work we do today
 
-From initial prototypes and high-mix, low-volume work to batch machining, we coordinate machining arrangements, inspection, and delivery according to each customer’s drawings, process requirements, and delivery needs. For our customers, HiPrime is a single point of contact that understands drawings, coordinates processes, and continues to track progress. For us, doing the work entrusted to us properly has always been what matters most.
+Our shop in Tainan makes parts and assemblies for companies in **semiconductor equipment, industrial automation, precision machinery, optoelectronics and emerging energy technologies**.
 
-## Three Names, One Continuing Manufacturing Journey
+Together with our partners, we handle **CNC turning and milling, sheet metal fabrication, welding, bellows supply and welding, and assembly of equipment modules**.
 
-Looking back, three names connect our journey as entrepreneurs and explain the direction of our businesses today.
+Explore our work in [CNC turning](/en/manufacturing/cnc-turning/), [CNC milling](/en/manufacturing/cnc-milling/), [sheet metal fabrication and welding](/en/manufacturing/sheet-metal/), [vacuum bellows](/en/applications/bellows/), [bellows welding and helium leak testing](/en/manufacturing/welding/) and [quality control](/en/quality/).
 
-**世構** was where this journey began. On the manufacturing floor in Tainan, it taught us to take every tolerance and every detail seriously.
+Some jobs call for mill-turn parts, wafer stages or heater plate bases. Others involve painted machine enclosures, multitier stainless steel racks, bellows, load-bearing frames or complete subassemblies. For each one, we plan the work here and at our partners’ shops around the drawing and the delivery date.
 
-**HiPrime** carries forward sixteen years of manufacturing experience, continuing to work alongside customers in precision machining, process integration, and the delivery of assemblies.
+We machine Ti-6Al-4V titanium, stainless steel (303, 304, 316, 440C and 630), aluminum (6061 and 7075), copper, carbon steel, chromium-molybdenum steel and engineering plastics (POM, PTFE and PEEK).
 
-**崇瀚** takes that foundation in manufacturing and product development into a new chapter in hydrogen energy.
+ARES has certified our quality management system to ISO 9001:2015 for machining metal parts for high-precision machinery (certificate ARES/TW/I2603039Q).
 
-We have always believed that if we put care into making every part, time will reveal what that work can achieve. The technology, experience, and trust we build along the way will become the starting point for the next innovation.
+Whether we’re making one prototype, a mix of small orders or a production run, customers can come to us with a drawing and stay with us through inspection and delivery. I want the person who understands that drawing to be able to tell the customer where the job stands.
+
+## What the three names mean to me
+
+When I look back, each name reminds me of a different part of the work.
+
+**Secou Technology** was where we learned to ask why a particular tolerance mattered to the engineer who put it on the drawing.
+
+**HiPrime** is where we put those 16 years of experience to work, machining parts, coordinating the shops involved and delivering assemblies to our customers.
+
+**CHONEX** is where we’re applying what we’ve learned about making parts and developing equipment to hydrogen power.
+
+When I started out, I thought making one part well might earn us another drawing. It did. Over the years, it also gave us the skills, the experience and the trust to start drawing up products of our own.

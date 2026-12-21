@@ -11,9 +11,9 @@ if(toggle&&nav){
 document.querySelectorAll('.inquiry-form').forEach(form=>{
   const language=document.documentElement.lang.toLowerCase();
   const types=language.startsWith('ja')
-    ? ['ご相談の種類（任意）','選択してください','CNC加工','半導体製造装置部品','板金・治具','ベローズ溶接','ベローズ購入','サブアッセンブリ','その他']
+    ? ['ご相談の分野（任意）','お選びください','CNC精密加工','半導体製造装置部品','板金加工・治具製作','ベローズ溶接','真空用ベローズの購入','サーバー液冷用ベローズ','装置ユニット組立','その他']
     : language.startsWith('en')
-      ? ['Inquiry type (optional)','Please select','CNC machining','Semiconductor equipment parts','Sheet metal and fixtures','Bellows welding','Bellows supply','Mechanical subassembly','Other']
+      ? ['Service (optional)','Select a service','CNC machining','Semiconductor equipment parts','Sheet metal and fixtures','Bellows welding','Vacuum bellows','Server liquid cooling','Equipment subassemblies','Other']
       : ['需求類型（選填）','請選擇','CNC 加工','半導體設備零件','鈑金與治具','波紋管焊接','波紋管採購','半成品組裝','其他'];
   const requirement=form.querySelector('[name="requirements"]');
   if(requirement&&!form.querySelector('[name="type"]')){
@@ -39,8 +39,8 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
     if(!form.reportValidity())return;
     const data=new FormData(form);
     const names=language.startsWith('ja')
-      ? ['お名前','会社名','メールアドレス','電話番号','ご相談の種類','お問い合わせ内容']
-      : language.startsWith('en') ? ['Name','Company','Email','Phone','Inquiry type','Project details']
+      ? ['お名前','会社名','メールアドレス','電話番号','ご相談の分野','お問い合わせ内容']
+      : language.startsWith('en') ? ['Name','Company','Email','Phone','Service','Project details']
       : ['Contact','Company','Email','Phone','Requirement type','Requirements'];
     const fields=['contact','company','email','phone','type','requirements'].map((key,i)=>[names[i],data.get(key)]);
     const body=fields.map(([name,value])=>`${name}: ${String(value||'').trim()}`).join('\r\n\r\n');

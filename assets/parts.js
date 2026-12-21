@@ -12,8 +12,8 @@
 
   const copy = ({
     zh:['需求說明已包含「','」','查看或編輯'],
-    en:['Your request includes “','”','View or edit'],
-    ja:['「','」を見積り内容に追加しました。','確認・編集']
+    en:['Added “','” to your inquiry.','Review or edit'],
+    ja:['「','」をお問い合わせ内容に追加しました。','確認・編集']
   })[document.documentElement.lang.slice(0,2)];
   const feedback=document.createElement('div');
   feedback.className='part-feedback';

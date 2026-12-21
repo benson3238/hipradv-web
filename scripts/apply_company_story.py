@@ -2,7 +2,7 @@
 """Add the approved complete company story to the three About pages and preview.
 
 Uses only the Python standard library. Run after regenerating the site HTML.
-The Markdown sources intentionally support headings, paragraphs, bold and italics.
+The Markdown sources support headings, paragraphs, bold, italics and local service links.
 """
 
 from __future__ import annotations
@@ -38,29 +38,30 @@ LOCALES = {
     },
     "en": {
         "path": "en/about/index.html", "route": "/en/about/", "prefix": "/en",
-        "eyebrow": "Our story", "entry": "Read our story ↓",
-        "uav_alt": "Multi-rotor hydrogen UAV", "uav_label": "Open the hydrogen UAV image in a new tab",
-        "charging_alt": "Mobile hydrogen charging equipment", "charging_label": "Open the mobile hydrogen charging equipment image in a new tab",
-        "image_action": "View full image ↗",
-        "next": "Explore HiPrime’s manufacturing services and quality management, or visit the CHONEX energy website.",
-        "manufacturing": "Manufacturing services ↗", "quality": "Quality management ↗",
-        "energy": "CHONEX energy website ↗",
+        "eyebrow": "Our story", "entry": "Our founder’s story ↓",
+        "uav_alt": "Hydrogen-powered multirotor drone", "uav_label": "View the hydrogen-powered drone in a new tab",
+        "charging_alt": "Hydrogen-powered mobile charging station", "charging_label": "View the mobile charging station in a new tab",
+        "image_action": "Enlarge image ↗",
+        "next": "See how we make and inspect parts at HiPrime, or visit CHONEX for hydrogen power systems.",
+        "manufacturing": "Machining services ↗", "quality": "Quality and inspection ↗",
+        "energy": "Visit CHONEX ↗",
     },
     "ja": {
         "path": "jp/about/index.html", "route": "/jp/about/", "prefix": "/jp",
-        "eyebrow": "私たちの歩み", "entry": "創業の物語を読む ↓",
-        "uav_alt": "マルチローター型水素ドローン", "uav_label": "水素ドローンの画像を新しいタブで開く",
-        "charging_alt": "移動式水素充電設備", "charging_label": "移動式水素充電設備の画像を新しいタブで開く",
-        "image_action": "画像を拡大する ↗",
-        "next": "上元の製造サービスと品質管理、または崇瀚のエネルギー分野の取り組みをご覧ください。",
-        "manufacturing": "加工サービスを見る ↗", "quality": "品質管理を見る ↗",
-        "energy": "崇瀚のエネルギーサイトへ ↗",
+        "eyebrow": "上元先進の歩み", "entry": "創業者の話を読む ↓",
+        "uav_alt": "水素を動力源とするマルチローター型ドローン", "uav_label": "水素ドローンの拡大画像を新しいタブで開く",
+        "charging_alt": "水素発電を利用した移動式充電設備", "charging_label": "移動式充電設備の拡大画像を新しいタブで開く",
+        "image_action": "画像を拡大 ↗",
+        "next": "上元先進の加工事例と検査体制をご紹介します。水素発電設備については、崇瀚動能のサイトをご覧ください。",
+        "manufacturing": "加工事例を見る ↗", "quality": "品質管理・検査体制 ↗",
+        "energy": "崇瀚動能（CHONEX）へ ↗",
     },
 }
 
 
 def inline(text: str) -> str:
     text = html.escape(text, quote=True)
+    text = re.sub(r"\[([^\]]+)\]\((/(?:en|jp)/[a-z0-9/-]+/)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
 
@@ -84,7 +85,9 @@ def parse_story(path: Path) -> tuple[str, str, list[str], list[tuple[str, list[s
             intro.append(block.replace("\n", " "))
     if len(intro) != 2 or len(chapters) != 6:
         raise ValueError(f"Expected two introduction paragraphs and six chapters: {path}")
-    if [len(paras) for _, paras in chapters] != [3, 3, 4, 4, 3, 5]:
+    # The localized sources include the published equipment and service details.
+    counts = [3, 5, 4, 4, 7, 5] if path.stem in {"en", "ja"} else [3, 3, 4, 4, 3, 5]
+    if [len(paras) for _, paras in chapters] != counts:
         raise ValueError(f"Incomplete story paragraphs: {path}")
     return title, byline, intro, chapters
 
@@ -137,6 +140,8 @@ def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
         ])
         for paragraph in copy:
             highlight = ' class="story-highlight"' if index == 3 and paragraph.startswith("**") and "2026" in paragraph else ""
+            if index == 5 and "](/" in paragraph:
+                highlight = ' class="about-service-links"'
             parts.append(f'<p{highlight}>{inline(paragraph)}</p>')
         parts.append("</div></section>")
     prefix = labels["prefix"]
@@ -153,12 +158,13 @@ def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
 
 
 def apply_body(body: str, story: str, labels: dict[str, str]) -> str:
-    body = re.sub(re.escape(STORY_START) + r".*?" + re.escape(STORY_END), "", body, flags=re.S)
+    body, existing = re.subn(re.escape(STORY_START) + r".*?" + re.escape(STORY_END), lambda _: story, body, flags=re.S)
     body = re.sub(re.escape(ENTRY_START) + r".*?" + re.escape(ENTRY_END), "", body, flags=re.S)
     coverage = re.search(r'<section\b[^>]*\bid="coverage"[^>]*>', body)
     if not coverage:
         raise ValueError(f'No coverage section: {labels["route"]}')
-    body = body[:coverage.start()] + story + body[coverage.start():]
+    if not existing:
+        body = body[:coverage.start()] + story + body[coverage.start():]
     entry = f'{ENTRY_START}<a class="button ghost story-entry" href="#company-story">{html.escape(labels["entry"])}</a>{ENTRY_END}'
     action_pattern = r'(<section\b[^>]*class="hero about-hero".*?<div class="actions">)(.*?)(</div>)'
     body, count = re.subn(action_pattern, lambda match: match[1] + match[2] + entry + match[3], body, count=1, flags=re.S)
