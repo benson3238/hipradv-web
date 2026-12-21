@@ -65,12 +65,12 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
     return schema(data);
   }
   const names = Object.fromEntries(keys.map(key=>[key,read(key).match(/<h1[^>]*>(.*?)<\/h1>/)[1]]));
-  names['manufacturing/sheet-metal']=t('鈑金加工與焊接','Sheet metal fabrication','板金加工・溶接');
-  names['applications/bellows']=t('真空波紋管與法蘭供應','Vacuum bellows and flanges','真空用ベローズ・フランジ');
+  names['manufacturing/sheet-metal']=t('鈑金加工與焊接','Sheet metal fabrication and assembly','板金加工・溶接');
+  names['applications/bellows']=t('真空波紋管與法蘭供應','Stainless steel vacuum bellows and flanges','真空用ベローズ・フランジ');
   const email=t('請用 Email 寄送圖面或照片，並附上材質、數量與希望交期。','Email us your drawings or photos as attachments.','図面や写真はメールに添付してお送りください。');
   const sheetIntro=t(
     '設備外殼、機架和不鏽鋼層架都可以用成品圖詢價。請按圖號列出材質、板厚和數量，我們會和協力廠確認折彎、焊接、表面處理及組裝各道工序怎麼安排。',
-    'We fabricate enclosures, machine frames and stainless steel racks. Send a drawing of the finished part with the material grade, sheet thickness and quantity. We’ll plan bending, welding, finishing and assembly with our partner shops.',
+    'We fabricate custom sheet metal enclosures, chassis, machine frames and stainless steel racks in Taiwan. We coordinate bending, welding, finishing and assembly with our partner shops. Send a finished-part drawing, material grade, sheet thickness and quantity.',
     '装置カバーや架台、ステンレス棚を製作します。完成図をもとに、当社と協力会社で曲げ加工から溶接、表面処理、組立までを手配します。お見積もりの際は、品目ごとに材質、板厚、数量をお知らせください。'
   );
   for(const key of ['', ...keys,'quality','about','contact']){
@@ -124,7 +124,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       });
       assert.equal(seen.size,Object.keys(supplyPhotos).length,'Recheck the bellows gallery '+file(key));
       html=html.replace('"name":"Vacuum bellows and flanges","item":','"name":"'+names[key]+'","item":');
-      const title=names[key]+t('｜KF、CF、ISO 法蘭｜上元先進',' | KF, CF and ISO | HiPrime Advanced','｜KF・CF・ISO規格対応｜上元先進');
+      const title=t(names[key]+'｜KF、CF、ISO 法蘭｜上元先進','Stainless Steel Vacuum Bellows | KF, CF and ISO Flanges | HiPrime',names[key]+'｜KF・CF・ISO規格対応｜上元先進');
       html=html.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/(property="og:title" content=")[^"]+"/,'$1'+title+'"');
       const photos=[...html.matchAll(/data-photo-note="([^"]+)"><img [^>]*alt="([^"]+)"/g)];
       assert.equal(photos.length,5);
@@ -132,7 +132,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       html=html.replace(/(<div class="bellows-thumbs".*?<\/div>)/,'$1'+block('photos','<details class="photo-notes"><summary>'+t('一次查看 5 張照片的尺寸說明','See sizing notes for all five photos','写真別の確認事項を見る')+'</summary><ol>'+list+'</ol></details>'));
     }
     if(key==='manufacturing/welding'){
-      const title=t('氬焊和雷射焊接怎麼選？','TIG or laser welding?','TIG溶接とレーザー溶接の使い分け');
+      const title=t('氬焊和雷射焊接怎麼選？','When to use TIG or laser welding for bellows','TIG溶接とレーザー溶接の使い分け');
       const body=t('接頭需要填料或焊接時需要手動控制熔池，可先考慮氬焊。兩側接合面能緊密對合、又要減少局部熱變形時，可評估雷射焊接。實際工法還要看材質、壁厚、接頭間隙和氣密要求。','TIG lets the welder add filler metal and control the weld pool by hand. Laser welding can limit local distortion when the joint fits closely. We check the material, wall thickness, joint gap and sealing requirements before selecting a process.','溶加材が必要な場合や、溶融池の状態を見ながら手作業で溶接する場合は、TIG溶接が適しています。接合面を精度よく突き合わせることができ、熱による局所的な変形を抑えたい場合は、レーザー溶接を検討します。材質や肉厚、継手のすきま、必要な気密性を確認して溶接方法を選びます。');
       html=html.replace('<div class="bellows-choose">','<div class="bellows-choose">'+block('selection','<h2>'+title+'</h2><p>'+body+'</p>'));
     }
