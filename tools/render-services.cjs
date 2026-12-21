@@ -16,18 +16,18 @@ const supplyPhotos = {
   ],
   'bellows-welding-20261211-02.webp': [
     '照片上下排列的波紋管，兩端都是直管，中間波紋段的長度各不相同。請分別標出兩端直管長度、波紋段長度及安裝總長。如需伸縮，請提供工作範圍。',
-    'The corrugated section varies in length. Mark its length, the straight length at each end and the overall installed length. For moving parts, include the full range of travel.',
-    '中央の蛇腹部の長さが異なる例です。左右の直管部と蛇腹部の長さ、取り付けた状態での全長を図面にご記入ください。伸縮させる場合は、使用時の最短・最長寸法も必要です。'
+    'Specify the length of the corrugated section, the straight length at each end and the overall installed length. If the bellows expands or contracts in service, include the full range of travel.',
+    '両端の直管部と中央の蛇腹部は、それぞれの長さを図面に明記してください。取付時の全長と、伸縮させる場合は使用時の最短・最長寸法もお知らせください。'
   ],
   'bellows-welding-20261211-04.webp': [
     '從斜前方可看出各支波紋管的管口大小和直管端外形。請註明圖面標示的是內徑或外徑，並提供直管端尺寸、配合方式與公差。',
-    'The tube openings vary in diameter. Label each diameter as ID or OD on your drawing and specify the dimensions, fit and tolerances at each end.',
-    '直管部の口径を比較できます。図面には内径・外径の別を明記し、両端の寸法、公差、相手部品とのはめあいをご指定ください。'
+    'Mark each diameter as ID or OD. Specify the dimensions, fit and tolerances for both tube ends.',
+    '直管部の口径を比較した写真です。図面には内径・外径の別を明記し、両端の寸法、公差、相手部品とのはめあいをご指定ください。'
   ],
   'bellows-welding-20261211-06.webp': [
     '多支波紋管並排，可比較兩端直管與中央波紋段的銜接位置。若要同時詢問多種規格，請分列各款尺寸、數量、材質及端部加工要求。',
-    'Note where the straight ends meet the corrugations. If you need several configurations, list the dimensions, quantity, material and end preparation for each one.',
-    '直管部と蛇腹部の境目が分かります。複数の仕様でお見積もりをご希望の際は、品目ごとに寸法・本数・材質・端部の加工内容をご記入ください。'
+    'Show where the corrugations start and stop. For multiple configurations, list dimensions, material, end preparation and quantity for each.',
+    '直管部から蛇腹部に切り替わる位置をご確認ください。複数の仕様をまとめてご依頼の場合は、品目ごとに寸法、本数、材質、端部の加工内容をお知らせください。'
   ]
 };
 const related = {
@@ -70,8 +70,8 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
   const email=t('點擊 Email 開啟本機郵件程式，請在郵件中附上圖面或照片。','Email us your drawings or photos as attachments.','図面や写真はメールに添付してお送りください。');
   const sheetIntro=t(
     '上元整合自有設備與協力資源，依不鏽鋼層架、設備外殼或機架的成品圖，評估折彎、焊接、表面處理與組裝。請分列各款的材質、板厚及需求數量，方便確認加工安排。',
-    'We fabricate machine enclosures, frames and stainless steel racks. Our team and partner shops use your finished-part drawing to plan the bends, welds, finish and assembly. For each design, tell us the material, sheet thickness and quantity.',
-    '装置カバーや架台、ステンレス棚を製作します。完成図をもとに、自社と協力会社で曲げ・溶接から表面処理、組立までの工程を組みます。お見積もりの際は、品目ごとに材質、板厚、数量をお知らせください。'
+    'We fabricate enclosures, machine frames and stainless steel racks. Send a drawing of the finished part with the material grade, sheet thickness and quantity. We’ll plan bending, welding, finishing and assembly with our partner shops.',
+    '装置カバーや架台、ステンレス棚を製作します。完成図をもとに、当社と協力会社で曲げ加工から溶接、表面処理、組立までを手配します。お見積もりの際は、品目ごとに材質、板厚、数量をお知らせください。'
   );
   for(const key of ['', ...keys,'quality','about','contact']){
     const source=read(key).replace(/\r\n/g,'\n');
@@ -100,7 +100,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       .replaceAll('図面や写真は下のフォームに添付できます。',email)
       .replaceAll('加工詢價與圖面上傳','加工詢價與圖面寄送')
       .replaceAll('可上傳圖面與照片並註明','請以 Email 附上圖面與照片，並註明')
-      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請在需求說明列出自備零件與委託項目。零件清單可隨 Email 附上。','List the parts you’ll supply and the work you need. Attach your BOM to the email draft.','ご支給品とご依頼の範囲をご記入ください。部品表は、開いたメールに添付できます。')+'</p>')
+      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請在需求說明列出自備零件與委託項目。零件清單可隨 Email 附上。','List the parts you’ll supply and the work you need. Attach your BOM to the email draft.','ご支給品と当社に依頼する作業をご記入ください。部品表はメールソフトが開いてから添付してください。')+'</p>')
       .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, businessSchema)
       .replaceAll('class="bellows-count">','class="bellows-count" aria-hidden="true">')
       .replace(/(<span class="part-name">[^<]+?)(?:：|: )?<\/span>/g,'$1'+t('：',': ','：')+'</span>');
@@ -126,11 +126,11 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       const photos=[...html.matchAll(/data-photo-note="([^"]+)"><img [^>]*alt="([^"]+)"/g)];
       assert.equal(photos.length,5);
       const list=photos.map(([,note,label])=>'<li><strong>'+label+t('：',' — ','')+'</strong> '+note+'</li>').join('\n');
-      html=html.replace(/(<div class="bellows-thumbs".*?<\/div>)/,'$1'+block('photos','<details class="photo-notes"><summary>'+t('查看全部照片說明','View notes for all photos','写真ごとの確認事項を一覧で見る')+'</summary><ol>'+list+'</ol></details>'));
+      html=html.replace(/(<div class="bellows-thumbs".*?<\/div>)/,'$1'+block('photos','<details class="photo-notes"><summary>'+t('查看全部照片說明','See sizing notes for all five photos','写真別の確認事項を見る')+'</summary><ol>'+list+'</ol></details>'));
     }
     if(key==='manufacturing/welding'){
       const title=t('氬焊與雷射焊接怎麼選','TIG or laser welding?','TIG溶接とレーザー溶接の使い分け');
-      const body=t('接頭需要填料或手動調整熔池時，可先評估氬焊。若接合面能緊密對準，且希望減少局部熱變形，可評估雷射焊接。選擇時還要確認材質、壁厚、接頭間隙與密封要求。','TIG lets the welder add filler metal and control the weld pool by hand. Laser welding can limit local distortion when the joint fits closely. We check the material, wall thickness, joint gap and sealing requirements before selecting a process.','溶加材を使う場合や、溶融池の状態を見ながら手作業で調整する場合には、TIG溶接が適しています。接合面を精度よく合わせられ、熱による局所的な変形を抑えたい場合はレーザー溶接が候補になります。材質、肉厚、継手の隙間、必要な気密性を確認して工法を選びます。');
+      const body=t('接頭需要填料或手動調整熔池時，可先評估氬焊。若接合面能緊密對準，且希望減少局部熱變形，可評估雷射焊接。選擇時還要確認材質、壁厚、接頭間隙與密封要求。','TIG lets the welder add filler metal and control the weld pool by hand. Laser welding can limit local distortion when the joint fits closely. We check the material, wall thickness, joint gap and sealing requirements before selecting a process.','溶加材が必要な場合や、溶融池の状態を見ながら手作業で溶接する場合は、TIG溶接が適しています。接合面を精度よく突き合わせることができ、熱による局所的な変形を抑えたい場合は、レーザー溶接を検討します。材質や肉厚、継手のすきま、必要な気密性を確認して溶接方法を選びます。');
       html=html.replace('<div class="bellows-choose">','<div class="bellows-choose">'+block('selection','<h2>'+title+'</h2><p>'+body+'</p>'));
     }
     if(related[key]){
