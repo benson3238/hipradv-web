@@ -10,9 +10,9 @@ const output = new Map();
 // Match verified photos by file, so a change in carousel order never swaps captions.
 const supplyPhotos = {
   'bellows-welding-20261211-03.webp': [
-    '圖中從 KF10 到 KF50，口徑可從法蘭上的刻字辨認。請核對設備端的規格，並註明是否要一併採購夾環和中心圈。',
-    'Check the KF marking on the flange face. Tell us the nominal size and connection type on your equipment, and whether you need a clamp or a centering ring.',
-    'フランジ端面の刻印でKFのサイズを確認できます。装置側の接続規格と呼び径のほか、クランプやセンターリングが必要かどうかもお知らせください。'
+    '圖中是五種口徑的 KF 法蘭。請依設備端的規格選擇公稱口徑，並註明是否需要夾環和中心圈。',
+    'Match the nominal flange size to the port on your equipment. Let us know if you also need clamps or centering rings.',
+    '写真の5種類のフランジには、それぞれ呼び径が刻印されています。装置側のポートに合う呼び径と、クランプやセンターリングの要否をお知らせください。'
   ],
   'bellows-welding-20261211-02.webp': [
     '兩端直管段的長度會影響安裝。請分別標出左右兩端的直管長度、波紋段長度和安裝總長。使用時若會伸縮，也請標出最短和最長尺寸。',
@@ -25,9 +25,9 @@ const supplyPhotos = {
     '直管部の口径を比較した写真です。図面には内径・外径の別を明記し、両端の寸法、公差、相手部品とのはめあいをご指定ください。'
   ],
   'bellows-welding-20261211-06.webp': [
-    '請在圖上標明直管段與波紋段的分界。若有多種規格，每一款都請註明材質、尺寸、數量和管端加工要求。',
-    'Show where the corrugations start and stop. For multiple configurations, list dimensions, material, end preparation and quantity for each.',
-    '直管部から蛇腹部に切り替わる位置をご確認ください。複数の仕様をまとめてご依頼の場合は、品目ごとに寸法、本数、材質、端部の加工内容をお知らせください。'
+    '圖中兩端都留有直管段。請標明各端的外徑、直管段長度和管端加工要求。不同規格請分開列出材質、尺寸和數量。',
+    'The straight sections are visible at both ends. Specify the outside diameter, straight length and end preparation at each end. List the material, dimensions and quantity for each configuration.',
+    '両端の直管部について、それぞれ外径、長さ、端部の加工内容をご指定ください。複数の仕様がある場合は、材質、寸法、本数を品目ごとにお知らせください。'
   ]
 };
 const related = {
@@ -78,7 +78,8 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
     const mailto=source.match(/<a href="(mailto:[^"]+)"/)?.[1];
     let html=!key ? source : source.replace(/<!-- services:([\w-]+) -->[\s\S]*?<!-- \/services:\1 -->/g,'');
     if(['manufacturing','manufacturing/cnc-turning','manufacturing/cnc-milling','applications/bellows','manufacturing/welding'].includes(key)){
-      html=html.replace('</head>',block('styles','<link rel="stylesheet" href="/assets/service-content.css">')+'</head>');
+      const stylesheet=source.match(/href="(\/assets\/service-content\.css(?:\?v=[\w-]+)?)"/)?.[1] || '/assets/service-content.css';
+      html=html.replace('</head>',block('styles','<link rel="stylesheet" href="'+stylesheet+'">')+'</head>');
     }
     if(html.includes('class="inquiry-form"')){
       assert(mailto, 'No direct email link in '+file(key));
