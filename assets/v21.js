@@ -38,18 +38,6 @@ document.querySelectorAll('.inquiry-form').forEach(form=>{
       select.value=form.dataset.inquiryType;
     }
   }
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    if(!form.reportValidity())return;
-    const data=new FormData(form);
-    const names=language.startsWith('ja')
-      ? ['お名前','会社名','メールアドレス','電話番号','ご相談の分野','お問い合わせ内容']
-      : language.startsWith('en') ? ['Name','Company','Email','Phone','Service','Project details']
-      : ['聯絡人','公司名稱','電子信箱','聯絡電話','詢價項目','需求說明'];
-    const fields=['contact','company','email','phone','type','requirements'].map((key,i)=>[names[i],data.get(key)]);
-    const body=fields.map(([name,value])=>`${name}: ${String(value||'').trim()}`).join('\r\n\r\n');
-    window.location.href=`mailto:benson@worldwidetw.com?subject=${encodeURIComponent(form.dataset.subject||'Website inquiry')}&body=${encodeURIComponent(body)}`;
-  });
 });
 
 // The public mailbox stays usable as a mailto link if clipboard access is unavailable.

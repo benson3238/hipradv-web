@@ -16,3 +16,9 @@
 .about-page .inquiry-form .rfq label,.about-page .rfq p,.about-page .rfq-list,.about-page .line-contact p{color:#d0d9e0}
 .about-page .rfq-list button,.about-page .contact-action{color:#94d6c4}
 .about-page .contact-info>a[href]:hover,.about-page .contact-info>a[href]:focus-visible{background:#101a25}
+.rfq [role="status"]:empty{display:none}
+.inquiry-form .rfq [role="status"]:not(:empty){padding:12px 14px;background:#fff3de;color:#683b05;border-inline-start:4px solid #be791e;line-height:1.6}
+.inquiry-form .rfq-success{margin:0;line-height:1.65;scroll-margin-block:110px}
+.inquiry-form .rfq-success strong{display:inline-block;max-width:100%;margin-top:4px;overflow-wrap:anywhere}
+.inquiry-form .rfq .button:disabled{cursor:not-allowed}
+.inquiry-form[aria-busy] .rfq .button:disabled{cursor:wait}

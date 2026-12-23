@@ -83,15 +83,10 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
     }
     if(html.includes('class="inquiry-form"')){
       assert(mailto, 'No direct email link in '+file(key));
-      // Native mailto fallback avoids a GET containing form fields if JS is unavailable.
-      html=html.replace(/<form class="inquiry-form"(?= data-)/,
-        '<form class="inquiry-form" action="'+mailto+'" method="post" enctype="text/plain"')
-        .replace('使用 Email 傳送 ↗','開啟詢價郵件 ↗')
-        .replace('點擊後開啟您的郵件程式；圖檔可在郵件中附上。','按下按鈕會開啟郵件草稿。請在郵件裡附上圖檔，確認內容後再寄出。');
+      // The email link is for drawings. Keep the direct submission module and its disabled fallback.
+      assert(html.includes('src="/assets/inquiry.js?') && !html.includes('<form class="inquiry-form" action="mailto:'),file(key));
     }
-    // Keep v21.js mailto handling and the existing direct mail link. Disable the optional upload UI.
-    html=html.replace(/<script[^>]*src="\/assets\/inquiry\.js[^>]*><\/script>/g,'')
-      .replace(/<tr><th scope="row">(?:線上傳圖|Online attachments|添付ファイル|圖面寄送|寄送圖面|Sending drawings|図面の送付)<\/th><td>.*?<\/td><\/tr>/g,()=>{
+    html=html.replace(/<tr><th scope="row">(?:線上傳圖|Online attachments|添付ファイル|圖面寄送|寄送圖面|Sending drawings|図面の送付)<\/th><td>.*?<\/td><\/tr>/g,()=>{
         assert(mailto, file(key));
         const label=t('Email','Email us','メール');
         const link='<a class="drawing-email" href="'+mailto+'">'+label+'</a>';
@@ -101,7 +96,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
       .replaceAll('図面や写真は下のフォームに添付できます。',email)
       .replaceAll('加工詢價與圖面上傳','加工詢價與圖面寄送')
       .replaceAll('可上傳圖面與照片並註明','請以 Email 附上圖面與照片，並註明')
-      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請列出自備的零件和要委託上元處理的項目。開啟郵件程式後，可直接附上 BOM。','List the parts you’ll supply and the work you need. Attach your BOM to the email draft.','ご支給品と当社に依頼する作業をご記入ください。部品表はメールソフトが開いてから添付してください。')+'</p>')
+      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請列出自備的零件和要委託上元處理的項目。BOM 請另用 Email 或 LINE 傳送。','List the parts you’ll supply and the work you need. Send your BOM separately by email or LINE.','ご支給品と当社に依頼する作業をご記入ください。部品表は別途メールまたはLINEでお送りください。')+'</p>')
       .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, businessSchema)
       .replaceAll('class="bellows-count">','class="bellows-count" aria-hidden="true">')
       .replace(/(<span class="part-name">[^<]+?)(?:：|: )?<\/span>/g,'$1'+t('：',': ','：')+'</span>');
