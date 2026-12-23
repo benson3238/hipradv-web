@@ -67,7 +67,7 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
   const names = Object.fromEntries(keys.map(key=>[key,read(key).match(/<h1[^>]*>(.*?)<\/h1>/)[1]]));
   names['manufacturing/sheet-metal']=t('鈑金加工與焊接','Sheet metal fabrication and assembly','板金加工・溶接');
   names['applications/bellows']=t('真空波紋管與法蘭供應','Stainless steel vacuum bellows and flanges','真空用ベローズ・フランジ');
-  const email=t('請用 Email 寄送圖面或照片，並附上材質、數量與希望交期。','Email us your drawings or photos as attachments.','図面や写真はメールに添付してお送りください。');
+  const email=t('可在詢價表單附上圖面或照片，也可用 Email 寄送。請註明材質、數量與希望交期。','Attach drawings or photos below, or email us the files.','図面や写真は下記の見積依頼欄で添付できます。メールでも承ります。');
   const sheetIntro=t(
     '我們依圖製作機台外罩、鈑金機箱、機架和不鏽鋼層架。從折彎、焊接到烤漆和組裝，可由上元統一報價並安排協力廠配合。還沒有展開圖，也可以先用成品圖詢價。',
     'We fabricate custom sheet metal enclosures, chassis, machine frames and stainless steel racks in Taiwan. We coordinate bending, welding, finishing and assembly with our partner shops. Send a finished-part drawing, material grade, sheet thickness and quantity.',
@@ -83,20 +83,18 @@ for(const [lang,root] of ['/', '/en/', '/jp/'].entries()){
     }
     if(html.includes('class="inquiry-form"')){
       assert(mailto, 'No direct email link in '+file(key));
-      // The email link is for drawings. Keep the direct submission module and its disabled fallback.
+      // Keep the direct submission module and email link for unsupported formats.
       assert(html.includes('src="/assets/inquiry.js?') && !html.includes('<form class="inquiry-form" action="mailto:'),file(key));
     }
     html=html.replace(/<tr><th scope="row">(?:線上傳圖|Online attachments|添付ファイル|圖面寄送|寄送圖面|Sending drawings|図面の送付)<\/th><td>.*?<\/td><\/tr>/g,()=>{
         assert(mailto, file(key));
-        const label=t('Email','Email us','メール');
+        const label=t('Email','email us','メール');
         const link='<a class="drawing-email" href="'+mailto+'">'+label+'</a>';
         return '<tr><th scope="row">'+t('寄送圖面','Sending drawings','図面の送付')+'</th><td>'+email.replace(label,link)+'</td></tr>';
       })
-      .replaceAll('You can attach drawings or photos to your request.',email)
-      .replaceAll('図面や写真は下のフォームに添付できます。',email)
-      .replaceAll('加工詢價與圖面上傳','加工詢價與圖面寄送')
-      .replaceAll('可上傳圖面與照片並註明','請以 Email 附上圖面與照片，並註明')
-      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請列出自備的零件和要委託上元處理的項目。BOM 請另用 Email 或 LINE 傳送。','List the parts you’ll supply and the work you need. Send your BOM separately by email or LINE.','ご支給品と当社に依頼する作業をご記入ください。部品表は別途メールまたはLINEでお送りください。')+'</p>')
+      .replaceAll('加工詢價與圖面上傳','加工詢價與圖面附件')
+      .replaceAll('可上傳圖面與照片並註明','可在表單附上圖面與照片，並註明')
+      .replace(/(<p [^>]*id="assembly-bom"[^>]*>).*?<\/p>/,'$1'+t('請列出自備的零件和要委託上元處理的項目。零件清單（BOM）可用 PDF 隨表單附上。','List the parts you’ll supply and the work you need. You can attach your BOM as a PDF.','ご支給品と当社に依頼する作業をご記入ください。部品表はPDF形式で添付できます。')+'</p>')
       .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, businessSchema)
       .replaceAll('class="bellows-count">','class="bellows-count" aria-hidden="true">')
       .replace(/(<span class="part-name">[^<]+?)(?:：|: )?<\/span>/g,'$1'+t('：',': ','：')+'</span>');

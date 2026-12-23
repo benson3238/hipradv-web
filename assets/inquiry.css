@@ -22,3 +22,46 @@
 .inquiry-form .rfq-success strong{display:inline-block;max-width:100%;margin-top:4px;overflow-wrap:anywhere}
 .inquiry-form .rfq .button:disabled{cursor:not-allowed}
 .inquiry-form[aria-busy] .rfq .button:disabled{cursor:wait}
+
+/* Drawing attachments */
+.inquiry-form .rfq-files {
+  border:1px dashed #9cb9b7; background:#f6faf9; padding:16px; margin:0 0 14px;
+  color:#25444a; border-radius:6px; min-width:0; overflow-wrap:anywhere;
+}
+.inquiry-form .rfq-filebar {
+  display:flex; align-items:center; justify-content:space-between; gap:10px 16px;
+  flex-wrap:wrap; font-size:15px; font-weight:600; line-height:1.5;
+}
+.inquiry-form .rfq-choose {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px;
+  border:1px solid #217f75; background:white; color:#115c53; padding:9px 13px; font:inherit;
+  font-size:14px; border-radius:4px; cursor:pointer; max-width:100%; white-space:normal;
+}
+.inquiry-form .rfq-choose svg {flex:none;width:18px;height:18px}
+.inquiry-form .rfq-choose:hover:not(:disabled) {background:#e3f3f0}
+.inquiry-form .rfq-choose:disabled {opacity:.6;cursor:default}
+.inquiry-form .rfq-files p {margin:10px 0 0;color:#44616a;line-height:1.55;font-size:14px}
+.inquiry-form .rfq-files ul {list-style:none;margin:0;padding:0}
+.inquiry-form .rfq-files li {
+  display:flex; align-items:center; gap:10px; justify-content:space-between;
+  font-size:14px; border-top:1px solid #c6dbd9; margin-top:8px; line-height:1.5;
+}
+.inquiry-form .rfq-files li span {min-width:0}
+.inquiry-form .rfq-files li button,.inquiry-form .rfq-discard {
+  flex:none; background:transparent; padding:8px 2px; min-height:44px; cursor:pointer;
+  font:inherit; font-size:14px; color:#155f57; border:0; text-decoration:underline;
+  text-underline-offset:3px; max-width:100%;
+}
+.inquiry-form .rfq-files [role="alert"]:empty {display:none}
+.inquiry-form .rfq-files [role="alert"] {color:#913910;font-weight:600}
+.inquiry-form .rfq-files button:focus-visible {outline:3px solid #329c8d;outline-offset:3px}
+.about-page .inquiry-form .rfq-files {background:#13212d;border-color:#689e9d;color:#edf8f6}
+.about-page .inquiry-form .rfq-files p {color:#d0d9e0}
+.about-page .inquiry-form .rfq-files li {border-color:#41606b}
+.about-page .inquiry-form .rfq-files li button,.about-page .inquiry-form .rfq-discard {color:#9be8d4}
+.about-page .inquiry-form .rfq-files [role="alert"] {color:#ffc593}
+@container inquiry (max-width:480px) {
+  .inquiry-form .rfq-files {padding:12px}
+  .inquiry-form .rfq-choose {width:100%}
+}
+.inquiry-form .rfq-formats {display:block;text-wrap:balance}
