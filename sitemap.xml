@@ -16,7 +16,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/</loc>
-    <lastmod>2026-12-22T03:19:00+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-cover-20261211.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-cover-20261211.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/semiconductor-vacuum.webp</image:loc></image:image>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/applications/bellows/</loc>
-    <lastmod>2026-12-22T03:19:00+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/precision-bellows.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-03.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-02.webp</image:loc></image:image>
@@ -88,8 +88,17 @@
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-06.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://hipradv.com/applications/guide.html</loc>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
+    <image:image><image:loc>https://hipradv.com/images/kf40-bellows-isometric.png</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-vacuum-chuck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-ring-locating-fixture.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-liquid-cooling-hose.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-linear-guide-assembly.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://hipradv.com/manufacturing/welding/</loc>
-    <lastmod>2026-12-22T03:19:00+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-05.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/mfg-pipe-weld.jpg</image:loc></image:image>
@@ -116,7 +125,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/quality/</loc>
-    <lastmod>2026-12-22T03:19:00+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/iso-9001-certificate.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/cmm-inspection.jpg</image:loc></image:image>
   </url>
@@ -147,7 +156,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/en/manufacturing/</loc>
-    <lastmod>2026-12-22T02:32:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-cover-20261211.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-cover-20261211.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/semiconductor-vacuum.webp</image:loc></image:image>
@@ -211,7 +220,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/en/applications/bellows/</loc>
-    <lastmod>2026-12-22T02:32:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/precision-bellows.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-03.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-02.webp</image:loc></image:image>
@@ -219,8 +228,17 @@
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-06.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://hipradv.com/en/applications/guide.html</loc>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
+    <image:image><image:loc>https://hipradv.com/images/kf40-bellows-isometric.png</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-vacuum-chuck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-ring-locating-fixture.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-liquid-cooling-hose.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-linear-guide-assembly.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://hipradv.com/en/manufacturing/welding/</loc>
-    <lastmod>2026-12-22T02:32:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-05.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/mfg-pipe-weld.jpg</image:loc></image:image>
@@ -247,7 +265,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/en/quality/</loc>
-    <lastmod>2026-12-22T02:32:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/iso-9001-certificate.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/cmm-inspection.jpg</image:loc></image:image>
   </url>
@@ -278,7 +296,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/jp/manufacturing/</loc>
-    <lastmod>2026-12-22T02:58:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-cover-20261211.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-cover-20261211.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/semiconductor-vacuum.webp</image:loc></image:image>
@@ -342,7 +360,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/jp/applications/bellows/</loc>
-    <lastmod>2026-12-22T02:58:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/precision-bellows.jpg</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-03.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-02.webp</image:loc></image:image>
@@ -350,8 +368,17 @@
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-06.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://hipradv.com/jp/applications/guide.html</loc>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
+    <image:image><image:loc>https://hipradv.com/images/kf40-bellows-isometric.png</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-vacuum-chuck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-ring-locating-fixture.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-liquid-cooling-hose.jpg</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/ai-linear-guide-assembly.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://hipradv.com/jp/manufacturing/welding/</loc>
-    <lastmod>2026-12-22T02:58:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-05.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/bellows-welding-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/mfg-pipe-weld.jpg</image:loc></image:image>
@@ -378,7 +405,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/jp/quality/</loc>
-    <lastmod>2026-12-22T02:58:20+08:00</lastmod>
+    <lastmod>2026-12-23T17:35:17+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/iso-9001-certificate.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/assets/cmm-inspection.jpg</image:loc></image:image>
   </url>
