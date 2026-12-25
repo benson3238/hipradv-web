@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Add the approved complete company story to the three About pages and preview.
-
-Uses only the Python standard library. Run after regenerating the site HTML.
-The Markdown sources support headings, paragraphs, bold, italics and local service links.
-"""
+"""Publish the localized company profile on the three About pages and preview."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -15,190 +12,172 @@ from pathlib import Path
 
 STORY_START = "<!-- company-story:start -->"
 STORY_END = "<!-- company-story:end -->"
-ENTRY_START = "<!-- company-story:entry -->"
-ENTRY_END = "<!-- /company-story:entry -->"
 CSS_START = "/* company-story:start */"
 CSS_END = "/* company-story:end */"
-STYLESHEET = "/assets/company-story.css?v=20261215-h2-gallery"
-IMAGE_ASSETS = (
-    ("uav", "/assets/company-story-uav-20261215.webp", 2048, 1536),
-    ("charging", "/assets/company-story-charging-20261215.webp", 2048, 1152),
-)
-
+PDF = "/documents/HiPrime-Company-Profile-2026-ZH.pdf"
+ISO = "/documents/iso-9001-2015-ARES-TW-I2603039Q.pdf"
+LINE = "https://line.me/ti/p/eM1nKwsBaR"
+EMAIL = "benson@worldwidetw.com"
 LOCALES = {
     "zh-Hant": {
-        "path": "about/index.html", "route": "/about/", "prefix": "",
-        "eyebrow": "上元的故事", "entry": "讀創辦人的話 ↓",
-        "uav_alt": "多軸氫能無人機", "uav_label": "在新分頁查看多軸氫能無人機圖片",
-        "charging_alt": "氫能移動充電設備", "charging_label": "在新分頁查看氫能移動充電設備圖片",
-        "image_action": "看大圖 ↗",
-        "next": "加工實例和檢驗設備請看上元的介紹。氫能發電機和無人機的資料請見崇瀚官網。",
-        "manufacturing": "加工實例 ↗", "quality": "檢驗設備與報告 ↗",
-        "energy": "前往崇瀚動能官網 ↗",
+        "route": "/about/", "prefix": "", "name": "上元先進股份有限公司", "focus": "精密加工與製造整合",
+        "address": "台南市永康區中正二街 586 號", "phone": "06-2316-589",
+        "download": "下載公司型錄", "language": "繁中", "contact": "傳圖詢價",
+        "read": "讀創辦人的話", "info": "供應商資料", "services": "加工實例",
+        "quality": "品質檢驗", "energy": "崇瀚動能",
     },
     "en": {
-        "path": "en/about/index.html", "route": "/en/about/", "prefix": "/en",
-        "eyebrow": "Our story", "entry": "Our founder’s story ↓",
-        "uav_alt": "Hydrogen-powered multirotor drone", "uav_label": "View the hydrogen-powered drone in a new tab",
-        "charging_alt": "Hydrogen-powered mobile charging station", "charging_label": "View the mobile charging station in a new tab",
-        "image_action": "Enlarge image ↗",
-        "next": "See how we make and inspect parts at HiPrime, or visit CHONEX for hydrogen power systems.",
-        "manufacturing": "Machining services ↗", "quality": "Quality and inspection ↗",
-        "energy": "Visit CHONEX ↗",
+        "route": "/en/about/", "prefix": "/en", "name": "HiPrime Advanced Co., Ltd.", "focus": "Precision Machining & Integration",
+        "address": "No. 586, Zhongzheng 2nd St., Yongkang Dist., Tainan, Taiwan", "phone": "+886 6 231 6589",
+        "download": "Download company profile", "language": "Traditional Chinese", "contact": "Request a quote",
+        "read": "Founder’s note", "info": "Supplier details", "services": "Machining",
+        "quality": "Inspection", "energy": "CHONEX",
     },
     "ja": {
-        "path": "jp/about/index.html", "route": "/jp/about/", "prefix": "/jp",
-        "eyebrow": "上元先進の歩み", "entry": "創業者の話を読む ↓",
-        "uav_alt": "水素を動力源とするマルチローター型ドローン", "uav_label": "水素ドローンの拡大画像を新しいタブで開く",
-        "charging_alt": "水素発電を利用した移動式充電設備", "charging_label": "移動式充電設備の拡大画像を新しいタブで開く",
-        "image_action": "画像を拡大 ↗",
-        "next": "上元先進の加工事例と検査体制をご紹介します。水素発電設備については、崇瀚動能のサイトをご覧ください。",
-        "manufacturing": "加工事例を見る ↗", "quality": "品質管理・検査体制 ↗",
-        "energy": "崇瀚動能（CHONEX）へ ↗",
+        "route": "/jp/about/", "prefix": "/jp", "name": "上元先進股份有限公司", "focus": "精密加工と一貫生産",
+        "address": "台湾 台南市永康区中正二街586号", "phone": "+886 6 231 6589",
+        "download": "会社案内をダウンロード", "language": "繁体字中国語", "contact": "図面で見積依頼",
+        "read": "創業者の言葉", "info": "会社情報", "services": "加工事例",
+        "quality": "品質検査", "energy": "崇瀚動能",
     },
 }
 
-
-def inline(text: str) -> str:
-    text = html.escape(text, quote=True)
-    text = re.sub(r"\[([^\]]+)\]\((/(?:(?:en|jp)/)?[a-z0-9-]+(?:/[a-z0-9-]+)*/)\)", r'<a href="\2">\1</a>', text)
-    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
-    return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
-
-
-def parse_story(path: Path) -> tuple[str, str, list[str], list[tuple[str, list[str]]]]:
-    blocks = re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip())
-    if len(blocks) < 4 or not blocks[0].startswith("# "):
-        raise ValueError(f"Missing story title: {path}")
-    title = blocks[0][2:].strip()
-    byline = blocks[1].strip().strip("*")
-    intro: list[str] = []
-    chapters: list[tuple[str, list[str]]] = []
-    for block in blocks[2:]:
-        if block.startswith("## "):
-            chapters.append((block[3:].strip(), []))
-        elif block.startswith("#"):
-            raise ValueError(f"Unexpected heading in {path}: {block}")
-        elif chapters:
-            chapters[-1][1].append(block.replace("\n", " "))
-        else:
-            intro.append(block.replace("\n", " "))
-    if len(intro) != 2 or len(chapters) != 6:
-        raise ValueError(f"Expected two introduction paragraphs and six chapters: {path}")
-    # The localized sources include the published equipment and service details.
-    counts = [3, 5, 4, 4, 7, 5]
-    if [len(paras) for _, paras in chapters] != counts:
-        raise ValueError(f"Incomplete story paragraphs: {path}")
-    return title, byline, intro, chapters
-
-
-def render_gallery(labels: dict[str, str]) -> str:
-    parts = ['<div class="story-gallery">']
-    for key, image, width, height in IMAGE_ASSETS:
-        alt = html.escape(labels[f"{key}_alt"], quote=True)
-        label = html.escape(labels[f"{key}_label"], quote=True)
-        parts.extend([
-            '<figure class="story-figure">',
-            f'<a class="story-image-link" href="{image}" target="_blank" rel="noopener noreferrer" aria-label="{label}">',
-            f'<img src="{image}" width="{width}" height="{height}" alt="{alt}" loading="lazy" decoding="async">',
-            f'<span class="story-image-open" aria-hidden="true">{html.escape(labels["image_action"])}</span></a>',
-            f'<figcaption>{alt}</figcaption></figure>',
-        ])
-    parts.append('</div>')
-    return "".join(parts)
-
-
-HEADING_GROUPS = {
-    '從一張零件圖到一台氫能發電機': ('從一張零件圖', '到一台氫能發電機'),
-    '剛開始，先把手上這張圖做好': ('剛開始，', '先把手上這張圖做好'),
-    '零件加工好了，什麼時候能交貨？': ('零件加工好了，', '什麼時候能交貨？'),
-    '換我們自己畫整台設備的圖': ('換我們自己畫', '整台設備的圖'),
-    '世構改名為上元，氫能事業交給崇瀚': ('世構改名為上元，', '氫能事業交給崇瀚'),
-    '現在台南廠接哪些工作？': ('現在台南廠', '接哪些工作？'),
-    '一枚の図面から、水素発電機の開発へ': ('一枚の図面から、', '水素発電機の開発へ'),
-    '台南で「世構科技」を創業': ('台南で', '「世構科技」を創業'),
-    '表面処理から検査、出荷まで': ('表面処理から', '検査、出荷まで'),
-    '自分たちの製品をつくりたい': ('自分たちの製品を', 'つくりたい'),
-    '上元先進への社名変更と崇瀚の設立': ('上元先進への', '社名変更と', '崇瀚の設立'),
-    '台南の工場で今、手がけていること': ('台南の工場で今、', '手がけていること'),
-    '三つの社名を振り返って': ('三つの社名を', '振り返って'),
-    'How our machine shop came to build a hydrogen-powered generator': ('How our ', 'machine shop ', 'came to ', 'build a ', 'hydrogen-powered ', 'generator'),
+# Dimensions of the original embedded images. No resampling or external assets.
+SIZES = {
+    "cover": (1800, 1013), "founder": (1400, 788), "origin": (871, 1306),
+    "turning": (1762, 992), "partners": (840, 473), "sheet-metal": (1396, 1047),
+    "bellows": (1402, 788), "components": (902, 676), "gas-panel": (679, 679),
+    "wafer-heater": (1398, 787), "inspection": (1008, 566), "iso": (435, 630),
+    "uav": (736, 552), "charger": (981, 552), "fuel-cell": (1500, 843),
+    "h2-5000": (1388, 1040), "integration": (1402, 788), "semiconductor": (1400, 788),
+    "milestones": (1402, 789), "line": (358, 358),
 }
+PHOTO = re.compile(r"!\[(.+?)\]\((/images/profile-2026-([a-z0-9-]+)\.(?:jpg|png))\)")
+esc = html.escape
 
 
-def heading_html(text: str) -> str:
-    """Keep meaningful phrases together in narrow heading columns."""
-    if text not in HEADING_GROUPS:
-        return inline(text)
-    return "".join(
-        f'<span class="heading-group">{inline(part.rstrip())}</span>' + (" " if part.endswith(" ") else "")
-        for part in HEADING_GROUPS[text]
-    )
+def photo(block: str) -> str:
+    caption, src, key = PHOTO.fullmatch(block).groups()
+    width, height = SIZES[key]
+    loading = 'fetchpriority="high"' if key == "cover" else 'loading="lazy" decoding="async"'
+    image = f'<img src="{src}" width="{width}" height="{height}" alt="{esc(caption)}" {loading}>'
+    if key == "cover":
+        return image
+    dest = {"iso": ISO, "line": LINE}.get(key, src)
+    return (f'<figure class="profile-figure photo-{key}">'
+            f'<a href="{dest}" target="_blank" rel="noopener">{image}</a>'
+            f'<figcaption>{esc(caption)}</figcaption></figure>')
 
 
-def render_story(root: Path, locale: str, labels: dict[str, str]) -> str:
-    title, byline, intro, chapters = parse_story(root / "content/company-story" / f"{locale}.md")
-    separator = "：" if "：" in title else ": "
-    if separator in title:
-        main, subtitle = title.split(separator, 1)
-        title_html = f'{heading_html(main)}<span class="story-subtitle">{inline(subtitle)}</span>'
-    else:
-        title_html = inline(title)
-    paragraphs = "".join(f"<p>{inline(paragraph)}</p>" for paragraph in intro)
-    parts = [
-        STORY_START,
-        '<section class="section company-story" id="company-story" aria-labelledby="company-story-title">',
-        '<div class="wrap story-shell">',
-        '<header class="story-heading"><div class="story-topline">',
-        f'<p class="eyebrow">{html.escape(labels["eyebrow"])}</p>',
-        f'<p class="story-byline">{inline(byline)}</p></div>',
-        f'<h2 id="company-story-title">{title_html}</h2></header>',
-        f'<div class="story-intro">{paragraphs}</div>',
-        render_gallery(labels),
-        '<div class="story-chapters">',
-    ]
-    for index, (heading, copy) in enumerate(chapters, 1):
-        heading_id = f"company-story-chapter-{index}"
-        parts.extend([
-            f'<section class="story-chapter" aria-labelledby="{heading_id}">',
-            '<div class="story-chapter-heading">',
-            f'<span class="story-chapter-number" aria-hidden="true">{index:02d}</span>',
-            f'<h3 id="{heading_id}">{heading_html(heading)}</h3></div>',
-            '<div class="story-chapter-copy">',
-        ])
-        for paragraph in copy:
-            highlight = ' class="story-highlight"' if index == 3 and paragraph.startswith("**") and "2026" in paragraph else ""
-            if index == 5 and "](/" in paragraph:
-                highlight = ' class="about-service-links"'
-            parts.append(f'<p{highlight}>{inline(paragraph)}</p>')
-        parts.append("</div></section>")
+def table(block: str, title: str) -> str:
+    rows = [[esc(cell.strip()) for cell in row.strip("|").split("|")] for row in block.splitlines()]
+    head, separator, *data = rows
+    if not data or any(len(row) != len(head) for row in rows) or any(s != "---" for s in separator):
+        raise ValueError(f"Invalid table: {title}")
+    columns = "".join(f'<th scope="col">{cell}</th>' for cell in head)
+    lines = []
+    for first, *cells in data:
+        values = "".join(f'<td data-label="{label}">{cell}</td>' for label, cell in zip(head[1:], cells))
+        lines.append(f'<tr><th scope="row">{first}</th>{values}</tr>')
+    return (f'<table class="profile-data cols-{len(head)}" aria-label="{esc(title)}">'
+            f'<thead><tr>{columns}</tr></thead><tbody>{"".join(lines)}</tbody></table>')
+
+
+def render_blocks(blocks: list[str], title: str) -> str:
+    result = []
+    for b in blocks:
+        if b.startswith("#### "):
+            title = b[5:]
+            result.append(f'<h3>{esc(title)}</h3>')
+        elif b.startswith("|"):
+            result.append(table(b, title))
+        elif b.startswith("> "):
+            result.append(f'<p class="profile-quote">{esc(b[2:])}</p>')
+        elif b.startswith("*") and b.endswith("*"):
+            result.append(f'<p class="profile-note">{esc(b[1:-1])}</p>')
+        else:
+            result.append(f'<p>{esc(b)}</p>')
+    return "".join(result)
+
+
+def actions(labels: dict[str, str], size: str) -> str:
+    return (f'<div class="profile-actions"><a class="profile-download" href="{PDF}" '
+            f'download="HiPrime-Company-Profile-2026-ZH.pdf" type="application/pdf" hreflang="zh-Hant">'
+            f'<span>{labels["download"]} ↓</span><small>PDF · {labels["language"]} · {size} MB</small></a>'
+            f'<a class="profile-contact" href="#contact">{labels["contact"]} ↗</a></div>')
+
+
+def render_profile(root: Path, locale: str, labels: dict[str, str]) -> tuple[str, str, str]:
+    source = (root / "content/company-story" / f"{locale}.md").read_text(encoding="utf-8")
+    cover, *pages = re.split(r"(?m)^## ", source.strip())
+    title, subtitle, tagline, lead = cover.strip().split("\n\n")
+    pictures = PHOTO.findall(source)
+    if len(pages) != 15 or [key for _, _, key in pictures] != list(SIZES):
+        raise ValueError(f"Incomplete profile: {locale}")
+    for src in [PDF, ISO] + [src for _, src, _ in pictures]:
+        if not (root / src.lstrip("/")).is_file():
+            raise FileNotFoundError(src)
+    size = f"{(root / PDF.lstrip('/')).stat().st_size / 1_000_000:.1f}"
+    buttons = actions(labels, size)
+    split = {"zh-Hant": "到一座", "en": "to a Generator", "ja": "一台の"}[locale]
+    heading = esc(title[2:]).replace(split, "<br>" + split, 1)
     prefix = labels["prefix"]
+    parts = [
+        '<section class="profile-cover" id="about"><div class="profile-front">',
+        '<div class="profile-intro"><p class="profile-kicker">HIPRIME ADVANCED　/　2010 — 2026</p>',
+        f'<h1>{heading}</h1><p class="profile-sub">{esc(subtitle)}</p>',
+        f'<p class="profile-tag">{esc(tagline)}</p>{buttons}',
+        f'<div class="profile-jump"><a href="#company-story">{labels["read"]} ↓</a>'
+        f'<a href="#company-summary">{labels["info"]} ↓</a></div></div>',
+        f'<div class="profile-photo">{photo(lead)}<p>{labels["name"]}<small>{labels["focus"]}</small></p></div></div></section>',
+        STORY_START, '<div class="company-story" id="company-story">',
+    ]
+    for number, page in enumerate(pages, 2):
+        label, title, *blocks = page.strip().split("\n\n")
+        if not title.startswith("### "):
+            raise ValueError(f"Missing heading on page {number}")
+        title = title[4:]
+        images = [photo(b) for b in blocks if PHOTO.fullmatch(b)]
+        text = [b for b in blocks if not PHOTO.fullmatch(b)]
+        ident = "company-story-title" if number == 2 else f"company-story-chapter-{number - 1}"
+        wide = number in (5, 8, 10, 11, 12, 14)
+        divider = len(text)
+        if wide:
+            divider = next((i for i, b in enumerate(text) if b.startswith(("#### ", "|"))), len(text))
+        page_heading = esc(title)
+        if number == 16 and locale != "en":
+            page_heading = page_heading.replace("。", "。<wbr>", 1)
+        parts.extend([
+            f'<section class="profile-page profile-p{number}" aria-labelledby="{ident}">',
+            '<div class="profile-inner">',
+            f'<div class="profile-pair{" profile-wide" if wide else ""}">',
+            '<div class="profile-text">',
+            f'<p class="profile-kicker"><span>{number:02}</span>{esc(label)}</p>',
+            f'<h2 id="{ident}">{page_heading}</h2>',
+            render_blocks(text[:divider], title),
+        ])
+        if number == 16:
+            parts.append(f'<address><b>{labels["name"]}</b><br>{labels["address"]}<br>'
+                         f'<a href="tel:+88662316589">{labels["phone"]}</a> · '
+                         f'<a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{prefix}/">hipradv.com</a></address>{buttons}')
+        parts.append(f'</div><div class="profile-photos">{"".join(images)}</div></div>')
+        if divider < len(text):
+            parts.append(f'<div class="profile-tables">{render_blocks(text[divider:], title)}</div>')
+        parts.append('</div></section>')
     parts.extend([
-        '</div><div class="story-links">',
-        f'<p>{html.escape(labels["next"])}</p><div class="actions">',
-        f'<a class="button" href="{prefix}/manufacturing/">{html.escape(labels["manufacturing"])}</a>',
-        f'<a class="button story-secondary" href="{prefix}/quality/">{html.escape(labels["quality"])}</a>',
-        f'<a class="button story-secondary" href="https://cnxpwr.com/" target="_blank" rel="noopener noreferrer">{html.escape(labels["energy"])}</a>',
-        '</div></div></div></section>',
-        STORY_END,
+        f'<div class="profile-links"><a href="{prefix}/manufacturing/">{labels["services"]} ↗</a>',
+        f'<a href="{prefix}/quality/">{labels["quality"]} ↗</a>',
+        f'<a href="https://cnxpwr.com/" target="_blank" rel="noopener">{labels["energy"]} ↗</a></div>',
+        '</div>', STORY_END,
     ])
-    return "".join(parts)
+    return "".join(parts), pictures[0][1], esc(pictures[0][0])
 
 
-def apply_body(body: str, story: str, labels: dict[str, str]) -> str:
-    body, existing = re.subn(re.escape(STORY_START) + r".*?" + re.escape(STORY_END), lambda _: story, body, flags=re.S)
-    body = re.sub(re.escape(ENTRY_START) + r".*?" + re.escape(ENTRY_END), "", body, flags=re.S)
-    coverage = re.search(r'<section\b[^>]*\bid="coverage"[^>]*>', body)
-    if not coverage:
-        raise ValueError(f'No coverage section: {labels["route"]}')
-    if not existing:
-        body = body[:coverage.start()] + story + body[coverage.start():]
-    entry = f'{ENTRY_START}<a class="button ghost story-entry" href="#company-story">{html.escape(labels["entry"])}</a>{ENTRY_END}'
-    action_pattern = r'(<section\b[^>]*class="hero about-hero".*?<div class="actions">)(.*?)(</div>)'
-    body, count = re.subn(action_pattern, lambda match: match[1] + match[2] + entry + match[3], body, count=1, flags=re.S)
-    if count != 1:
-        raise ValueError(f'No About hero actions: {labels["route"]}')
-    return body
+def apply_body(body: str, profile: str) -> str:
+    cover = re.search(r'<section\b[^>]*\bid="about"[^>]*>', body)
+    if not cover or body.count(STORY_END) != 1 or body.index(STORY_END) < cover.start():
+        raise ValueError("About cover or story boundary missing")
+    return body[:cover.start()] + profile + body[body.index(STORY_END) + len(STORY_END):]
 
 
 def replace_json_assignment(document: str, name: str, update) -> str:
@@ -224,31 +203,37 @@ def main() -> None:
     args = parser.parse_args()
     root = args.root.resolve()
     changed: list[str] = []
-    stories = {}
+    css = (root / "assets/company-story.css").read_text(encoding="utf-8").strip()
+    version = hashlib.sha256(css.encode()).hexdigest()[:10]
+    stylesheet = f"/assets/company-story.css?v={version}"
+    profiles = {code: render_profile(root, code, labels) for code, labels in LOCALES.items()}
     for locale, labels in LOCALES.items():
-        story = render_story(root, locale, labels)
-        stories[locale] = story
-        path = root / labels["path"]
+        profile, image, alt = profiles[locale]
+        path = root / labels["route"].strip("/") / "index.html"
         document = path.read_bytes().decode("utf-8")
         document = re.sub(r'<link\b[^>]*href="/assets/company-story\.css[^"<>]*"[^>]*>', "", document)
-        document = document.replace("</head>", f'<link rel="stylesheet" href="{STYLESHEET}"></head>', 1)
-        document = apply_body(document, story, labels)
-        if write_if_changed(path, document):
-            changed.append(labels["path"])
+        document = document.replace("</head>", f'<link rel="stylesheet" href="{stylesheet}"></head>', 1)
+        for prop, value in (("og:image", "https://hipradv.com" + image), ("og:image:alt", alt)):
+            document = re.sub(f'<meta property="{prop}" content="[^"]*">', f'<meta property="{prop}" content="{value}">', document)
+        if write_if_changed(path, apply_body(document, profile)):
+            changed.append(path.relative_to(root).as_posix())
+
     preview_path = root / "preview/index.html"
     if preview_path.exists():
         preview = preview_path.read_bytes().decode("utf-8")
+
         def update_pages(pages):
             for locale, labels in LOCALES.items():
-                route = labels["route"]
-                pages[route]["body"] = apply_body(pages[route]["body"], stories[locale], labels)
+                page = pages[labels["route"]]
+                page["body"] = apply_body(page["body"], profiles[locale][0])
+                page["styles"] = [stylesheet if s.startswith("/assets/company-story.css") else s for s in page["styles"]]
+
         preview = replace_json_assignment(preview, "PAGES", update_pages)
-        preview = re.sub(re.escape(CSS_START) + r".*?" + re.escape(CSS_END), "", preview, flags=re.S)
-        css = (root / "assets/company-story.css").read_text(encoding="utf-8").strip()
-        preview = preview.replace("</style>", f"{CSS_START}\n{css}\n{CSS_END}</style>", 1)
+        style = f"{CSS_START}\n{css}\n{CSS_END}"
+        preview = re.sub(re.escape(CSS_START) + r".*?" + re.escape(CSS_END), lambda _: style, preview, flags=re.S)
         if write_if_changed(preview_path, preview):
             changed.append("preview/index.html")
-    print(json.dumps({"updated": changed, "complete_stories": len(stories)}, ensure_ascii=False))
+    print(json.dumps({"updated": changed, "complete_stories": len(profiles)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

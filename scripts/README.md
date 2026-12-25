@@ -31,11 +31,11 @@ The generator applies these route-specific layouts to published HTML and preview
 
 ## Complete company story
 
-Approved complete stories live in `content/company-story/zh-Hant.md`, `en.md` and `ja.md`. Keep the founder's introduction and all six chapters in each language. The story sits below the About hero and before the existing service-area section; the hero includes a `#company-story` entry link.
+The three Markdown files in `content/company-story/` follow the 16-page 2026 company profile. The cover uses a title, subtitle, tagline and lead image. Each subsequent page starts with a level-two section label and a level-three headline. Use level-four subheads, paragraphs, quotes, short notes, image captions and pipe tables for the remaining content.
 
-`apply_company_story.py` uses only Python's standard library. It is idempotent and patches the three About pages and their preview entries. It preserves the preview's existing certification header and short inquiry layout, all other preview entries, and existing mailto handling. Its CSS is scoped to the story and embedded in the preview with explicit markers.
+Run `python scripts/apply_company_story.py .` after changes to the copy or `assets/company-story.css`. It updates the About covers, stories, social preview images and the three corresponding entries in the existing preview. Keep the supplier information, coverage, inquiry form and navigation outside the profile.
 
-The two user-provided images are preserved without editing as `assets/company-story-uav-20261215.webp` (2048 × 1536) and `assets/company-story-charging-20261215.webp` (2048 × 1152), replacing the old composite in all three About pages and the preview. The old image remains in the repository for historical rollback, not displayed or indexed on these pages. Story images link directly to the originals in a new tab. The desktop gallery uses equal-height frames with contain sizing; mobile uses each image’s natural ratio. Do not label these images as verified tests, customer deliveries or factory photographs, and do not copy any display values from the images into product specifications. Current copy uses multi-rotor hydrogen UAV and 5 kW-class generator wording, without first/smallest claims.
+All three languages use the same twenty original images in `images/profile-2026-*` and link to `documents/HiPrime-Company-Profile-2026-ZH.pdf`. This download is in Traditional Chinese. Preserve the distinction between in-house equipment and partner equipment. The two partner lists must not be added together.
 
 ## Articles
 
