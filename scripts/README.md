@@ -50,3 +50,7 @@ It rebuilds `/articles/` and every article page with the current header and foot
 ## Lighter photo copies
 
 Since 2026-12-25 the photos on 13 routes in all three languages carry `srcset` and `sizes`, so phones download the 800 or 1200 pixel copies in `images/sized/` and large screens still get the approved originals. Enlargement links point to the originals. The two bellows pages are left out because `assets/bellows.js` swaps the main photo's `src`. When a photo is replaced, make new copies or remove its `srcset`. `update-service-galleries.mjs` does not write these attributes.
+
+## Site icon
+
+`images/favicon.svg` is the drawing: white 上元 on `#101a25`. `images/favicon.png` (192 px), `apple-touch-icon.png` (180 px, square corners) and `favicon.ico` (32 and 48 px from the drawing, 16 px drawn pixel by pixel) come from it. Every page links the ICO, the PNG and the touch icon. Google asks for a stable icon address, so raise `?v=` only when the artwork changes.
