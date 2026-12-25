@@ -355,3 +355,6 @@ html[lang=ja] .part-overview:has(+.server-cooling-gallery) .part-facts dl>div { 
     font-weight:600;
   }
 }
+.footer-services { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #33424f; }
+.footer-services a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.footer-services a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }

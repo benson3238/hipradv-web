@@ -82,3 +82,15 @@
  .cnc-sample{padding:12px 15px}
  .cnc-job .contact:not(.overseas-contact) .inquiry-form{grid-template-columns:minmax(0,1fr)}
 }
+.cnc-cost{border-top:1px solid #c8d9dc;padding:52px 0 60px;background:#f4f8f9;color:#163448}
+.cnc-cost-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(36px,5vw,84px);align-items:start}
+.cnc-cost-list{grid-column:2;grid-row:1/3}
+.cnc-cost .cnc-cost-send{grid-column:1;grid-row:2;margin:0}
+.cnc-cost h2{margin:0 0 18px;font-size:clamp(24px,2.1vw,34px);line-height:1.4;letter-spacing:-.018em}
+.cnc-cost p{margin:0 0 14px;font-size:16px;line-height:1.85}
+.cnc-cost dl{margin:0;border-top:2px solid #166d64}
+.cnc-cost dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 16px;padding:13px 0;border-bottom:1px solid #d2dfe1}
+.cnc-cost dt{font-weight:600;line-height:1.75}
+.cnc-cost dd{margin:0;font-size:15px;line-height:1.75}
+.cnc-cost a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:#11645d;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.cnc-cost{padding:38px 0 42px}.cnc-cost-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.cnc-cost-list,.cnc-cost .cnc-cost-send{grid-column:auto;grid-row:auto}.cnc-cost-list{margin:26px 0 20px}.cnc-cost dl div{grid-template-columns:minmax(0,1fr)}}
