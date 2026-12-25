@@ -29,6 +29,13 @@
 - ULVAC HELIOT 711W1 的氦氣最小可檢知漏率為 1 × 10⁻¹³ Pa·m³/s（1 × 10⁻¹² mbar·L/s），為真空法 Super fine leak 模式的型錄值，不適用於吸槍法。工件的允收漏率依圖面及雙方確認的測試條件判定。
 - [品質管理與檢驗報告](https://hipradv.com/quality/)
 
+## 技術文章
+
+- [CNC 加工費用怎麼算](https://hipradv.com/articles/cnc-machining-cost/)：費用組成、1 件與 100 件的平均工時試算、改圖省錢的做法。
+- [車床、銑床加工圖怎麼看](https://hipradv.com/articles/machining-drawing-symbols/)：常見符號與 ISO 2768-m 一般公差表。
+- [CNC 加工精度可以做到多少](https://hipradv.com/articles/cnc-machining-tolerance/)：一條是 0.01 mm，各級公差的做法與用途。
+- [車床、銑床、車銑複合怎麼選](https://hipradv.com/articles/turning-milling-turn-mill/)：依零件形狀、數量與側孔要求判斷。
+
 ## 服務範圍
 
 - 台灣：新竹（竹科）、台中（中科）、台南、高雄（南科）。

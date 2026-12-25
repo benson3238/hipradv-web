@@ -75,7 +75,9 @@ document.querySelectorAll('.direct-info .copy-email').forEach(button=>{
     ['/manufacturing/sheet-metal/', 'sheet_metal'], ['/manufacturing/fixtures/', 'fixtures'],
     ['/applications/semiconductor/', 'semiconductor'], ['/applications/bellows/', 'bellows_supply'],
     ['/manufacturing/welding/', 'bellows_welding'], ['/applications/server-liquid-cooling/', 'liquid_cooling'],
-    ['/assembly/', 'assembly'], ['/quality/', 'quality'], ['/about/', 'about'], ['/contact/', 'contact']
+    ['/assembly/', 'assembly'], ['/quality/', 'quality'], ['/about/', 'about'], ['/contact/', 'contact'], ['/articles/', 'articles'],
+    ['/articles/cnc-machining-cost/', 'article_cost'], ['/articles/machining-drawing-symbols/', 'article_drawing'],
+    ['/articles/cnc-machining-tolerance/', 'article_tolerance'], ['/articles/turning-milling-turn-mill/', 'article_turn_mill']
   ]);
   const section = path => pages.get(path.replace(/^\/(en|jp)\//, '/'));
   const current = section(location.pathname);

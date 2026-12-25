@@ -1,0 +1,52 @@
+<p>在加工廠常聽到「差兩條」「再抓一條」。一條是 0.01 mm，差兩條就是差 0.02 mm。再小一級叫 μ，一 μ 是 0.001 mm。</p>
+<figure class="article-scale">
+<div><span>一張影印紙</span><i style="--v:100%"></i><b>約 0.1 mm，十條</b></div>
+<div><span>一條</span><i style="--v:10%"></i><b>0.01 mm</b></div>
+<div><span>一 μ</span><i style="--v:1%"></i><b>0.001 mm</b></div>
+</figure>
+<p>那 CNC 到底能做到多少？要看公差標在哪個地方，也要看預算。</p>
+
+<h2>標多少公差，現場要怎麼做</h2>
+<table class="article-table article-stack">
+<thead><tr><th scope="col">公差</th><th scope="col">現場怎麼做</th><th scope="col">常用在哪裡</th></tr></thead>
+<tbody>
+<tr><th scope="row">±0.1 mm<small>十條</small></th><td data-label="怎麼做">照正常程序車、銑就可以</td><td data-label="用在哪">外形、蓋板、減重槽</td></tr>
+<tr><th scope="row">±0.05 mm<small>五條</small></th><td data-label="怎麼做">一般 CNC 加工，要留意刀具磨耗</td><td data-label="用在哪">安裝孔距、一般長度</td></tr>
+<tr><th scope="row">±0.02 mm<small>兩條</small></th><td data-label="怎麼做">最後留一刀精修，中途停下來量</td><td data-label="用在哪">定位面、導軌安裝面</td></tr>
+<tr><th scope="row">±0.01 mm<small>一條</small></th><td data-label="怎麼做">鉸孔、精搪或研磨，要注意溫度</td><td data-label="用在哪">軸承座、定位銷孔</td></tr>
+<tr><th scope="row">±0.005 mm 以內<small>半條</small></th><td data-label="怎麼做">研磨或搪磨，量測環境也要控制</td><td data-label="用在哪">精密軸、滑套</td></tr>
+</tbody></table>
+<p>這張表是大致的對照。同樣標一條，10 mm 的孔和 500 mm 長的板子，難度差很多。</p>
+
+<h2>不用每個尺寸都標最嚴</h2>
+<p>公差每緊一級，就要多走一刀、多量幾次，有時還得換機台。真正要準的通常只有幾個地方，例如軸承座、定位銷孔和密封面。其他尺寸寬一點，組裝一樣沒問題，費用會差很多。</p>
+
+<h2>軸和孔要配合，直接標代號</h2>
+<p>軸和孔要裝在一起時，標 H7、g6 這種代號比較清楚，加工廠一看就知道要鬆配還是緊配。以直徑 20 mm 為例，單位是 mm：</p>
+<table class="article-table article-stack">
+<thead><tr><th scope="col">想要的配合</th><th scope="col">孔</th><th scope="col">軸</th><th scope="col">裝起來的結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">會滑動</th><td data-label="孔"><span>H7 <small>+0.021／0</small></span></td><td data-label="軸"><span>g6 <small>−0.007／−0.020</small></span></td><td data-label="結果">間隙 0.007 到 0.041</td></tr>
+<tr><th scope="row">用手推得進去</th><td data-label="孔"><span>H7 <small>+0.021／0</small></span></td><td data-label="軸"><span>h6 <small>0／−0.013</small></span></td><td data-label="結果">間隙 0 到 0.034</td></tr>
+<tr><th scope="row">要壓進去，不能鬆</th><td data-label="孔"><span>H7 <small>+0.021／0</small></span></td><td data-label="軸"><span>p6 <small>+0.035／+0.022</small></span></td><td data-label="結果">軸比孔大 0.001 到 0.035</td></tr>
+</tbody></table>
+<p>代號對應的數值會跟著直徑變，要查 ISO 286 的公差表。</p>
+
+<h2>0.001 mm 為什麼要看條件</h2>
+<p>0.001 mm 只有一條的十分之一。要做到這麼細，機台以外的事情也會影響結果。</p>
+<ul>
+<li><b>溫度。</b>鋁合金每 100 mm 長，溫度差 1 度就差 0.0023 mm。尺寸要以 20 °C 為準，剛切完還熱熱的零件不能馬上量。</li>
+<li><b>夾持。</b>薄壁的套筒夾緊時是圓的，放開就變形。</li>
+<li><b>材質。</b>不鏽鋼容易黏刀，塑膠會隨溫度和濕度變大變小，做法都不一樣。</li>
+<li><b>量測。</b>量具的誤差最好在公差的十分之一以內。電子卡尺看得到 0.01 mm，可是誤差大約就有 0.02 mm，拿來判斷一條的公差就不夠了。</li>
+</ul>
+<p>上元部分工件的孔徑公差可以做到 0.001 mm，但要先看圖面、材質、孔徑和量測條件，不是每個零件都適用。現有的量測設備列在<a href="/quality/">品質管理頁</a>。</p>
+
+<h2>圖面上怎麼標比較好</h2>
+<ul>
+<li>只有要配合的尺寸標公差，其他用一般公差</li>
+<li>註明從哪一個面量起</li>
+<li>要做表面處理的話，寫清楚尺寸是處理前還是處理後</li>
+<li>要附報告的話，圈出要量的尺寸，寫明抽驗幾件</li>
+</ul>
+<p>符號怎麼寫，可以參考<a href="/articles/machining-drawing-symbols/">車床、銑床加工圖怎麼看</a>。</p>

@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "cnc-machining-cost",
+    "title": "CNC 加工費用怎麼算？做 1 件和 100 件差在哪",
+    "short": "CNC 加工費用怎麼算？",
+    "heading": ["CNC 加工費用怎麼算？", "做 1 件和 100 件差在哪"],
+    "description": "CNC 加工沒有固定單價，主要看材料、架機、切削工時、檢驗和後處理。用一塊鋁合金底板試算 1 件、10 件、100 件的平均工時，再列出五個改圖就能省錢的地方。",
+    "summary": "把一張報價單拆開來看，用一塊鋁板試算 1 件、10 件、100 件的平均工時。",
+    "published": "2026-12-25T14:10:00+08:00",
+    "image": "/images/articles/milled-plates.webp",
+    "alt": "桌上排著一批銑削好的框體與長孔底板",
+    "services": [["/manufacturing/cnc-milling/", "CNC 銑床加工"], ["/manufacturing/cnc-turning/", "CNC 車床加工"], ["/contact/", "傳圖詢價"]]
+  },
+  {
+    "slug": "machining-drawing-symbols",
+    "title": "車床、銑床加工圖怎麼看？常見符號和公差標法",
+    "short": "車床、銑床加工圖怎麼看？",
+    "heading": ["車床、銑床加工圖", "怎麼看？", "常見符號和公差標法"],
+    "description": "用一支階梯軸說明加工圖上的 ⌀、R、C、M16×1.5、h7、Ra 1.6 各是什麼意思，再看銑床圖的孔怎麼標，最後附上 ISO 2768-m 一般公差表。",
+    "summary": "用一支階梯軸說明 ⌀、R、C、h7、Ra 是什麼意思，附一般公差表。",
+    "published": "2026-12-25T14:10:00+08:00",
+    "image": "/images/articles/threaded-sleeve-drawing.webp",
+    "alt": "工程圖上放著一件有滾花和內外螺紋的軸套，旁邊是電子卡尺",
+    "services": [["/manufacturing/cnc-turning/", "CNC 車床加工"], ["/manufacturing/cnc-milling/", "CNC 銑床加工"], ["/quality/#quality-gdt", "幾何公差圖例"]]
+  },
+  {
+    "slug": "cnc-machining-tolerance",
+    "title": "CNC 加工精度可以做到多少？從「一條」說起",
+    "short": "CNC 加工精度可以做到多少？",
+    "heading": ["CNC 加工精度可以做到多少？", "從「一條」說起"],
+    "description": "現場說的一條是 0.01 mm，一 μ 是 0.001 mm。整理 ±0.1 到 ±0.005 mm 各要怎麼做、用在哪裡，也說明做到 0.001 mm 要看哪些條件。",
+    "summary": "一條是 0.01 mm。從 ±0.1 到 ±0.005 mm，各要怎麼做、用在哪裡。",
+    "published": "2026-12-25T14:10:00+08:00",
+    "image": "/images/articles/flange-bore-check.webp",
+    "alt": "檢驗桌上用量錶檢查法蘭內孔",
+    "services": [["/quality/", "檢驗設備與報告"], ["/manufacturing/cnc-turning/", "CNC 車床加工"], ["/manufacturing/cnc-milling/", "CNC 銑床加工"]]
+  },
+  {
+    "slug": "turning-milling-turn-mill",
+    "title": "車床、銑床、車銑複合怎麼選？先看零件長相",
+    "short": "車床、銑床、車銑複合怎麼選？",
+    "heading": ["車床、銑床、", "車銑複合怎麼選？", "先看零件長相"],
+    "description": "圓的零件用車床，板子和方塊用銑床，圓的側面又有孔或平面才考慮車銑複合。用三種零件說明怎麼選，以及什麼時候分兩台做反而省錢。",
+    "summary": "圓的、方的、圓的側面又有孔，三種零件各用哪一台，什麼時候分兩台做比較省。",
+    "published": "2026-12-25T14:10:00+08:00",
+    "image": "/images/articles/turn-mill-cylinder.webp",
+    "alt": "車銑複合機正在圓筒件側面銑槽",
+    "services": [["/manufacturing/cnc-turning/", "車床與車銑複合加工"], ["/manufacturing/cnc-milling/", "CNC 銑床加工"], ["/contact/", "傳圖詢價"]]
+  }
+]

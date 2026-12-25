@@ -1,0 +1,59 @@
+<p>「這個零件做一件多少錢？」只看照片很難回答。兩塊大小一樣的鋁板，一塊鑽四個螺絲孔就好，另一塊要控制平面度和孔位，工時可能差好幾倍。</p>
+<p>下面把一張報價單拆開來看，就知道錢花在哪裡，也知道改哪裡可以省。</p>
+
+<h2>報價裡面有哪些費用</h2>
+<dl class="article-terms">
+<div><dt>材料</dt><dd>依成品尺寸加上加工餘量來算。成品厚 20 mm、上下兩面都要銑平，就得買比 20 mm 厚的料。不鏽鋼和鈦合金除了料比較貴，切起來也慢。</dd></div>
+<div><dt>寫程式和架機</dt><dd>寫程式、備刀、裝夾具、校正。不管做 1 件還是 100 件，這段時間都要先花。</dd></div>
+<div><dt>切削工時</dt><dd>機台真正在切的時間，再加上換面、換料和量尺寸。</dd></div>
+<div><dt>檢驗</dt><dd>一般尺寸用卡尺、分厘卡在機台旁就能量。要附三次元量測報告的話，得另外排時間。</dd></div>
+<div><dt>後處理</dt><dd>陽極處理、鍍鎳、熱處理、噴砂。處理廠多半有基本費，只做一兩件的時候，分攤下來會很明顯。</dd></div>
+</dl>
+
+<h2>做 1 件和做 100 件，平均差多少</h2>
+<p>拿一塊 160 × 100 × 20 mm 的 6061 鋁合金底板當例子。假設寫程式和架機要 3 小時，每一件切削加換面要 25 分鐘：</p>
+<table class="article-table article-bars">
+<thead><tr><th scope="col">數量</th><th scope="col">總工時</th><th scope="col">平均每件</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 件</th><td data-label="總工時">3 小時 25 分</td><td data-label="平均每件"><span class="bar" style="--v:100%"></span><b>205 分鐘</b></td></tr>
+<tr><th scope="row">10 件</th><td data-label="總工時">7 小時 10 分</td><td data-label="平均每件"><span class="bar" style="--v:21%"></span><b>43 分鐘</b></td></tr>
+<tr><th scope="row">100 件</th><td data-label="總工時">44 小時 40 分</td><td data-label="平均每件"><span class="bar" style="--v:13%"></span><b>約 27 分鐘</b></td></tr>
+</tbody></table>
+<p class="article-note">這是用假設的工時算出來的，不是報價。</p>
+<p>單件打樣貴，貴在前面那 3 小時沒有別件一起分攤。做到 100 件，每件的時間已經很接近純切削的 25 分鐘，數量再往上加，單價也不會一直降。</p>
+<p>如果之後打算量產，詢價時可以把 10 件、100 件的價錢一起問，比較好抓預算。</p>
+
+<h2>不影響功能，又能省錢的五個地方</h2>
+<h3>1. 公差只標在要配合的地方</h3>
+<p>一塊底板可能只有四個定位孔要準，外形差個 0.1 mm 沒有關係。整張圖都標 ±0.02，每個尺寸就得慢慢切、慢慢量，費用自然高。</p>
+<h3>2. 內角 R 放大一點</h3>
+<p>銑刀是圓的，內凹的角一定會留圓角。圓角要小，刀就要細。腔深 30 mm、內角留 R2，只能用直徑 4 mm 以下的刀，伸出來的長度至少是直徑的 7.5 倍，很容易震，只能一點一點切。</p>
+<figure>
+<svg class="article-svg" viewBox="0 0 600 262" role="img" aria-labelledby="corner-title" focusable="false"><title id="corner-title">腔深 30 mm 的剖面。左邊用直徑 4 mm 的細長刀，右邊用直徑 10 mm 的粗刀。</title>
+<g fill="#d4e1e5" stroke="#294859" stroke-width="2.5" stroke-linejoin="round"><path d="M28 62H88V212H218V62H278V230H28Z"/><path d="M322 62H382V212H512V62H572V230H322Z"/></g>
+<g stroke="#294859" stroke-width="2" stroke-linejoin="round"><path d="M68 6H128V34H68Z" fill="#5d7b8a"/><path d="M88 34H108V210H88Z" fill="#f2b59a"/><path d="M88 200l20-22M88 172l20-22M88 144l20-22M88 116l20-22" fill="none" stroke-width="1.6"/><path d="M370 6H444V34H370Z" fill="#5d7b8a"/><path d="M382 34H432V210H382Z" fill="#a9d0c5"/><path d="M382 204l50-42M382 158l50-42M382 112l50-42" fill="none" stroke-width="1.6"/></g>
+<g stroke="#294859" stroke-width="1.8" fill="none"><path d="M190 66V208M184 76l6-11 6 11M184 198l6 11 6-11"/><path d="M484 66V208M478 76l6-11 6 11M478 198l6 11 6-11"/></g>
+<g font-family="Arial,'Noto Sans TC','Microsoft JhengHei',sans-serif" fill="#163448" font-size="20"><text x="180" y="144" text-anchor="end">深 30</text><text x="474" y="144" text-anchor="end">30</text><text x="153" y="255" text-anchor="middle" font-weight="700">內角 R2，刀徑 4 mm</text><text x="447" y="255" text-anchor="middle" font-weight="700">內角 R5，刀徑 10 mm</text></g></svg>
+<figcaption>一樣是 30 mm 深，左邊的刀又細又長，右邊的刀粗，切起來穩，也比較快。</figcaption>
+</figure>
+<p>放到 R5 就能用直徑 10 mm 的刀。沒有配合需求的話，內角 R 抓腔深的三分之一左右最好做。</p>
+<h3>3. 螺絲孔的規格統一</h3>
+<p>同一個零件用了 M3、M4、M5、M6，每一種都要換鑽頭和絲攻，能併成兩種就併。牙深也不用太深，鋁合金抓螺絲直徑的 2 倍左右，通常就夠了。</p>
+<h3>4. 不用配合的面，留素材面就好</h3>
+<p>板厚剛好有現成規格，那一面又不用配合，可以在圖上註明「留素材面」。少切一刀，有時還能少翻一次面。</p>
+<h3>5. 材質寫清楚，能不能換料也寫</h3>
+<p>圖上只寫「不鏽鋼」，我們得再問一次是 303、304 還是 316。可以用相當材的話也請註明，比較好找料。</p>
+
+<h2>車床件的算法有點不一樣</h2>
+<p>車床件先看外徑和長度。外徑越大，棒材越貴，車掉的料也越多。</p>
+<p>外徑小、數量多的零件，例如直徑 26 mm 以下的小軸和套筒，可以評估用自動車床。一支棒材接著做，平均工時會低很多。只做三五件的話，用一般 CNC 車床反而划算，因為自動車床調機要花比較久。</p>
+
+<h2>詢價時附上這些，報價會準很多</h2>
+<ul>
+<li>2D 工程圖（PDF 或 DXF），有 3D 檔就一起附 STEP</li>
+<li>材質，要熱處理或表面處理也寫上去</li>
+<li>數量，連後續可能的量產數量一起寫</li>
+<li>要不要附檢驗報告，要量哪幾個尺寸</li>
+<li>希望交期和交貨地點</li>
+</ul>
+<p>圖還沒畫好也沒關係。先傳草圖或樣品照片，說明用在哪裡，就可以先討論做法。圖上的符號看不懂，可以看<a href="/articles/machining-drawing-symbols/">加工圖怎麼看</a>。</p>

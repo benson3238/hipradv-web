@@ -19,3 +19,4 @@
  .service-paths li+li{border-top:1px solid #d6e1e3}
  .service-paths a{padding:10px 0;min-height:48px;font-size:14px}
 }
+.service-paths+.service-paths{border-top:0}

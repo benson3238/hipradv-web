@@ -1,0 +1,39 @@
+<p>車床是工件轉、刀不轉，銑床是刀轉、工件不轉。記住這一點，看到零件大概就知道該用哪一台。</p>
+
+<h2>三種零件，三種做法</h2>
+<div class="article-cards">
+<figure><img src="/images/articles/stepped-flange.webp" alt="有外螺紋的階梯式法蘭" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>圓的，用車床</b>軸、軸套、法蘭、螺紋接頭。外徑、內孔、端面和螺紋，夾住轉一轉就能車出來。</figcaption></figure>
+<figure><img src="/images/articles/slotted-plates.webp" alt="銑有長孔和凹腔的鋁板" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>板子和方塊，用銑床</b>底板、支架、腔體、治具。平面、溝槽和孔位都在銑床上做，好幾面有加工就要翻面。</figcaption></figure>
+<figure><img src="/images/articles/side-hole-sleeves.webp" alt="帶平面和側孔的軸套與接頭" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>圓的，側面又有孔或平面</b>可以用車銑複合，也可以車完再上銑床。這種最需要先看圖。</figcaption></figure>
+</div>
+
+<h2>車銑複合省下的是重夾那一次</h2>
+<p>拿一個法蘭軸套來說，車床車好內孔和外徑，側面還要鑽三個孔。換到銑床上，得重新夾、重新找中心，這一步可能就差了一兩條，側孔和內孔的相對位置也跟著跑掉。一條是 0.01 mm，差多少會影響組裝，可以看<a href="/articles/cnc-machining-tolerance/">加工精度那一篇</a>。</p>
+<p>車銑複合機的刀塔上有會轉的鑽頭和銑刀，車完不用拆，直接鑽側孔、銑平面。孔和軸線的關係比較好控制，也少等一台機器。</p>
+
+<h2>什麼時候分兩台做比較省</h2>
+<ul>
+<li><b>數量少，側孔也不嚴。</b>只做兩三件，車完再鑽就好。車銑複合機每小時的費用比一般車床高，寫程式也比較花時間。</li>
+<li><b>銑的部分比車的多。</b>一大塊方料上只有一個圓孔要準，直接在銑床上搪孔就行。</li>
+<li><b>外徑小，數量大。</b>直徑 26 mm 以下、要做好幾百件的小零件，可以評估用走心式自動車床，有些機型也能順便鑽側孔。</li>
+</ul>
+
+<h2>尺寸也會限制用哪台機器</h2>
+<p>上元和協力廠的機台範圍大概是這樣：</p>
+<table class="article-table article-pairs">
+<thead><tr><th scope="col">機台</th><th scope="col">範圍</th></tr></thead>
+<tbody>
+<tr><th scope="row">自動車床</th><td>車削直徑 1 到 26 mm</td></tr>
+<tr><th scope="row">自動送料 CNC 車床</th><td>零件外徑 1 到 51 mm</td></tr>
+<tr><th scope="row">臥式 CNC 車床</th><td>車削外徑最大 75 mm，加工長度最長 1,500 mm</td></tr>
+<tr><th scope="row">三軸銑床 KAFO CV-11A</th><td>行程 1,100 × 600 × 600 mm</td></tr>
+</tbody></table>
+<p>這些數字是各自的上限，又粗又長的零件要看圖才知道能不能做。四軸、五軸銑削會跟協力廠配合。</p>
+
+<h2>圖面上先寫清楚三件事</h2>
+<ol>
+<li>哪一段是基準。側孔和平面都是從這條軸線量過去的。</li>
+<li>側孔的角度，還有離端面多遠。有好幾個孔時，標出第一個孔對準哪裡。</li>
+<li>同軸度或跳動要多少。有標，才知道能不能分兩台做。</li>
+</ol>
+<p>不確定該用哪一種，先傳圖過來就可以，我們看過再建議。費用怎麼抓，可以看<a href="/articles/cnc-machining-cost/">CNC 加工費用怎麼算</a>。</p>

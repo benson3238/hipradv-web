@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hipradv.com/</loc>
-    <lastmod>2026-12-25T12:31:08+08:00</lastmod>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/assets/hero-dark.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-cover-20261211.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-cover-20261211.jpg</image:loc></image:image>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/cnc-turning/</loc>
-    <lastmod>2026-12-25T12:31:08+08:00</lastmod>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-20261211-06.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-turning-20261211-02.webp</image:loc></image:image>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://hipradv.com/manufacturing/cnc-milling/</loc>
-    <lastmod>2026-12-25T12:31:08+08:00</lastmod>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-20261211-04.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-20261211-01.webp</image:loc></image:image>
     <image:image><image:loc>https://hipradv.com/images/cnc-milling-20261211-02.webp</image:loc></image:image>
@@ -419,5 +419,32 @@
   <url>
     <loc>https://hipradv.com/jp/contact/</loc>
     <lastmod>2026-12-22T02:58:20+08:00</lastmod>
+  </url>
+  <url>
+    <loc>https://hipradv.com/articles/</loc>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
+  </url>
+  <url>
+    <loc>https://hipradv.com/articles/cnc-machining-cost/</loc>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
+    <image:image><image:loc>https://hipradv.com/images/articles/milled-plates.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hipradv.com/articles/machining-drawing-symbols/</loc>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
+    <image:image><image:loc>https://hipradv.com/images/articles/threaded-sleeve-drawing.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hipradv.com/articles/cnc-machining-tolerance/</loc>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
+    <image:image><image:loc>https://hipradv.com/images/articles/flange-bore-check.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hipradv.com/articles/turning-milling-turn-mill/</loc>
+    <lastmod>2026-12-25T14:10:00+08:00</lastmod>
+    <image:image><image:loc>https://hipradv.com/images/articles/turn-mill-cylinder.webp</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/articles/stepped-flange.webp</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/articles/slotted-plates.webp</image:loc></image:image>
+    <image:image><image:loc>https://hipradv.com/images/articles/side-hole-sleeves.webp</image:loc></image:image>
   </url>
 </urlset>

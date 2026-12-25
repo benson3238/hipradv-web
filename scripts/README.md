@@ -36,3 +36,17 @@ Approved complete stories live in `content/company-story/zh-Hant.md`, `en.md` an
 `apply_company_story.py` uses only Python's standard library. It is idempotent and patches the three About pages and their preview entries. It preserves the preview's existing certification header and short inquiry layout, all other preview entries, and existing mailto handling. Its CSS is scoped to the story and embedded in the preview with explicit markers.
 
 The two user-provided images are preserved without editing as `assets/company-story-uav-20261215.webp` (2048 × 1536) and `assets/company-story-charging-20261215.webp` (2048 × 1152), replacing the old composite in all three About pages and the preview. The old image remains in the repository for historical rollback, not displayed or indexed on these pages. Story images link directly to the originals in a new tab. The desktop gallery uses equal-height frames with contain sizing; mobile uses each image’s natural ratio. Do not label these images as verified tests, customer deliveries or factory photographs, and do not copy any display values from the images into product specifications. Current copy uses multi-rotor hydrogen UAV and 5 kW-class generator wording, without first/smallest claims.
+
+## Articles
+
+Traditional Chinese only, added 2026-12-25. Titles, dates and photos live in `content/articles/articles.json`, the text in `content/articles/<slug>.html`. After editing, run from the website root:
+
+```sh
+python3 scripts/build_articles.py
+```
+
+It rebuilds `/articles/` and every article page with the current header and footer from `contact/index.html`, and refreshes their sitemap entries. For a new article, add an entry to the JSON file, a matching fragment and two photos in `images/articles/` (1200 × 900 and a `-640` copy), then add the page to the map in `assets/v21.js` and to the home page list if it should appear there. Add an `updated` time to the JSON entry when the text changes. Worked examples use assumed hours, never quoted prices. Do not name customers or partner shops.
+
+## Lighter photo copies
+
+Since 2026-12-25 the photos on 13 routes in all three languages carry `srcset` and `sizes`, so phones download the 800 or 1200 pixel copies in `images/sized/` and large screens still get the approved originals. Enlargement links point to the originals. The two bellows pages are left out because `assets/bellows.js` swaps the main photo's `src`. When a photo is replaced, make new copies or remove its `srcset`. `update-service-galleries.mjs` does not write these attributes.

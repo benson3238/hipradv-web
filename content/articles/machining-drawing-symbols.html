@@ -1,0 +1,68 @@
+<p>第一次看加工圖，滿滿的數字和符號很容易頭昏。看圖可以分三步：先看零件是什麼形狀，再看哪些尺寸要特別準，最後看表面要多光滑。</p>
+<p>先從比較單純的車床圖開始。</p>
+
+<h2>車床圖：用一支階梯軸來看</h2>
+<figure>
+<svg class="article-svg" viewBox="14 58 566 330" role="img" aria-labelledby="shaft-title" focusable="false"><title id="shaft-title">階梯軸加工圖示意，由左到右依序是外螺紋、退刀槽、直徑 20 的配合段、直徑 30 的軸肩，以及右端帶圓角和倒角的軸段。</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.2L10 5L0 8.8Z" fill="#0c655d"/></marker></defs>
+<path d="M55 193L63 185H165V190H180V175H330V150H395V170Q395 180 405 180H512L520 188V262L512 270H405Q395 270 395 280V300H330V275H180V260H165V265H63L55 257Z" fill="#e3edf0" stroke="#22404f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M63 185V265M165 185V265M180 175V275M330 150V300M395 150V300M512 180V270" fill="none" stroke="#22404f" stroke-width="2.2"/>
+<path d="M58 191H165M58 259H165" fill="none" stroke="#22404f" stroke-width="1.2"/>
+<path d="M28 225H552" fill="none" stroke="#ad4a18" stroke-width="1.6" stroke-dasharray="26 6 5 6"/>
+<g fill="none" stroke="#0c655d" stroke-width="2"><path d="M100 104L112 183" marker-end="url(#ar)"/><path d="M146 334L171 263" marker-end="url(#ar)"/><path d="M212 177V273" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M382 100L364 148" marker-end="url(#ar)"/><path d="M472 128L402 175" marker-end="url(#ar)"/><path d="M541 312L518 269" marker-end="url(#ar)"/><path d="M455 342V273" marker-end="url(#ar)"/><path d="M212 289V304"/><path d="M233 160L242 175L259 143H322"/><path d="M200 304H224V328H200ZM396 342H498V370H396ZM424 342V370M474 342V370"/><path d="M403 364L417 348" marker-end="url(#ar)"/></g>
+<path d="M202 276H222L212 290Z" fill="#0c655d"/>
+<g font-family="Arial,'Noto Sans TC','Microsoft JhengHei',sans-serif" fill="#12303f" font-size="21" font-weight="600"><text x="58" y="96">M16×1.5</text><text x="128" y="356">3×1</text><text x="221" y="213">⌀20 h7</text><text x="262" y="137">Ra 1.6</text><text x="378" y="92">⌀30</text><text x="478" y="128">R2</text><text x="532" y="334">C1</text><text x="212" y="323" text-anchor="middle" font-size="19">A</text><text x="449" y="363" text-anchor="middle" font-size="20">0.02</text><text x="486" y="363" text-anchor="middle" font-size="20">A</text></g>
+<g fill="#095e55"><circle cx="38" cy="89" r="14.5"/><circle cx="108" cy="349" r="14.5"/><circle cx="311" cy="206" r="14.5"/><circle cx="240" cy="129" r="14.5"/><circle cx="358" cy="85" r="14.5"/><circle cx="526" cy="121" r="14.5"/><circle cx="512" cy="327" r="14.5"/><circle cx="376" cy="356" r="14.5"/></g>
+<g font-family="Arial,sans-serif" fill="#fff" font-size="18" font-weight="700" text-anchor="middle"><text x="38" y="95.5">1</text><text x="108" y="355.5">2</text><text x="311" y="212.5">3</text><text x="240" y="135.5">4</text><text x="358" y="91.5">5</text><text x="526" y="127.5">6</text><text x="512" y="333.5">7</text><text x="376" y="362.5">8</text></g></svg>
+<figcaption>階梯軸示意圖，單位 mm，比例只供參考。</figcaption>
+</figure>
+<table class="article-table article-key">
+<thead><tr><th scope="col">編號</th><th scope="col">圖上寫的</th><th scope="col">意思</th></tr></thead>
+<tbody>
+<tr><td>1</td><th scope="row">M16×1.5</th><td>外螺紋，外徑 16 mm、牙距 1.5 mm。只寫 M16 就是粗牙，牙距是 2 mm，兩種螺帽不能混用。</td></tr>
+<tr><td>2</td><th scope="row">3×1</th><td>退刀槽，寬 3 mm、深 1 mm。車牙的刀車到底，要有地方退出來。</td></tr>
+<tr><td>3</td><th scope="row">⌀20 h7</th><td>直徑 20 mm，最多可以小 0.021 mm，不能大。這種代號多半標在要跟別的零件配合的地方。</td></tr>
+<tr><td>4</td><th scope="row">Ra 1.6</th><td>表面粗糙度，單位是 μm。數字越小，表面越光滑。</td></tr>
+<tr><td>5</td><th scope="row">⌀30</th><td>直徑 30 mm。後面沒寫公差，就照圖框裡的一般公差。</td></tr>
+<tr><td>6</td><th scope="row">R2</th><td>圓角，半徑 2 mm。</td></tr>
+<tr><td>7</td><th scope="row">C1</th><td>45 度倒角，每邊 1 mm。</td></tr>
+<tr><td>8</td><th scope="row">↗ 0.02 A</th><td>圓跳動。以標了 A 的那一段為軸心轉一圈，這個面的偏擺不能超過 0.02 mm。</td></tr>
+</tbody></table>
+<p>中間那條一長一短的線是中心線，看到它就知道零件是圓的，上下兩半一樣。尺寸前面有 ⌀ 也代表圓，所以車床圖常常只畫一個視圖。</p>
+
+<h2>銑床圖：先找基準，再看孔</h2>
+<p>銑床件多半是板子或方塊，會畫兩到三個視圖。先找圖上的基準 A、B、C，重要尺寸都是從那幾個面量過來的。接著看孔，常見的寫法有這幾種：</p>
+<table class="article-table">
+<thead><tr><th scope="col">圖上寫的</th><th scope="col">意思</th></tr></thead>
+<tbody>
+<tr><th scope="row">4-⌀6.6 貫穿</th><td>四個直徑 6.6 mm 的孔，整個打通。這是給 M6 螺絲穿過去的孔。</td></tr>
+<tr><th scope="row">⌀11 沉頭 深 6.5</th><td>孔口再銑大一圈，讓 M6 內六角螺絲的頭可以埋進去。也常用符號 ⌴ 表示。</td></tr>
+<tr><th scope="row">4-M5 深 10</th><td>四個 M5 螺紋孔，有效牙深 10 mm。鑽孔會再深一點，底部要留空間給絲攻。</td></tr>
+<tr><th scope="row">2-⌀6 H7</th><td>兩個定位銷孔，直徑最多可以大 0.012 mm，不能小。</td></tr>
+<tr><th scope="row">PCD 80</th><td>幾個孔的圓心都落在直徑 80 mm 的圓上。</td></tr>
+<tr><th scope="row">⌖ ⌀0.05 A B C</th><td>位置度。從 A、B、C 三個基準量，孔中心要落在直徑 0.05 mm 的範圍內。</td></tr>
+</tbody></table>
+<p>平面度、垂直度這些幾何公差，可以對照<a href="/quality/#quality-gdt">品質管理頁的圖例</a>。</p>
+
+<h2>沒標公差的尺寸，差多少算合格</h2>
+<p>沒標公差不代表隨便做。圖框裡通常會寫一行「未註公差依 ISO 2768-m」，意思是照下面這張表：</p>
+<table class="article-table article-pairs">
+<thead><tr><th scope="col">尺寸（mm）</th><th scope="col">允許差（mm）</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.5 到 6</th><td>±0.1</td></tr>
+<tr><th scope="row">超過 6 到 30</th><td>±0.2</td></tr>
+<tr><th scope="row">超過 30 到 120</th><td>±0.3</td></tr>
+<tr><th scope="row">超過 120 到 400</th><td>±0.5</td></tr>
+<tr><th scope="row">超過 400 到 1,000</th><td>±0.8</td></tr>
+<tr><th scope="row">超過 1,000 到 2,000</th><td>±1.2</td></tr>
+</tbody></table>
+<p>例如一塊長 160 mm 的底板，長度沒標公差，做到 159.5 到 160.5 mm 都算合格。圖上連這一行都沒有的話，詢價時先講好，免得驗收時各說各話。</p>
+
+<h2>看圖時最容易漏掉的四件事</h2>
+<ol>
+<li><b>版次。</b>圖改過好幾次，先確認手上的是最新版。版次通常寫在圖號旁邊，像是 A、B 或 Rev.2。</li>
+<li><b>單位。</b>美國設備的圖有些用英吋，0.5 就是 12.7 mm。</li>
+<li><b>視圖的畫法。</b>台灣和日本多半用第三角法，歐洲多半用第一角法。看錯的話，左右會相反。</li>
+<li><b>表面處理。</b>陽極處理和鍍鎳會讓孔變小、軸變粗。要配合的尺寸，請註明是處理前還是處理後。</li>
+</ol>
+<p>還是看不懂，就把那個地方圈起來，用 LINE 傳給我們看。公差要標多嚴，可以接著看<a href="/articles/cnc-machining-tolerance/">CNC 加工精度可以做到多少</a>。</p>
