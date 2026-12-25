@@ -100,8 +100,8 @@ def render_blocks(blocks: list[str], title: str) -> str:
     return "".join(result)
 
 
-def actions(labels: dict[str, str], size: str) -> str:
-    return (f'<div class="profile-actions"><a class="profile-download" href="{PDF}" '
+def actions(labels: dict[str, str], size: str, version: str) -> str:
+    return (f'<div class="profile-actions"><a class="profile-download" href="{PDF}?v={version}" '
             f'download="HiPrime-Company-Profile-2026-ZH.pdf" type="application/pdf" hreflang="zh-Hant">'
             f'<span>{labels["download"]} ↓</span><small>PDF · {labels["language"]} · {size} MB</small></a>'
             f'<a class="profile-contact" href="#contact">{labels["contact"]} ↗</a></div>')
@@ -117,8 +117,9 @@ def render_profile(root: Path, locale: str, labels: dict[str, str]) -> tuple[str
     for src in [PDF, ISO] + [src for _, src, _ in pictures]:
         if not (root / src.lstrip("/")).is_file():
             raise FileNotFoundError(src)
-    size = f"{(root / PDF.lstrip('/')).stat().st_size / 1_000_000:.1f}"
-    buttons = actions(labels, size)
+    catalog = (root / PDF.lstrip("/")).read_bytes()
+    version = hashlib.sha256(catalog).hexdigest()[:10]
+    buttons = actions(labels, f"{len(catalog) / 1_000_000:.1f}", version)
     split = {"zh-Hant": "到一座", "en": "to a Generator", "ja": "一台の"}[locale]
     heading = esc(title[2:]).replace(split, "<br>" + split, 1)
     prefix = labels["prefix"]
